@@ -262,6 +262,63 @@
   .prod-tiers td{padding:3px 0; border-top:1px solid #F0EBDE;}
   .prod-tiers td.tp{text-align:right; font-weight:700; color:var(--terra); white-space:nowrap;}
   .prod-tiers td.tn{color:#555;}
+
+/* ============================================================
+   DISTRIVIA — Couche "premium" (fluidité & finitions)
+   Additive : n'altère aucun layout, seulement les finitions.
+   ============================================================ */
+
+/* Mouvements doux partout où c'est pertinent */
+button, .btn, input, select, textarea, a, .badge {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+              box-shadow .22s ease, transform .12s ease, opacity .18s ease;
+}
+
+/* Boutons : relief au survol, appui au clic, état désactivé lisible */
+button:not(:disabled):hover, .btn:not(:disabled):hover { transform: translateY(-1px); }
+button:not(:disabled):active, .btn:not(:disabled):active { transform: translateY(0) scale(.98); }
+button:disabled, .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* Focus clavier visible — accessibilité (charte : terracotta) */
+button:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--terra); outline-offset: 2px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none; border-color: var(--terra) !important;
+  box-shadow: 0 0 0 3px rgba(200,94,45,.18);
+}
+
+/* Cartes & panneaux : ombre à la marque, élévation douce au survol */
+.panel, .card {
+  transition: box-shadow .25s ease, transform .2s ease;
+}
+.panel:hover, .card:hover { box-shadow: 0 8px 28px rgba(15,42,74,.10); }
+
+/* Apparition en douceur du contenu re-rendu */
+@keyframes dv-fadein { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.panel, .card { animation: dv-fadein .28s ease both; }
+@media (prefers-reduced-motion: reduce){
+  .panel, .card { animation: none; }
+  button, .btn, input, select, textarea, a, .badge, .panel, .card { transition: none; }
+}
+
+/* Tableaux : lignes plus respirantes, survol subtil crème */
+table tr { transition: background-color .15s ease; }
+table tbody tr:hover, table tr:hover td { background: rgba(245,241,232,.55); }
+
+/* Badges : petite respiration typographique */
+.badge { letter-spacing: .02em; }
+
+/* Barres de défilement à la marque (WebKit + Firefox) */
+* { scrollbar-width: thin; scrollbar-color: rgba(15,42,74,.35) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgba(15,42,74,.28); border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(15,42,74,.5); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Sélection de texte à la marque */
+::selection { background: rgba(200,94,45,.25); }
+
 </style>
 </head>
 <body>
@@ -274,6 +331,17 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+
+/* ===== Garde universelle anti double-clic (anti-doublon) =====
+   Bloque un second clic sur le MÊME bouton pendant 1,2 s, en phase capture,
+   avant tout gestionnaire. Complète les verrous spécifiques des formulaires. */
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("button") : null;
+  if(!b || b.disabled) return;
+  if(b.__cooldown){ e.stopImmediatePropagation(); e.preventDefault(); return; }
+  b.__cooldown = true;
+  setTimeout(function(){ b.__cooldown = false; }, 1200);
+}, true);
 /* ============================================================
    DISTRIVIA — Portail clients & fournisseurs
    Branché sur Firebase (même base que DISTRIVIA Gestion).
@@ -407,7 +475,11 @@ const I18N = {
   devis_sent:{fr:"Demande de devis envoyée",en:"Quote request sent",zh:"报价请求已发送",es:"Solicitud de presupuesto enviada"},
   devis_col_est:{fr:"Total estimé",en:"Est. total",zh:"预计总额",es:"Total est."},
   dev_st_new:{fr:"Demandé",en:"Requested",zh:"已请求",es:"Solicitado"},
-  dev_st_processed:{fr:"Pris en charge",en:"Handled",zh:"已处理",es:"Gestionado"},
+  devis_convert:{fr:"Commander",en:"Order now",zh:"立即下单",es:"Pedir ahora"},
+  devis_converted:{fr:"Commande passée depuis le devis",en:"Order placed from quote",zh:"已从报价下单",es:"Pedido realizado desde presupuesto"},
+  devis_confirm:{fr:"Confirmer la commande basée sur ce devis ?",en:"Confirm order from this quote?",zh:"确认基于此报价下订单？",es:"¿Confirmar pedido de este presupuesto?"},
+  order_confirm_q:{fr:"Envoyer cette commande à DISTRIVIA ?",en:"Send this order to DISTRIVIA?",zh:"向 DISTRIVIA 发送此订单？",es:"¿Enviar este pedido a DISTRIVIA?"},
+  devis_send_q:{fr:"Envoyer cette demande de devis à DISTRIVIA ?",en:"Send this quote request to DISTRIVIA?",zh:"向 DISTRIVIA 发送此报价请求？",es:"¿Enviar esta solicitud de presupuesto a DISTRIVIA?"},
   load_retry:{fr:"Impossible de charger pour le moment. Touchez pour réessayer.",en:"Couldn't load right now. Tap to retry.",zh:"暂时无法加载，点击重试。",es:"No se pudo cargar. Toque para reintentar."},
   est_note:{fr:"Estimation selon vos tarifs. Le conseiller confirme le montant final.",en:"Estimate based on your rates. The advisor confirms the final amount.",zh:"根据您的价格估算，最终金额由顾问确认。",es:"Estimación según sus tarifas. El asesor confirma el importe final."},
   reorder:{fr:"Recommander",en:"Reorder",zh:"再次订购",es:"Volver a pedir"},
@@ -649,20 +721,22 @@ async function fbReady(){
 async function dbSignUp(kind, payload){
   const table = kind==="client" ? "portal_clients" : "portal_suppliers";
   const hash = await sha256(payload.email.toLowerCase()+"|"+payload.password);
+  // SÉCURITÉ : ne JAMAIS stocker le mot de passe en clair — seul le hash part en base
+  const details = {...payload}; delete details.password;
   if(CONFIGURED){
     await fbReady();
     const snap = await fdb.collection(table).where("email","==",payload.email.toLowerCase()).limit(1).get();
     if(!snap.empty) throw new Error("Un compte existe déjà avec cet email.");
     const ref = await fdb.collection(table).add({
       name:payload.name, email:payload.email.toLowerCase(), phone:payload.phone||"",
-      hash, details:payload, kind, created:nowISO()
+      hash, details, kind, created:nowISO()
     });
     return { id:ref.id, name:payload.name, email:payload.email.toLowerCase(), kind };
   }
   const d=demoDB();
   if(d.accounts.some(a=>a.email===payload.email.toLowerCase())) throw new Error("Un compte existe déjà avec cet email.");
   const acc={ id:uid(), kind, name:payload.name, email:payload.email.toLowerCase(), hash,
-    phone:payload.phone||"", details:payload, created:nowISO() };
+    phone:payload.phone||"", details, created:nowISO() };
   d.accounts.push(acc); demoSave(d);
   return acc;
 }
@@ -675,6 +749,10 @@ async function dbSignIn(kind, email, password){
     if(snap.empty) throw new Error("Aucun compte "+(kind==="client"?"client":"fournisseur")+" avec cet email.");
     const doc = snap.docs[0]; const data = doc.data();
     if(data.hash !== hash) throw new Error("Mot de passe incorrect.");
+    // SÉCURITÉ : purge automatique des anciens comptes qui contiendraient le mot de passe en clair
+    if(data.details && data.details.password){
+      try{ const clean={...data.details}; delete clean.password; await fdb.collection(table).doc(doc.id).update({ details: clean }); }catch(e){}
+    }
     return { id:doc.id, name:data.name, email:data.email, kind };
   }
   const d=demoDB();
@@ -1336,7 +1414,7 @@ function vClientSpace(){
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
     </div>
-    <div class="acctnav">${tabs.map(([k,l])=>`<button class="${acctTab===k?'active':''}" onclick="setTab('${k}')">${l}</button>`).join("")}</div>
+    <div class="acctnav">${tabs.map(([k,l])=>`<button class="${acctTab===k?'active':''}" onclick="setTab('${k}')">${l}${k==="devis"?'<span id="devis-dot" style="width:8px;height:8px;border-radius:50%;background:var(--terra);margin-left:6px;vertical-align:middle;display:inline-block;opacity:0;transition:opacity .3s"></span>':""}</button>`).join("")}</div>
     <div id="acct-body"><p class="muted">Chargement…</p></div>
   </div></section>`;
 }
@@ -1361,6 +1439,8 @@ async function renderAcctBody(){
   if(acctTab!=="claims" && _convoUnsub){ try{_convoUnsub();}catch(e){} _convoUnsub=null; }
   if(view==="client"){
     if(CONFIGURED && !myPricingTried && session && session.kind==="client"){ loadMyPricing().then(()=>{ if(view==="client") renderAcctBody(); }); }
+    refreshDevisDot();
+    if(acctTab==="devis" && session) try{ localStorage.setItem("dv-devis-seen-"+session.id, String(Date.now())); }catch(e){}
     try{
     if(acctTab==="orders"){ body.innerHTML=await clientOrdersHTML(); bindOrderDetails(); return; }
     if(acctTab==="invoices"){ body.innerHTML=await clientInvoicesHTML(); return; }
@@ -1578,8 +1658,12 @@ function cartQty(i,d){ cart[i].qty=Math.max(1,cart[i].qty+d); refreshCartArea();
 function cartSetQty(i,v){ const n=Math.max(1,Math.round(+v||1)); cart[i].qty=n; refreshCartArea(); }
 window.cartSetQty=cartSetQty;
 function cartRemove(i){ cart.splice(i,1); refreshCartArea(); }
+let _orderSubmitting=false;
 async function submitOrder(){
-  if(!cart.length) return;
+  if(!cart.length || _orderSubmitting) return;
+  if(!confirm(t("order_confirm_q"))) return;
+  _orderSubmitting=true;
+  try{
   const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
   const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
     client_phone:(el("o-phone")?el("o-phone").value.trim():((session&&session.phone)||""))||"",
@@ -1591,11 +1675,16 @@ async function submitOrder(){
     cart=[]; acctTab="orders"; render();
     toast("Commande "+ref+" envoyée ✓");
   }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
+  }finally{ _orderSubmitting=false; }
 }
 
 /* ----- Client: demande de devis ----- */
+let _devisSubmitting=false;
 async function submitDevis(){
-  if(!cart.length) return;
+  if(!cart.length || _devisSubmitting) return;
+  if(!confirm(t("devis_send_q"))) return;
+  _devisSubmitting=true;
+  try{
   const ref="DEV-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
   const est=cartEstimate();
   const row={ id:uid(), ref, kind:"devis",
@@ -1611,6 +1700,7 @@ async function submitDevis(){
     cart=[]; acctTab="devis"; render();
     toast(t("devis_sent")+" — "+ref+" ✓");
   }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
+  }finally{ _devisSubmitting=false; }
 }
 window.submitDevis=submitDevis;
 
@@ -1692,6 +1782,33 @@ async function downloadDevisPDF(docId){
   pdfDevisPortail(d).save((d.localQuoteNum||d.ref||"devis")+".pdf");
 }
 window.downloadDevisPDF=downloadDevisPDF;
+
+/* ===== Conversion devis → commande (côté client Portail) ===== */
+let _convertingDevis = false;
+async function convertDevisToOrder(docId){
+  if(_convertingDevis) return;
+  _convertingDevis = true;
+  document.querySelectorAll("[data-convert-devis]").forEach(b=>{ b.disabled=true; });
+  try{
+    const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
+    if(!d){ toast("Devis introuvable."); return; }
+    if(!confirm(t("devis_confirm"))) return;
+    const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+    const items=(d.quoteLines&&d.quoteLines.length)
+      ? d.quoteLines.map(l=>({name:l.name||"",family:"",qty:+l.qty||1}))
+      : (d.items||[]).map(l=>({name:l.name||"",family:l.family||"",qty:+l.qty||1}));
+    const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
+      client_phone:(session&&session.phone)||"", items, note:"Commande issue du devis "+(d.localQuoteNum||d.ref||""),
+      delivery:"delivery", zone:"", status:"new", created:nowISO(),
+      fromDevisRef:d.localQuoteNum||d.ref||"", fromDevisId:docId };
+    await dbInsert("portal_orders", row);
+    if(CONFIGURED){ try{ await fbReady(); await fdb.collection("portal_devis").doc(docId).update({ status:"accepted", acceptedAt:nowISO() }); }catch(e){} }
+    acctTab="orders"; render();
+    toast(t("devis_converted")+" — "+ref+" ✓");
+  }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
+  finally{ _convertingDevis = false; }
+}
+window.convertDevisToOrder=convertDevisToOrder;
 async function clientDevisHTML(){
   let list=[];
   try{
@@ -1705,8 +1822,9 @@ async function clientDevisHTML(){
   }catch(e){ list=[]; }
   window.__devisCache=list;
   if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
-  const devStatus=s=>({new:t("dev_st_new"),processed:t("dev_st_processed"),cancelled:t("ost_cancelled")}[s]||s);
-  const devBadge=s=> s==="processed"?"delivered":(s==="cancelled"?"cancelled":"new");
+  const devStatus=s=>({new:t("dev_st_new"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
+  const devBadge=s=> s==="processed"||s==="accepted"?"delivered":(s==="cancelled"?"cancelled":"new");
+  const isPro = d=> d.status==="processed" && d.quoteLines && d.quoteLines.length;
   return `<p class="muted" style="margin-bottom:12px">${t("devis_intro")}</p><div class="tablewrap"><table>
     <tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th>${t("ord_col_articles")}</th><th class="num">${t("devis_col_est")}</th><th>${t("inv_col_status")}</th><th></th></tr>
     ${list.map(d=>`<tr>
@@ -1715,13 +1833,26 @@ async function clientDevisHTML(){
       <td>${(d.items||[]).map(i=>(+i.qty||1)+"× "+esc(i.name||"")).join(", ")}</td>
       <td class="num">${(typeof d.quoteTotal==="number"&&d.quoteTotal>0)?money(d.quoteTotal):(typeof d.estTotal==="number"&&isFinite(d.estTotal))?money(d.estTotal)+"*":"—"}</td>
       <td><span class="badge ${devBadge(d.status)}">${devStatus(d.status)}</span></td>
-      <td>${(d.status==="processed"&&d.quoteLines&&d.quoteLines.length)?`<button class="btn sm b" onclick="downloadDevisPDF('${esc(d._docId||d.id||d.ref)}')">PDF</button>`:""}</td>
+      <td style="white-space:nowrap">${isPro(d)?`<button class="btn sm b" onclick="downloadDevisPDF('${esc(d._docId||d.id||d.ref)}')">PDF</button> <button class="btn sm" data-convert-devis onclick="convertDevisToOrder('${esc(d._docId||d.id||d.ref)}')">${t("devis_convert")}</button>`:""}
     </tr>`).join("")}
   </table>
   <p class="muted" style="font-size:11px;margin-top:6px">* Total estimé à la demande — le montant définitif figure dans le PDF.</p>
   </div>`;
 }
 window.clientDevisHTML=clientDevisHTML;
+
+/* Pastille « devis prêt » : un devis chiffré depuis la dernière visite de l'onglet */
+async function refreshDevisDot(){
+  try{
+    if(!CONFIGURED || !session || session.kind!=="client") return;
+    const seen = +(localStorage.getItem("dv-devis-seen-"+session.id)||0);
+    await fbReady();
+    const snap = await fdb.collection("portal_devis").where("client_id","==",session.id).get();
+    const fresh = snap.docs.some(d=>{ const x=d.data(); return x.status==="processed" && (+x.processedAt||0) > seen; });
+    const dot = document.getElementById("devis-dot");
+    if(dot) dot.style.opacity = fresh ? "1" : "0";
+  }catch(e){}
+}
 async function clientApptHTML(){
   const list=await dbList("portal_appointments","client_id",session.id);
   return `<div class="grid g2">
@@ -1901,14 +2032,19 @@ function supplierNewQuoteHTML(){
   </div>`;
 }
 function bindQuote(){}
+let _quoteSubmitting=false;
 async function submitQuote(){
+  if(_quoteSubmitting) return;
   const product=el("q-product").value.trim(), price=el("q-price").value.trim();
   if(!product||!price){ el("q-fb").innerHTML=`<div class="err">Produit et prix sont requis.</div>`; return; }
+  _quoteSubmitting=true;
+  try{
   const ref="COT-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
-  const row={ id:uid(), ref, supplier_id:session.id, supplier_name:session.name, product, moq:el("q-moq").value.trim(),
-    price, delay:el("q-delay").value.trim(), terms:el("q-terms").value.trim(), status:"pending", created:nowISO() };
+  const row={ id:uid(), ref, supplier_id:session.id||"", supplier_name:session.name||"", product, moq:el("q-moq").value.trim()||"",
+    price, delay:el("q-delay").value.trim()||"", terms:el("q-terms").value.trim()||"", status:"pending", created:nowISO() };
   try{ await dbInsert("portal_quotes", row); acctTab="quotes"; render(); toast("Cotation "+ref+" envoyée ✓"); }
   catch(e){ el("q-fb").innerHTML=`<div class="err">${esc(e.message)}</div>`; }
+  }finally{ _quoteSubmitting=false; }
 }
 
 /* ----- Profile ----- */
