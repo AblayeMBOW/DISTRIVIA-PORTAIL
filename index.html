@@ -20,14 +20,14 @@
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--creme); color:var(--anthra); font-size:15px; line-height:1.5;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 16px;}
+  .wrap{max-width:1320px; margin:0 auto; padding:0 16px;}
   a{color:var(--terra); text-decoration:none;}
   h1,h2,h3{font-family:'Segoe UI', system-ui, sans-serif;}
 
   /* HEADER */
   header{background:var(--bleu); position:sticky; top:0; z-index:30;}
   .topbar{position:relative;}
-  .topbar{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; max-width:1080px; margin:0 auto; gap:12px; flex-wrap:wrap;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; max-width:1320px; margin:0 auto; gap:12px; flex-wrap:wrap;}
   .brand{display:flex; flex-direction:column;}
   .wordmark{color:#fff; font-weight:800; letter-spacing:5px; font-size:20px;}
   .bar{width:62px; height:3px; background:var(--terra); margin:3px 0;}
@@ -114,6 +114,22 @@
   .prod-photo-ph{font-size:46px; opacity:.5;}
   .prod-rupture{position:absolute; top:8px; left:8px; background:var(--rouge,#A33B3B); color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:20px;}
   .prod-promo-badge{position:absolute; top:8px; right:8px; background:#2E6B3E; color:#fff; font-size:12px; font-weight:800; padding:4px 9px; border-radius:20px; box-shadow:0 2px 6px rgba(0,0,0,.2);}
+  .prod-fav{position:absolute; bottom:8px; right:8px; width:34px; height:34px; border-radius:50%; border:none; cursor:pointer; background:rgba(255,255,255,.92); box-shadow:0 2px 8px rgba(15,42,74,.18); font-size:17px; line-height:1; display:flex; align-items:center; justify-content:center; color:#B9B2A3; transition:transform .15s ease, color .15s ease;}
+  .prod-fav:hover{transform:scale(1.12);}
+  .prod-fav.on{color:var(--terra);}
+  .cat-toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .cat-sort{padding:12px 16px; border:1px solid #E2DDD0; border-radius:30px; font-size:14px; background:#fff; box-shadow:var(--ombre); outline:none; cursor:pointer; color:var(--bleu); font-weight:600;}
+  .sugg-box{margin-top:14px; padding:12px; border-radius:12px; background:var(--creme); border:1px dashed #DED7C6;}
+  .sugg-box h4{color:var(--bleu); font-size:13.5px; margin-bottom:2px;}
+  .sugg-box .muted{font-size:12px;}
+  .sugg-list{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+  .sugg-item{display:flex; align-items:center; gap:10px; background:#fff; border-radius:10px; padding:8px 10px; box-shadow:var(--ombre);}
+  .sugg-item .si-img{width:38px; height:38px; border-radius:8px; background:var(--creme); overflow:hidden; flex:none; display:flex; align-items:center; justify-content:center; font-size:18px; opacity:.9;}
+  .sugg-item .si-img img{width:100%; height:100%; object-fit:cover;}
+  .sugg-item .si-nm{flex:1; font-size:13px; font-weight:600; line-height:1.25;}
+  .sugg-item .si-pr{font-size:12.5px; color:var(--terra); font-weight:700; white-space:nowrap;}
+  .sugg-item .si-add{border:none; background:var(--bleu); color:#fff; width:30px; height:30px; border-radius:8px; font-size:17px; font-weight:800; cursor:pointer; flex:none;}
+  .sugg-item .si-add:hover{background:var(--terra);}
   .prod-old{font-size:12px; font-weight:500; color:#999; text-decoration:line-through; margin-left:4px;}
   .prod-ic{width:48px; height:48px; border-radius:12px; background:var(--creme); display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:12px;}
   .prod-nm{font-weight:700; color:var(--anthra); font-size:14px; margin-bottom:4px; line-height:1.3;}
@@ -208,9 +224,17 @@
     .mp-hero .mp-sub{font-size:14px; opacity:.85; margin-top:8px; line-height:1.5;}
     .mp-hero .mp-cta{margin-top:18px; background:var(--terra); color:#fff; border:none; padding:13px 22px; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 6px 18px rgba(200,94,45,.35);}
     .mp-grid{display:grid; grid-template-columns:1fr 1fr; gap:13px; padding:20px 16px 8px;}
-    .mp-tile{background:#fff; border:none; border-radius:18px; padding:20px 14px; display:flex; flex-direction:column; align-items:center; gap:11px; cursor:pointer; box-shadow:0 4px 16px rgba(15,42,74,.07); transition:transform .15s;}
+    .mp-tile{background:#fff; border:none; border-radius:18px; padding:20px 14px; display:flex; flex-direction:column; align-items:center; gap:11px; cursor:pointer; box-shadow:0 4px 16px rgba(15,42,74,.07); transition:transform .15s; border-top:3px solid transparent;}
     .mp-tile:active{transform:scale(.96);}
     .mp-tile .mp-tile-ic{width:54px; height:54px; border-radius:15px; background:var(--creme); color:var(--bleu); display:flex; align-items:center; justify-content:center;}
+    .mp-tile.c-terra{border-top-color:var(--terra);} .mp-tile.c-terra .mp-tile-ic{background:rgba(200,94,45,.12); color:var(--terra);}
+    .mp-tile.c-bleu{border-top-color:var(--bleu);} .mp-tile.c-bleu .mp-tile-ic{background:rgba(15,42,74,.09); color:var(--bleu);}
+    .mp-tile.c-vert{border-top-color:var(--vert);} .mp-tile.c-vert .mp-tile-ic{background:rgba(46,107,62,.12); color:var(--vert);}
+    .mp-tile.c-jaune{border-top-color:#C9962B;} .mp-tile.c-jaune .mp-tile-ic{background:rgba(201,150,43,.14); color:#C9962B;}
+    .mp-tile.c-rouge{border-top-color:var(--rouge);} .mp-tile.c-rouge .mp-tile-ic{background:rgba(163,59,59,.1); color:var(--rouge);}
+    .mp-badges{display:flex; gap:8px; padding:14px 16px 0; overflow-x:auto;}
+    .mp-badge{flex:none; display:flex; align-items:center; gap:7px; background:#fff; border-radius:99px; padding:8px 14px; font-size:12px; font-weight:700; color:var(--bleu); box-shadow:0 3px 10px rgba(15,42,74,.07);}
+    .mp-badge svg{color:var(--terra);}
     .mp-tile .mp-tile-lab{font-size:13.5px; font-weight:700; color:var(--bleu); text-align:center; line-height:1.25;}
     .mp-welcome{margin:8px 16px 20px; background:#fff; border-radius:14px; padding:14px 16px; font-size:13.5px; color:var(--gris); box-shadow:0 3px 12px rgba(15,42,74,.06);}
     .mp-welcome a{color:var(--terra); font-weight:700;}
@@ -447,6 +471,18 @@ const I18N = {
   tab_messages:{fr:"Messages",en:"Messages",zh:"消息",es:"Mensajes"},
   tab_profile:{fr:"Mon profil",en:"My profile",zh:"我的资料",es:"Mi perfil"},
   // Catalogue
+  cat_fav_chip:{fr:"Favoris",en:"Favorites",zh:"收藏",es:"Favoritos"},
+  cat_promo_chip:{fr:"Promotions",en:"Deals",zh:"促销",es:"Ofertas"},
+  fav_added:{fr:"Ajouté aux favoris ♥",en:"Added to favorites ♥",zh:"已加入收藏 ♥",es:"Añadido a favoritos ♥"},
+  fav_removed:{fr:"Retiré des favoris",en:"Removed from favorites",zh:"已取消收藏",es:"Quitado de favoritos"},
+  fav_empty:{fr:"Aucun favori pour l'instant — touchez le ♥ sur un produit pour le retrouver ici.",en:"No favorites yet — tap the ♥ on a product to find it here.",zh:"暂无收藏——点击产品上的 ♥ 即可收藏。",es:"Aún no hay favoritos: toque el ♥ de un producto para encontrarlo aquí."},
+  sort_default:{fr:"Tri : par famille",en:"Sort: by family",zh:"排序：按类别",es:"Orden: por familia"},
+  sort_price_asc:{fr:"Prix croissant",en:"Price: low to high",zh:"价格从低到高",es:"Precio: menor a mayor"},
+  sort_price_desc:{fr:"Prix décroissant",en:"Price: high to low",zh:"价格从高到低",es:"Precio: mayor a menor"},
+  sort_az:{fr:"Nom A → Z",en:"Name A → Z",zh:"名称 A → Z",es:"Nombre A → Z"},
+  sort_results:{fr:"Résultats",en:"Results",zh:"结果",es:"Resultados"},
+  sugg_title:{fr:"Complétez votre commande",en:"Complete your order",zh:"搭配购买",es:"Complete su pedido"},
+  sugg_hint:{fr:"Souvent commandés avec les articles de votre panier",en:"Often ordered with the items in your cart",zh:"常与您购物车中的商品一起订购",es:"A menudo pedidos con los artículos de su carrito"},
   cat_eyebrow:{fr:"Catalogue",en:"Catalog",zh:"产品目录",es:"Catálogo"},
   cat_title:{fr:"Nos produits",en:"Our products",zh:"我们的产品",es:"Nuestros productos"},
   cat_lead_live:{fr:"Catalogue à jour en temps réel.",en:"Catalog updated in real time.",zh:"目录实时更新。",es:"Catálogo actualizado en tiempo real."},
@@ -475,10 +511,21 @@ const I18N = {
   devis_sent:{fr:"Demande de devis envoyée",en:"Quote request sent",zh:"报价请求已发送",es:"Solicitud de presupuesto enviada"},
   devis_col_est:{fr:"Total estimé",en:"Est. total",zh:"预计总额",es:"Total est."},
   dev_st_new:{fr:"Demandé",en:"Requested",zh:"已请求",es:"Solicitado"},
+  dev_st_processing:{fr:"En préparation",en:"In progress",zh:"处理中",es:"En preparación"},
+  nego_title:{fr:"Négocier mes tarifs",en:"Negotiate my prices",zh:"议价",es:"Negociar mis precios"},
+  nego_intro:{fr:"Proposez votre prix sur un produit : notre équipe vous répond avec un devis officiel.",en:"Propose your price on a product: our team replies with an official quote.",zh:"提出您的价格，我们将以正式报价回复。",es:"Proponga su precio: respondemos con un presupuesto oficial."},
+  nego_price:{fr:"Prix proposé (FCFA)",en:"Proposed price (FCFA)",zh:"建议价格",es:"Precio propuesto"},
+  nego_qty:{fr:"Quantité envisagée",en:"Planned quantity",zh:"预计数量",es:"Cantidad prevista"},
+  nego_send:{fr:"Envoyer ma proposition",en:"Send my proposal",zh:"发送提议",es:"Enviar mi propuesta"},
+  nego_sent:{fr:"Proposition envoyée — réponse sous 24-48 h",en:"Proposal sent — reply within 24-48 h",zh:"提议已发送",es:"Propuesta enviada"},
   devis_convert:{fr:"Commander",en:"Order now",zh:"立即下单",es:"Pedir ahora"},
   devis_converted:{fr:"Commande passée depuis le devis",en:"Order placed from quote",zh:"已从报价下单",es:"Pedido realizado desde presupuesto"},
   devis_confirm:{fr:"Confirmer la commande basée sur ce devis ?",en:"Confirm order from this quote?",zh:"确认基于此报价下订单？",es:"¿Confirmar pedido de este presupuesto?"},
   order_confirm_q:{fr:"Envoyer cette commande à DISTRIVIA ?",en:"Send this order to DISTRIVIA?",zh:"向 DISTRIVIA 发送此订单？",es:"¿Enviar este pedido a DISTRIVIA?"},
+  cancel_btn:{fr:"Annuler",en:"Cancel",zh:"取消",es:"Cancelar"},
+  recap_items:{fr:"Articles",en:"Items",zh:"商品",es:"Artículos"},
+  recap_est:{fr:"Total estimé à votre tarif",en:"Estimated total at your rate",zh:"按您的价格估算总额",es:"Total estimado a su tarifa"},
+  recap_total:{fr:"Total du devis",en:"Quote total",zh:"报价总额",es:"Total del presupuesto"},
   devis_send_q:{fr:"Envoyer cette demande de devis à DISTRIVIA ?",en:"Send this quote request to DISTRIVIA?",zh:"向 DISTRIVIA 发送此报价请求？",es:"¿Enviar esta solicitud de presupuesto a DISTRIVIA?"},
   load_retry:{fr:"Impossible de charger pour le moment. Touchez pour réessayer.",en:"Couldn't load right now. Tap to retry.",zh:"暂时无法加载，点击重试。",es:"No se pudo cargar. Toque para reintentar."},
   est_note:{fr:"Estimation selon vos tarifs. Le conseiller confirme le montant final.",en:"Estimate based on your rates. The advisor confirms the final amount.",zh:"根据您的价格估算，最终金额由顾问确认。",es:"Estimación según sus tarifas. El asesor confirma el importe final."},
@@ -887,7 +934,15 @@ function render(){
   bind();
   window.scrollTo(0,0);
 }
-function isMobileP(){ return window.matchMedia && window.matchMedia("(max-width: 760px)").matches; }
+const _UA_MOBILE = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent||"");
+function isMobileP(){
+  if(window.matchMedia && window.matchMedia("(max-width: 760px)").matches) return true;
+  if(_UA_MOBILE && (navigator.maxTouchPoints||0)>0 && Math.min(screen.width,screen.height)<=820 && window.innerWidth<=1024) return true;
+  return false;
+}
+let _lastMobileModeP = isMobileP();
+window.addEventListener("resize", ()=>{ clearTimeout(window.__mrszP); window.__mrszP=setTimeout(()=>{ const m=isMobileP(); if(m!==_lastMobileModeP){ _lastMobileModeP=m; try{ render(); }catch(e){} } }, 250); });
+window.addEventListener("orientationchange", ()=>{ setTimeout(()=>{ const m=isMobileP(); if(m!==_lastMobileModeP){ _lastMobileModeP=m; try{ render(); }catch(e){} } }, 350); });
 function renderMobileP(vfn){
   const onHome = view==="home";
   const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
@@ -913,13 +968,14 @@ function mpBackIco(){ return `<svg viewBox="0 0 24 24" width="22" height="22" fi
 function vMobileHomeP(){
   const logged=session;
   const ic=(p)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const ics=(p)=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const tiles=[
-    ["catalog",t("nav_catalog"),'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'],
-    [logged?session.kind:"client-auth", logged?t("nav_myspace"):t("nav_client"),'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'],
-    ["track",t("track_eyebrow"),'<path d="M5 7h14M5 12h14M5 17h9"/><circle cx="19" cy="17" r="2"/>'],
-    ["services",t("nav_services"),'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'],
-    [logged?"":"supplier-auth",t("nav_supplier"),'<path d="M3 7h18v10H3zM7 7V4h10v3"/>'],
-    ["contact",t("nav_contact"),'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+    ["catalog", t("nav_catalog"), '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', "c-terra"],
+    [logged?session.kind:"client-auth", logged?t("nav_myspace"):t("nav_client"), '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', "c-bleu"],
+    ["track", t("track_eyebrow"), '<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 7h11v10M14 9h4l3 3.5V17h-2"/>', "c-vert"],
+    ["services", t("nav_services"), '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>', "c-jaune"],
+    [logged?"":"supplier-auth", t("nav_supplier"), '<path d="M3 21V8l4-5h10l4 5v13zM3 8h18M12 3v5"/><path d="M8 13h8M8 17h5"/>', "c-rouge"],
+    ["contact", t("nav_contact"), '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>', "c-vert"],
   ].filter(x=>x[0]!=="");
   return `
   <div class="mp-hero">
@@ -927,8 +983,13 @@ function vMobileHomeP(){
     <div class="mp-sub">${esc(COMPANY.slogan||t("hero_sub")||"Fournitures professionnelles livrées vite à Dakar")}</div>
     <button class="mp-cta" onclick="go('catalog')">${t("hero_cta2")}</button>
   </div>
+  <div class="mp-badges">
+    <div class="mp-badge">${ics('<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 7h11v10M14 9h4l3 3.5V17h-2"/>')} ${t("svc1_t")||"Livraison rapide"}</div>
+    <div class="mp-badge">${ics('<path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>')} ${t("tier_title")||"Tarifs de gros"}</div>
+    <div class="mp-badge">${ics('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')} WhatsApp</div>
+  </div>
   <div class="mp-grid">
-    ${tiles.map(tl=>`<button class="mp-tile" onclick="go('${tl[0]}')"><span class="mp-tile-ic">${ic(tl[2])}</span><span class="mp-tile-lab">${esc(tl[1])}</span></button>`).join("")}
+    ${tiles.map(tl=>`<button class="mp-tile ${tl[3]}" onclick="go('${tl[0]}')"><span class="mp-tile-ic">${ic(tl[2])}</span><span class="mp-tile-lab">${esc(tl[1])}</span></button>`).join("")}
   </div>
   ${logged?`<div class="mp-welcome">${t("nav_myspace")} — <b>${esc(session.name||session.email||"")}</b> · <a onclick="logout()" style="cursor:pointer">${t("nav_logout")}</a></div>`:""}`;
 }
@@ -1081,7 +1142,8 @@ function vHome(){
     </div>
   </div></section>
 
-  <section><div class="wrap">
+  
+<section><div class="wrap">
     <div class="eyebrow">${t("fam_eyebrow")}</div>
     <h2 class="title">${t("fam_title")}</h2>
     <div class="grid g3" style="margin-top:24px">
@@ -1094,6 +1156,20 @@ function vHome(){
 /* ---------- CATALOG ---------- */
 let catFilter = "__all__";
 let catSearch = "";
+let catSort = "default"; // default | price_asc | price_desc | az
+/* ===== Favoris (wishlist) — persistés sur l'appareil ===== */
+let favs = (function(){ try{ return new Set(JSON.parse(localStorage.getItem("distrivia-favs")||"[]")); }catch(e){ return new Set(); } })();
+function saveFavs(){ try{ localStorage.setItem("distrivia-favs", JSON.stringify([...favs])); }catch(e){} }
+function isFav(name){ return favs.has(name); }
+function toggleFav(name, btn){
+  if(favs.has(name)){ favs.delete(name); toast(t("fav_removed")); }
+  else { favs.add(name); toast(t("fav_added")); }
+  saveFavs();
+  if(catFilter==="__favs__"){ rerenderCatalog(); return; }
+  if(btn){ btn.classList.toggle("on", favs.has(name)); btn.textContent = favs.has(name)?"♥":"♡"; }
+  const chip=document.querySelector('[data-catf="__favs__"] .fav-count'); if(chip) chip.textContent=favs.size;
+}
+window.toggleFav=toggleFav;
 /* ============================================================
    TARIFS CLIENT — prix personnalisés (catégorie + prix négociés)
    Source : fiche client dans le blob Gestion (distrivia/etat).
@@ -1139,6 +1215,33 @@ function cartEstimate(){
   cart.forEach(l=>{ const prod=catalogProducts.find(p=>p.name===l.name); const pu=prod?myUnitPrice(prod):null; if(pu!=null){ sum+=pu*l.qty; any=true; } });
   return any?sum:null;
 }
+let _negoSubmitting=false;
+async function submitNego(){
+  if(_negoSubmitting) return;
+  const prod=el("ng-prod")?el("ng-prod").value:"", price=+(el("ng-price")?el("ng-price").value:0), qty=+(el("ng-qty")?el("ng-qty").value:1)||1;
+  if(!prod||!(price>0)) return toast(t("nego_price")+" ?");
+  _negoSubmitting=true;
+  try{
+    const ref="NEG-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+    await dbInsert("portal_devis",{ id:uid(), ref, kind:"nego", client_id:session.id||"", client_name:session.name||"", client_email:session.email||"", client_phone:(session&&session.phone)||"",
+      items:[{name:prod, family:"", qty}], askedPrice:price, note:"PROPOSITION CLIENT : "+money(price)+" / unité"+((el("ng-note")&&el("ng-note").value.trim())?(" — "+el("ng-note").value.trim()):""),
+      estTotal:price*qty, status:"new", created:nowISO() });
+    toast(t("nego_sent")+" ✓"); acctTab="devis"; render();
+  }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
+  finally{ _negoSubmitting=false; }
+}
+window.submitNego=submitNego;
+function negoFormHTML(){
+  return `<div class="card" style="margin-bottom:18px"><h3 style="color:var(--bleu);margin-bottom:4px">${t("nego_title")}</h3>
+    <p class="muted" style="margin-bottom:12px">${t("nego_intro")}</p>
+    <div class="grid2">
+      <div><label>${t("recap_items")}</label><select id="ng-prod">${catalogProducts.map(pr=>`<option>${esc(pr.name)}</option>`).join("")}</select></div>
+      <div><label>${t("nego_qty")}</label><input id="ng-qty" type="number" min="1" value="10"></div>
+      <div><label>${t("nego_price")}</label><input id="ng-price" type="number" min="1" placeholder="10000"></div>
+      <div><label>Note</label><input id="ng-note" placeholder="Volume mensuel, contrat annuel…"></div>
+    </div>
+    <button class="btn" style="margin-top:12px" onclick="submitNego()">${t("nego_send")}</button></div>`;
+}
 function myPricesHTML(){
   if(!CONFIGURED || !myPricing) return `<div class="card" style="text-align:center"><p class="muted">${t("prices_pending")}</p></div>`;
   if(!catalogProducts.length) return `<div class="card"><p class="muted">${t("prices_loading")}</p></div>`;
@@ -1180,35 +1283,52 @@ function vCatalog(){
     FAMILIES.forEach(f=>{ groups[f.name]=f.items.map(([n,d])=>({name:n,desc:d,family:f.name})); });
   }
   const allFams = Object.keys(groups);
-  const filters = ["__all__", ...allFams];
+  const hasPromo = live && catalogProducts.some(p=>p.promoPrice);
+  const filters = ["__all__", "__favs__", ...(hasPromo?["__promo__"]:[]), ...allFams];
   const q = catSearch.trim().toLowerCase();
-  // applique filtre + recherche
-  const visibleFams = allFams.filter(f=> catFilter==="Tous" || catFilter==="__all__" || f===catFilter);
+  const matches = p => !q || (p.name||"").toLowerCase().includes(q) || (p.desc||"").toLowerCase().includes(q);
+  const special = p => catFilter==="__favs__" ? isFav(p.name) : (catFilter==="__promo__" ? !!p.promoPrice : true);
+  const prodCard = (p, fam) => {
+    const prix = p.price ? money(p.price) : "";
+    const promo = p.promoPrice ? money(p.promoPrice) : "";
+    const rupture = (p.stock!==undefined && p.stock<=0);
+    return `<div class="prod-card">
+      <div class="prod-photo">${p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:`<span class="prod-photo-ph">${emojiOf(fam)}</span>`}${p.promoPct?`<span class="prod-promo-badge">−${p.promoPct}%</span>`:""}${rupture?`<span class="prod-rupture">${t("cat_rupture")}</span>`:''}<button class="prod-fav ${isFav(p.name)?'on':''}" title="${t('cat_fav_chip')}" onclick="toggleFav('${esc((p.name||'').replace(/'/g,"\\'"))}',this)">${isFav(p.name)?"♥":"♡"}</button></div>
+      <div class="prod-nm">${esc(p.name)}</div>
+      ${prix?(p.promoPrice
+          ? `<div class="prod-price">${promo}<span class="prod-old"> ${prix}</span><span class="prod-unit">${t("cat_per_carton")}</span></div>`
+          : `<div class="prod-price">${prix}<span class="prod-unit">${t("cat_per_carton")}</span></div>`)
+        :`<div class="prod-ds">${t("cat_price_demand")}</div>`}
+      ${myPricing&&p.price?`<div class="prod-myprice">${t('your_price')} <b>${money(myUnitPrice(p))}</b>${isMyNegotiated(p)?` <span class="myprice-tag neg">${t('negotiated')}</span>`:(myDiscount()?` <span class="myprice-tag">−${myDiscount()}%</span>`:``)}</div>`:``}
+      ${p.price?`<details class="prod-tiers"><summary>${t("tier_see")}</summary><table>${portalTiers().map(tr=>`<tr><td class="tn">${esc(tr.name)}</td><td class="tp">${money(tierPrice(p.price,tr.discount))}${tr.discount?` (\u2212${tr.discount}%)`:""}</td></tr>`).join("")}</table></details>`:""}
+      <button class="prod-add" ${rupture?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="quickOrder('${esc((p.name||'').replace(/'/g,"\\'"))}')">${rupture?t("cat_unavailable"):t("cat_order_btn")}</button>
+    </div>`;
+  };
   let cards = "";
-  visibleFams.forEach(fam=>{
-    const items = groups[fam].filter(p=> !q || (p.name||"").toLowerCase().includes(q) || (p.desc||"").toLowerCase().includes(q));
-    if(!items.length) return;
-    cards += `<div class="cat-group">
-      <div class="cat-group-head"><span class="cat-emoji">${emojiOf(fam)}</span><h3>${esc(fam)}</h3><span class="cat-count">${items.length}</span></div>
-      <div class="cat-grid">
-        ${items.map(p=>{
-          const prix = p.price ? money(p.price) : "";
-          const promo = p.promoPrice ? money(p.promoPrice) : "";
-          const rupture = (p.stock!==undefined && p.stock<=0);
-          return `<div class="prod-card">
-          <div class="prod-photo">${p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:`<span class="prod-photo-ph">${emojiOf(fam)}</span>`}${p.promoPct?`<span class="prod-promo-badge">−${p.promoPct}%</span>`:""}${rupture?`<span class="prod-rupture">${t("cat_rupture")}</span>`:''}</div>
-          <div class="prod-nm">${esc(p.name)}</div>
-          ${prix?(p.promoPrice
-              ? `<div class="prod-price">${promo}<span class="prod-old"> ${prix}</span><span class="prod-unit">${t("cat_per_carton")}</span></div>`
-              : `<div class="prod-price">${prix}<span class="prod-unit">${t("cat_per_carton")}</span></div>`)
-            :`<div class="prod-ds">${t("cat_price_demand")}</div>`}
-          ${myPricing&&p.price?`<div class="prod-myprice">${t('your_price')} <b>${money(myUnitPrice(p))}</b>${isMyNegotiated(p)?` <span class="myprice-tag neg">${t('negotiated')}</span>`:(myDiscount()?` <span class="myprice-tag">−${myDiscount()}%</span>`:``)}</div>`:``}
-          ${p.price?`<details class="prod-tiers"><summary>${t("tier_see")}</summary><table>${portalTiers().map(tr=>`<tr><td class="tn">${esc(tr.name)}</td><td class="tp">${money(tierPrice(p.price,tr.discount))}${tr.discount?` (\u2212${tr.discount}%)`:""}</td></tr>`).join("")}</table></details>`:""}
-          <button class="prod-add" ${rupture?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="quickOrder('${esc((p.name||'').replace(/'/g,"\\'"))}')">${rupture?t("cat_unavailable"):t("cat_order_btn")}</button>
-        </div>`;}).join("")}
-      </div></div>`;
-  });
-  if(!cards) cards = `<div class="card" style="text-align:center;padding:40px"><p class="muted">${t("cat_no_match")} « ${esc(catSearch)} ».</p></div>`;
+  if(catSort!=="default"){
+    // Tri à plat (style Amazon) : une seule grille de résultats triés
+    let flat=[];
+    allFams.forEach(fam=> groups[fam].forEach(p=>{ if(matches(p)&&special(p)) flat.push({p,fam}); }));
+    const price = x => +(x.p.promoPrice||x.p.price||0);
+    if(catSort==="price_asc")  flat.sort((a,b)=>price(a)-price(b));
+    if(catSort==="price_desc") flat.sort((a,b)=>price(b)-price(a));
+    if(catSort==="az")         flat.sort((a,b)=>(a.p.name||"").localeCompare(b.p.name||"", "fr"));
+    if(flat.length) cards = `<div class="cat-group">
+      <div class="cat-group-head"><h3>${t("sort_results")}</h3><span class="cat-count">${flat.length}</span></div>
+      <div class="cat-grid">${flat.map(x=>prodCard(x.p, x.fam)).join("")}</div></div>`;
+  } else {
+    const visibleFams = allFams.filter(f=> catFilter==="Tous" || catFilter==="__all__" || catFilter==="__favs__" || catFilter==="__promo__" || f===catFilter);
+    visibleFams.forEach(fam=>{
+      const items = groups[fam].filter(p=> matches(p) && special(p));
+      if(!items.length) return;
+      cards += `<div class="cat-group">
+        <div class="cat-group-head"><span class="cat-emoji">${emojiOf(fam)}</span><h3>${esc(fam)}</h3><span class="cat-count">${items.length}</span></div>
+        <div class="cat-grid">${items.map(p=>prodCard(p,fam)).join("")}</div></div>`;
+    });
+  }
+  if(!cards) cards = catFilter==="__favs__"
+    ? `<div class="card" style="text-align:center;padding:40px"><p class="muted">${t("fav_empty")}</p></div>`
+    : `<div class="card" style="text-align:center;padding:40px"><p class="muted">${t("cat_no_match")} « ${esc(catSearch)} ».</p></div>`;
   return `<section><div class="wrap">
     <div class="eyebrow">${t("cat_eyebrow")}</div>
     <h2 class="title">${t("cat_title")}</h2>
@@ -1217,9 +1337,19 @@ function vCatalog(){
     ${myPricing?`<div class="myprice-banner" style="margin:6px 0 14px">★ ${t('your_prices_active').replace('{tier}', esc(myPricing.tierName))}</div>`:``}
     <div class="cat-toolbar">
       <input id="cat-search" class="cat-search" placeholder="${t("cat_search")}" value="${esc(catSearch)}">
+      <select id="cat-sort" class="cat-sort">
+        <option value="default" ${catSort==="default"?"selected":""}>${t("sort_default")}</option>
+        <option value="price_asc" ${catSort==="price_asc"?"selected":""}>${t("sort_price_asc")}</option>
+        <option value="price_desc" ${catSort==="price_desc"?"selected":""}>${t("sort_price_desc")}</option>
+        <option value="az" ${catSort==="az"?"selected":""}>${t("sort_az")}</option>
+      </select>
     </div>
     <div class="cat-filters">
-      ${filters.map(f=>`<button class="cat-chip ${(catFilter===f||(catFilter==='Tous'&&f==='__all__'))?'on':''}" data-catf="${esc(f)}">${f==="__all__"?t("cat_all"):emojiOf(f)+" "+esc(f)}</button>`).join("")}
+      ${filters.map(f=>{
+        if(f==="__favs__") return `<button class="cat-chip ${catFilter===f?'on':''}" data-catf="__favs__">♥ ${t("cat_fav_chip")} (<span class="fav-count">${favs.size}</span>)</button>`;
+        if(f==="__promo__") return `<button class="cat-chip ${catFilter===f?'on':''}" data-catf="__promo__" style="${catFilter===f?'':'color:var(--vert)'}">% ${t("cat_promo_chip")}</button>`;
+        return `<button class="cat-chip ${(catFilter===f||(catFilter==='Tous'&&f==='__all__'))?'on':''}" data-catf="${esc(f)}">${f==="__all__"?t("cat_all"):emojiOf(f)+" "+esc(f)}</button>`;
+      }).join("")}
     </div>
     ${cards}
     <div style="text-align:center; margin-top:30px">
@@ -1231,6 +1361,8 @@ function bindCatalog(){
   if(session&&session.kind==="client"&&CONFIGURED&&!myPricingTried){ loadMyPricing().then(()=>rerenderCatalog()); }
   const s=el("cat-search");
   if(s){ s.oninput=()=>{ catSearch=s.value; const pos=s.selectionStart; rerenderCatalog(); const ns=el("cat-search"); if(ns){ ns.focus(); try{ns.setSelectionRange(pos,pos);}catch(e){} } }; }
+  const so=el("cat-sort");
+  if(so){ so.onchange=()=>{ catSort=so.value; rerenderCatalog(); }; }
   document.querySelectorAll("[data-catf]").forEach(b=> b.onclick=()=>{ catFilter=b.dataset.catf; rerenderCatalog(); });
 }
 function rerenderCatalog(){ const app=el("app"); if(app){ app.innerHTML=shell(vCatalog()); bind(); } }
@@ -1439,6 +1571,7 @@ async function renderAcctBody(){
   if(acctTab!=="claims" && _convoUnsub){ try{_convoUnsub();}catch(e){} _convoUnsub=null; }
   if(view==="client"){
     if(CONFIGURED && !myPricingTried && session && session.kind==="client"){ loadMyPricing().then(()=>{ if(view==="client") renderAcctBody(); }); }
+    attachOrdersLive();
     refreshDevisDot();
     if(acctTab==="devis" && session) try{ localStorage.setItem("dv-devis-seen-"+session.id, String(Date.now())); }catch(e){}
     try{
@@ -1446,7 +1579,7 @@ async function renderAcctBody(){
     if(acctTab==="invoices"){ body.innerHTML=await clientInvoicesHTML(); return; }
     if(acctTab==="new") return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker();
     if(acctTab==="devis") return body.innerHTML=await clientDevisHTML();
-    if(acctTab==="prices") return body.innerHTML=myPricesHTML();
+    if(acctTab==="prices") return body.innerHTML=negoFormHTML()+myPricesHTML();
     if(acctTab==="appointments") return body.innerHTML=await clientApptHTML(), bindAppt();
     if(acctTab==="claims") return body.innerHTML=await clientClaimsHTML(), bindClaim();
     if(acctTab==="profile") return body.innerHTML=profileHTML();
@@ -1513,9 +1646,81 @@ async function clientInvoicesHTML(){
   ${totalDue>0?`<div class="card" style="margin-bottom:14px;border-left:4px solid var(--terra)"><b>${t("inv_balance")} : ${money(totalDue)}</b><div class="muted" style="font-size:13px;margin-top:4px">${t("inv_pay_hint")}</div></div>`:""}
   <div class="tablewrap"><table>
     <tr><th>${t("inv_col_invoice")}</th><th>${t("inv_col_date")}</th><th class="num">${t("inv_col_total")}</th><th class="num">${t("inv_col_paid")}</th><th class="num">${t("inv_col_left")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b><div class="muted" style="font-size:11px">${esc(o.ref)}</div></td><td>${(o.date||"").split("-").reverse().join("/")}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td><button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
+    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b><div class="muted" style="font-size:11px">${esc(o.ref)}</div></td><td>${(o.date||"").split("-").reverse().join("/")}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td style="white-space:nowrap"><button class="btn sm b" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button> <button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
   </table></div>`;
 }
+/* ===== Modale de confirmation à la marque (remplace confirm() natif) ===== */
+function confirmModal(o, cb){
+  openModal(`<button class="x" onclick="closeModal()">×</button>
+    <h3 style="color:var(--bleu)">${o.title||""}</h3>
+    <div style="margin:14px 0">${o.body||""}</div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn outline" style="flex:1" onclick="closeModal()">${t("cancel_btn")}</button>
+      <button class="btn" style="flex:1" id="cm-ok">${o.okLabel||"OK"}</button>
+    </div>`);
+  const b=document.getElementById("cm-ok");
+  if(b) b.onclick=()=>{ closeModal(); cb(); };
+}
+function cartRecapHTML(){
+  const est=cartEstimate();
+  return `<table style="width:100%"><tr><th style="text-align:left">${t("recap_items")}</th><th class="num" style="text-align:right">Qté</th></tr>
+    ${cart.map(l=>`<tr><td>${esc(l.name)}</td><td class="num" style="text-align:right">${l.qty}</td></tr>`).join("")}</table>
+    ${(typeof est==="number"&&isFinite(est))?`<p style="margin-top:12px;text-align:right"><b>${t("recap_est")} : <span style="color:var(--terra)">${money(est)}</span></b></p>`:""}`;
+}
+
+/* ===== Facture PDF téléchargeable (côté Portail) ===== */
+function downloadInvoicePDF(num){
+  const o=_invoiceCache[num]; if(!o) return;
+  const co=_invoiceCompany||{};
+  const { jsPDF } = window.jspdf;
+  const doc=new jsPDF({unit:"mm",format:"a4"});
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F");
+  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.text("DISTRIVIA",14,14);
+  doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
+  doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
+  doc.setFillColor(15,42,74); doc.roundedRect(W-74,28,60,16,2,2,"F");
+  doc.setTextColor(200,214,230); doc.setFontSize(7); doc.text("FACTURE",W-70,34);
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(String(o.num||""),W-70,41);
+  const frD=s=>{ if(!s) return ""; const p=(s||"").slice(0,10).split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s; };
+  doc.setTextColor(90,90,90); doc.setFont("helvetica","normal"); doc.setFontSize(9);
+  doc.text("Date : "+frD(o.date),W-14,52,{align:"right"});
+  doc.text("Commande : "+String(o.ref||""),W-14,57,{align:"right"});
+  doc.setTextColor(140,140,140); doc.setFontSize(8); doc.text("FACTURÉ À",14,34);
+  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text((o.client&&o.client.name)||"Client",14,41);
+  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(80,80,80);
+  if(o.client&&o.client.phone) doc.text(String(o.client.phone),14,47);
+  if(o.client&&o.client.zone) doc.text(String(o.client.zone),14,52);
+  let y=70;
+  doc.setFillColor(15,42,74); doc.rect(14,y,W-28,8,"F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
+  doc.text("Désignation",16,y+5.5); doc.text("Qté",W-78,y+5.5,{align:"right"}); doc.text("P.U.",W-48,y+5.5,{align:"right"}); doc.text("Montant",W-16,y+5.5,{align:"right"});
+  y+=8; doc.setTextColor(40,40,40); doc.setFont("helvetica","normal"); doc.setFontSize(9);
+  const pm=n=>(Math.round(n)||0).toLocaleString("fr-FR").replace(/[\s\u202f\u00a0]/g," ")+" F";
+  (o.lines||[]).forEach((l,i)=>{
+    if(y>245){ doc.addPage(); y=20; }
+    if(i%2){ doc.setFillColor(245,241,232); doc.rect(14,y,W-28,7,"F"); }
+    doc.text(String(l.name||"").slice(0,52),16,y+5);
+    doc.text(String(+l.qty||1),W-78,y+5,{align:"right"});
+    doc.text(pm(+l.price||0),W-48,y+5,{align:"right"});
+    doc.text(pm((+l.qty||1)*(+l.price||0)),W-16,y+5,{align:"right"});
+    y+=7;
+  });
+  y+=4; const bx=W-92;
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
+  doc.text("Total",bx,y); doc.text(pm(o.ttc||0),W-16,y,{align:"right"}); y+=6;
+  doc.text("Payé",bx,y); doc.text(pm(o.paid||0),W-16,y,{align:"right"}); y+=6;
+  doc.setFillColor(245,241,232); doc.rect(bx-4,y-4.5,W-16-(bx-4)+4,9,"F");
+  doc.setFont("helvetica","bold"); doc.setFontSize(12);
+  if(o.due>0){ doc.setTextColor(200,94,45); doc.text("RESTE DÛ",bx,y+1.5); doc.text(pm(o.due),W-16,y+1.5,{align:"right"}); }
+  else { doc.setTextColor(46,107,62); doc.text("FACTURE SOLDÉE ✓",bx,y+1.5); }
+  y+=14;
+  if(o.dueDate&&o.due>0){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(90,90,90); doc.text("Échéance de paiement : "+frD(o.dueDate),14,y); }
+  doc.setFontSize(7.5); doc.setTextColor(160,160,160);
+  doc.text("DISTRIVIA Distribution Group · Dakar, Sénégal"+(co.ninea?" · NINEA "+co.ninea:"")+(co.rccm?" · RCCM "+co.rccm:""),W/2,287,{align:"center"});
+  doc.save(String(o.num||"facture")+".pdf");
+}
+window.downloadInvoicePDF=downloadInvoicePDF;
 function printClientInvoice(num){
   const o=_invoiceCache[num]; if(!o) return;
   const co=_invoiceCompany||{};
@@ -1573,11 +1778,31 @@ function printClientInvoice(num){
   if(w){ w.document.write(`<html><head><title>${esc(o.num)}</title><meta charset="utf-8"></head><body onload="window.print()">${html}</body></html>`); w.document.close(); }
 }
 window.printClientInvoice=printClientInvoice;
+function orderTimeline(o){
+  if(o.status==="cancelled") return `<div style="margin:14px 0;padding:10px;border-radius:10px;background:#FBEDEA;color:var(--rouge)"><b>✕ ${statusLabel("cancelled")}</b></div>`;
+  const steps=[
+    {k:"new", label:statusLabel("new"), date:(o.created||"").slice(0,10)},
+    {k:"confirmed", label:statusLabel("confirmed"), date:o.confirmedAt||""},
+    {k:"delivered", label:statusLabel("delivered"), date:o.deliveredAt||""}
+  ];
+  const idx = o.status==="delivered"?2 : o.status==="confirmed"?1 : 0;
+  return `<div style="display:flex;align-items:flex-start;margin:16px 0">${steps.map((s,i)=>{
+    const done=i<=idx;
+    const dot=`<div style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+      background:${done?"var(--vert)":"#E4DECF"};color:${done?"#fff":"var(--gris)"};box-shadow:${i===idx?"0 0 0 4px rgba(46,107,62,.18)":"none"}">${done?"✓":i+1}</div>`;
+    const bar=i<steps.length-1?`<div style="flex:1;height:3px;margin-top:10px;background:${i<idx?"var(--vert)":"#E4DECF"}"></div>`:"";
+    return `<div style="display:flex;flex-direction:column;align-items:center;min-width:74px">
+      ${dot}<div style="font-size:11px;font-weight:${done?"700":"400"};color:${done?"var(--bleu)":"var(--gris)"};margin-top:5px;text-align:center">${s.label}</div>
+      ${s.date&&done?`<div style="font-size:10px;color:var(--gris)">${s.date.split("-").reverse().join("/")}</div>`:""}
+    </div>${bar}`;
+  }).join("")}</div>`;
+}
 function showOrder(id){
   const o=_ordersCache[id]; if(!o) return;
   openModal(`<button class="x" onclick="closeModal()">×</button><h3 style="color:var(--bleu)">Commande ${esc(o.ref)}</h3>
     <p class="muted">${(o.created||"").slice(0,10)} · <span class="badge ${o.status}">${statusLabel(o.status)}</span></p>
-    <table style="margin-top:14px"><tr><th>Article</th><th class="num">Qté</th></tr>
+    ${orderTimeline(o)}
+    <table style="margin-top:6px"><tr><th>Article</th><th class="num">Qté</th></tr>
     ${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}${i.note?`<div class="muted">${esc(i.note)}</div>`:""}</td><td class="num">${i.qty}</td></tr>`).join("")}</table>
     ${o.note?`<p class="muted" style="margin-top:12px"><b>Note :</b> ${esc(o.note)}</p>`:""}
     <p class="muted" style="margin-top:12px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
@@ -1607,6 +1832,7 @@ function clientNewOrderHTML(){
       <div class="card">
         <h3 style="color:var(--bleu); margin-bottom:10px">${t("cart_title")}</h3>
         <div id="cart-body">${cartHTML()}</div>
+        ${cartSuggestionsHTML()}
         ${cart.length?`
         <label>${t("delivery_mode")}</label>
         <select id="o-delivery"><option value="delivery">${t("delivery_home")}</option><option value="pickup">${t("delivery_pickup")}</option></select>
@@ -1619,6 +1845,28 @@ function clientNewOrderHTML(){
         ${myPricing?`<p class="muted" style="margin-top:4px;font-size:12px">${t("est_note")}</p>`:``}
         `:""}
       </div>
+    </div>
+  </div>`;
+}
+/* ===== Suggestions « souvent achetés ensemble » (familles du panier) ===== */
+function cartSuggestionsHTML(){
+  if(!cart.length || !catalogProducts.length) return "";
+  const inCart = new Set(cart.map(l=>l.name));
+  const famsInCart = [...new Set(cart.map(l=>l.family).filter(Boolean))];
+  let pool = catalogProducts.filter(p=> famsInCart.includes(p.family) && !inCart.has(p.name) && !(p.stock!==undefined && p.stock<=0));
+  // favoris d'abord, puis promos, puis le reste
+  pool.sort((a,b)=> (isFav(b.name)-isFav(a.name)) || ((b.promoPrice?1:0)-(a.promoPrice?1:0)));
+  const sugg = pool.slice(0,4);
+  if(!sugg.length) return "";
+  return `<div class="sugg-box">
+    <h4>💡 ${t("sugg_title")}</h4><div class="muted">${t("sugg_hint")}</div>
+    <div class="sugg-list">
+      ${sugg.map(p=>`<div class="sugg-item">
+        <div class="si-img">${p.img?`<img src="${p.img}" alt="">`:"▸"}</div>
+        <div class="si-nm">${esc(p.name)}${isFav(p.name)?' <span style="color:var(--terra)">♥</span>':''}</div>
+        <div class="si-pr">${p.price?money(myPricing?myUnitPrice(p):(p.promoPrice||p.price)):""}</div>
+        <button class="si-add" data-add="${esc(p.name)}|${esc(p.family||"")}" title="+">+</button>
+      </div>`).join("")}
     </div>
   </div>`;
 }
@@ -1659,9 +1907,13 @@ function cartSetQty(i,v){ const n=Math.max(1,Math.round(+v||1)); cart[i].qty=n; 
 window.cartSetQty=cartSetQty;
 function cartRemove(i){ cart.splice(i,1); refreshCartArea(); }
 let _orderSubmitting=false;
-async function submitOrder(){
+function submitOrder(){
   if(!cart.length || _orderSubmitting) return;
-  if(!confirm(t("order_confirm_q"))) return;
+  confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
+}
+window.submitOrder=submitOrder;
+async function _doSubmitOrder(){
+  if(!cart.length || _orderSubmitting) return;
   _orderSubmitting=true;
   try{
   const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
@@ -1680,9 +1932,12 @@ async function submitOrder(){
 
 /* ----- Client: demande de devis ----- */
 let _devisSubmitting=false;
-async function submitDevis(){
+function submitDevis(){
   if(!cart.length || _devisSubmitting) return;
-  if(!confirm(t("devis_send_q"))) return;
+  confirmModal({ title:t("devis_send_q"), body:cartRecapHTML(), okLabel:t("devis_request") }, ()=>_doSubmitDevis());
+}
+async function _doSubmitDevis(){
+  if(!cart.length || _devisSubmitting) return;
   _devisSubmitting=true;
   try{
   const ref="DEV-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
@@ -1785,14 +2040,25 @@ window.downloadDevisPDF=downloadDevisPDF;
 
 /* ===== Conversion devis → commande (côté client Portail) ===== */
 let _convertingDevis = false;
-async function convertDevisToOrder(docId){
+function convertDevisToOrder(docId){
+  if(_convertingDevis) return;
+  const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
+  if(!d){ toast("Devis introuvable."); return; }
+  const lines=(d.quoteLines&&d.quoteLines.length)?d.quoteLines:(d.items||[]);
+  const hasPrices=!!(d.quoteLines&&d.quoteLines.length);
+  const body=`${d.localQuoteNum?`<p class="muted" style="margin-bottom:8px">Devis <b>${esc(d.localQuoteNum)}</b></p>`:""}
+    <table style="width:100%"><tr><th style="text-align:left">${t("recap_items")}</th><th style="text-align:right">Qté</th>${hasPrices?'<th style="text-align:right">P.U.</th>':""}</tr>
+    ${lines.map(l=>`<tr><td>${esc(l.name||"")}</td><td style="text-align:right">${+l.qty||1}</td>${hasPrices?`<td style="text-align:right">${money(+l.price||0)}</td>`:""}</tr>`).join("")}</table>
+    ${(typeof d.quoteTotal==="number"&&d.quoteTotal>0)?`<p style="margin-top:12px;text-align:right"><b>${t("recap_total")} : <span style="color:var(--terra)">${money(d.quoteTotal)}</span></b></p>`:""}`;
+  confirmModal({ title:t("devis_confirm"), body, okLabel:t("devis_convert") }, ()=>_doConvertDevis(docId));
+}
+async function _doConvertDevis(docId){
   if(_convertingDevis) return;
   _convertingDevis = true;
   document.querySelectorAll("[data-convert-devis]").forEach(b=>{ b.disabled=true; });
   try{
     const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
     if(!d){ toast("Devis introuvable."); return; }
-    if(!confirm(t("devis_confirm"))) return;
     const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
     const items=(d.quoteLines&&d.quoteLines.length)
       ? d.quoteLines.map(l=>({name:l.name||"",family:"",qty:+l.qty||1}))
@@ -1822,9 +2088,9 @@ async function clientDevisHTML(){
   }catch(e){ list=[]; }
   window.__devisCache=list;
   if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
-  const devStatus=s=>({new:t("dev_st_new"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
+  const devStatus=s=>({new:t("dev_st_new"),processing:t("dev_st_processing"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
   const devBadge=s=> s==="processed"||s==="accepted"?"delivered":(s==="cancelled"?"cancelled":"new");
-  const isPro = d=> d.status==="processed" && d.quoteLines && d.quoteLines.length;
+  const isPro = d=> (d.status==="processed"||d.status==="accepted") && d.quoteLines && d.quoteLines.length;
   return `<p class="muted" style="margin-bottom:12px">${t("devis_intro")}</p><div class="tablewrap"><table>
     <tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th>${t("ord_col_articles")}</th><th class="num">${t("devis_col_est")}</th><th>${t("inv_col_status")}</th><th></th></tr>
     ${list.map(d=>`<tr>
@@ -1842,6 +2108,26 @@ async function clientDevisHTML(){
 window.clientDevisHTML=clientDevisHTML;
 
 /* Pastille « devis prêt » : un devis chiffré depuis la dernière visite de l'onglet */
+/* Suivi TEMPS RÉEL : dès que DISTRIVIA fait avancer une commande, l'onglet se met à jour tout seul */
+let _ordersLiveAttached=false;
+function attachOrdersLive(){
+  if(_ordersLiveAttached || !CONFIGURED || !session || session.kind!=="client") return;
+  _ordersLiveAttached=true;
+  fbReady().then(()=>{
+    let first=true;
+    fdb.collection("portal_orders").where("client_id","==",session.id).onSnapshot(snap=>{
+      if(first){ first=false; return; }   // ignorer l'instantané initial
+      if(view==="client" && (acctTab==="orders")) renderAcctBody();
+      snap.docChanges().forEach(ch=>{
+        if(ch.type==="modified"){ const d=ch.doc.data();
+          if(d.status==="confirmed") toast("Votre commande "+(d.ref||"")+" est confirmée ✓");
+          if(d.status==="delivered") toast("Votre commande "+(d.ref||"")+" a été livrée ✓");
+        }
+      });
+    }, ()=>{});
+  }).catch(()=>{});
+}
+
 async function refreshDevisDot(){
   try{
     if(!CONFIGURED || !session || session.kind!=="client") return;
@@ -2095,7 +2381,11 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
     }catch(e){ console.warn("Firebase init:",e); }
   }
 })();
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+if("serviceWorker" in navigator){
+  // Enregistrement + mise à jour forcée : évite qu'une PWA installée reste figée sur une ancienne version en cache
+  navigator.serviceWorker.register("sw.js").then(reg=>{ try{ reg.update(); }catch(e){} }).catch(()=>{});
+  try{ navigator.serviceWorker.getRegistrations().then(regs=> regs.forEach(r=>{ try{ r.update(); }catch(e){} })).catch(()=>{}); }catch(e){}
+}
 </script>
 </body>
 </html>
