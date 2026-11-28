@@ -845,38 +845,9 @@ async function loadCatalog(force){
         catalogLoaded = true;
         return; // catalogue public disponible : on ne lit PAS le blob complet
       }
-    }catch(e){ /* pas encore publié : repli ci-dessous */ }
-    const snap = await fdb.collection("distrivia").doc("etat").get();
-    if(snap.exists){
-      const blob = snap.data().blob;
-      if(blob){ const S = JSON.parse(blob);
-        // Coordonnées entreprise éditées dans Gestion
-        if(S.settings && S.settings.company){
-          COMPANY = Object.assign(COMPANY, S.settings.company);
-          if(S.settings.ninea) COMPANY.ninea = S.settings.ninea;
-          if(S.settings.rccm) COMPANY.rccm = S.settings.rccm;
-          try{ localStorage.setItem("distrivia-portail-company", JSON.stringify(COMPANY)); }catch(e){}
-        }
-        if(S.products && S.products.length){
-          const promos = (S.promos||[]).filter(pr=>pr.active!==false && (!pr.expire || pr.expire>=new Date().toISOString().slice(0,10)));
-          catalogProducts = S.products.map(p=>{
-            // trouver la meilleure promo applicable
-            let bestPct=0;
-            promos.forEach(pr=>{
-              const ok = pr.target==="all" || (pr.target.startsWith("fam:")&&pr.target.slice(4)===p.family) || (pr.target.startsWith("prod:")&&+pr.target.slice(5)===p.id);
-              if(ok && pr.pct>bestPct) bestPct=pr.pct;
-            });
-            const promoPrice = bestPct? Math.round(p.price*(1-bestPct/100)) : null;
-            return { id:p.id, name:p.name, family:p.family, price:p.price, img:p.img||null, stock:p.stock, promoPct:bestPct||null, promoPrice };
-          });
-          try{ localStorage.setItem("distrivia-portail-catalog", JSON.stringify(catalogProducts)); }catch(e){}
-          if(S.settings && Array.isArray(S.settings.priceTiers) && S.settings.priceTiers.length){
-            catalogTiers = S.settings.priceTiers.map(tr=>({ name:tr.name, discount:+tr.discount||0 }));
-            try{ localStorage.setItem("distrivia-portail-tiers", JSON.stringify(catalogTiers)); }catch(e){}
-          }
-        }
-      }
-    }
+    }catch(e){ console.warn("Catalogue public:", e); }
+    // SÉCURITÉ : plus aucun repli sur la base complète de Gestion (distrivia/etat).
+    // Si le catalogue public n'est pas encore publié, on garde le cache local de l'appareil.
     catalogLoaded = true;
   }catch(e){ console.warn("Catalogue:", e); }
 }
@@ -1044,19 +1015,12 @@ async function loadTrackOrder(num){
   trackLoading = true;
   try{
     await fbReady();
-    const snap = await fdb.collection("distrivia").doc("etat").get();
-    if(snap.exists){
-      const blob = snap.data().blob;
-      if(blob){ const St = JSON.parse(blob);
-        const o = (St.orders||[]).find(x=>x.num===num);
-        if(o){
-          const cli = (St.clients||[]).find(c=>c.id===o.clientId)||{};
-          trackOrder = { num:o.num, status:o.status, date:o.date, delivered:o.delivered,
-            clientName:cli.name, matricule:cli.matricule,
-            items:o.lines.map(l=>({ name:(St.products.find(p=>p.id===l.productId)||{}).name||"Article", qty:l.qty })),
-            total:o.lines.reduce((a,l)=>a+l.qty*l.price,0) };
-        }
-      }
+    // SÉCURITÉ : document minimal publié par Gestion pour ce seul numéro (plus de lecture de la base complète)
+    const k = await invoiceKey("t", num);
+    const snap = k ? await fdb.collection("portal_track").doc(k).get() : null;
+    if(snap && snap.exists){
+      const d = snap.data()||{};
+      if(d.num===num) trackOrder = { num:d.num, status:d.status, date:d.date, delivered:d.delivered, clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
     }
   }catch(e){ console.warn("track:", e); }
   trackLoading = false;
@@ -1172,7 +1136,7 @@ function toggleFav(name, btn){
 window.toggleFav=toggleFav;
 /* ============================================================
    TARIFS CLIENT — prix personnalisés (catégorie + prix négociés)
-   Source : fiche client dans le blob Gestion (distrivia/etat).
+   Source : document du client publié par Gestion (portal_clientdata).
    Reflète la logique Vague 3 : remise perso si >0, sinon remise
    de la catégorie ; un prix négocié produit est prioritaire.
    ============================================================ */
@@ -1181,21 +1145,9 @@ async function loadMyPricing(){
   if(!CONFIGURED || !session || session.kind!=="client"){ myPricing=null; return; }
   try{
     await fbReady();
-    const snap = await fdb.collection("distrivia").doc("etat").get();
-    if(!snap.exists){ return; }
-    const St = JSON.parse(snap.data().blob||"{}");
-    const myEmail=(session.email||"").toLowerCase(), myName=(session.name||"").toLowerCase();
-    const cli=(St.clients||[]).find(c=> (c.email&&c.email.toLowerCase()===myEmail) || (c.name&&c.name.toLowerCase()===myName));
-    if(!cli){ myPricing=null; return; }
-    const tiers = (St.settings && Array.isArray(St.settings.priceTiers) && St.settings.priceTiers.length) ? St.settings.priceTiers : [{id:"detail",name:"Détail",discount:0}];
-    const tr = tiers.find(x=>x.id===(cli.tier||"detail")) || tiers.find(x=>(+x.discount||0)===0) || tiers[0];
-    myPricing = {
-      tierName: (tr&&tr.name)||"Détail",
-      tierDiscount: +(tr&&tr.discount)||0,
-      remise: +cli.remise||0,
-      customPrices: (cli.customPrices&&typeof cli.customPrices==="object")?cli.customPrices:{},
-      matricule: cli.matricule||"", clientName: cli.name||""
-    };
+    // SÉCURITÉ : tarifs lus dans le document du client connecté (portal_clientdata), publié par Gestion
+    const d = await loadMyClientData();
+    myPricing = (d && d.pricing) ? Object.assign({ tierName:"Détail", tierDiscount:0, remise:0, customPrices:{}, matricule:"", clientName:"" }, d.pricing) : null;
   }catch(e){ console.warn("tarifs client:", e); myPricing=null; }
 }
 function myDiscount(){ if(!myPricing) return 0; return (myPricing.remise>0)?myPricing.remise:(myPricing.tierDiscount||0); }
@@ -1613,30 +1565,39 @@ function orderStatusLabel(s){ const m={new:"ost_new",confirmed:"ost_confirmed",d
 /* ===== Mes factures (lecture depuis Gestion) ===== */
 let _invoiceCache = {};
 let _invoiceCompany = {};
+/* SÉCURITÉ : les factures sont lues dans portal_clientdata/{empreinte}, document publié par Gestion
+   et limité aux factures du client connecté. Le portail ne lit plus la base complète. */
+const INV_SALT = "distrivia-inv-v1:";
+async function invoiceKey(kind, value){
+  const v = String(value||"").trim().toLowerCase(); if(!v || !(window.crypto && crypto.subtle)) return null;
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(INV_SALT + kind + ":" + v));
+  return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,40);
+}
+let _myDataCache = null;   // { key, at, data }
+async function loadMyClientData(force){
+  if(!CONFIGURED || !session) return null;
+  const ident = (session.email||"")+"|"+(session.name||"");
+  if(!force && _myDataCache && _myDataCache.key===ident && Date.now()-_myDataCache.at<60000) return _myDataCache.data;
+  await fbReady();
+  let data = null;
+  const keys=[ await invoiceKey("e", session.email), await invoiceKey("n", session.name) ].filter(Boolean);
+  for(const k of keys){
+    const snap=await fdb.collection("portal_clientdata").doc(k).get();
+    if(snap.exists){ const d=snap.data()||{}; if(d.client && d.client.name){ data=d; break; } }
+  }
+  _myDataCache = { key:ident, at:Date.now(), data };
+  return data;
+}
 async function clientInvoicesHTML(){
   if(!CONFIGURED) return `<div class="card"><p class="muted">${t("inv_none2")}</p></div>`;
   let orders=[]; _invoiceCache={};
   try{
     await fbReady();
-    const snap=await fdb.collection("distrivia").doc("etat").get();
-    if(snap.exists){ const St=JSON.parse(snap.data().blob||"{}");
-      _invoiceCompany = { ninea:(St.settings&&St.settings.ninea)||"", rccm:(St.settings&&St.settings.rccm)||"", tvaEnabled:(St.settings&&St.settings.tvaEnabled), tvaRate:(St.settings&&St.settings.tvaRate)||0 };
-      const myName=(session.name||"").toLowerCase(), myEmail=(session.email||"").toLowerCase();
-      const cli=(St.clients||[]).find(c=> (c.email&&c.email.toLowerCase()===myEmail) || (c.name&&c.name.toLowerCase()===myName));
-      if(cli){
-        const prodName=id=>{ const p=(St.products||[]).find(p=>p.id===id); return p?p.name:""; };
-        orders=(St.orders||[]).filter(o=>o.clientId===cli.id && o.invoiceNum && o.status!=="cancelled").map(o=>{
-          const ttc=o.lines.reduce((a,l)=>a+l.qty*l.price,0);
-          const paid=(o.payments||[]).reduce((a,p)=>a+p.amount,0);
-          const due=Math.max(0,ttc-paid);
-          const obj={ num:o.invoiceNum, ref:o.num, date:o.date, ttc, paid, due, st: due<=0?"paid":(paid>0?"partial":"unpaid"),
-            client:{name:cli.name, matricule:cli.matricule, type:cli.type, phone:cli.phone, zone:cli.zone},
-            lines:o.lines.map(l=>({name:l.name||prodName(l.productId), qty:l.qty, price:l.price})),
-            payMode:o.payMode, dueDate:o.dueDate };
-          _invoiceCache[obj.num]=obj;
-          return obj;
-        }).sort((a,b)=>(a.num<b.num?1:-1));
-      }
+    const d = await loadMyClientData(true);
+    if(d && Array.isArray(d.invoices) && d.invoices.length){
+      _invoiceCompany = d.company||{};
+      orders = d.invoices.map(inv=>Object.assign({}, inv, { client: d.client||{} }));
+      orders.forEach(o=>{ _invoiceCache[o.num]=o; });
     }
   }catch(e){ console.warn("factures:",e); }
   if(!orders.length) return `<div class="card" style="text-align:center"><p class="muted">${t("inv_none")}</p><p class="muted" style="font-size:13px">${t("inv_none2")}</p></div>`;
@@ -2059,6 +2020,12 @@ async function _doConvertDevis(docId){
   try{
     const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
     if(!d){ toast("Devis introuvable."); return; }
+    if(d.status==="accepted"){ toast(t("devis_converted")); return; }
+    if(CONFIGURED){
+      // relecture serveur : le devis a pu être converti depuis un autre appareil ou onglet
+      try{ await fbReady(); const fresh=await fdb.collection("portal_devis").doc(docId).get({source:"server"});
+        if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; } }catch(e){}
+    }
     const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
     const items=(d.quoteLines&&d.quoteLines.length)
       ? d.quoteLines.map(l=>({name:l.name||"",family:"",qty:+l.qty||1}))
