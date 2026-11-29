@@ -374,6 +374,16 @@ table tbody tr:hover, table tr:hover td { background: rgba(245,241,232,.55); }
 ::selection { background: rgba(200,94,45,.25); }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Phase 2 — charte graphique : Montserrat (titres, boutons) + Inter (texte) */
+  body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;}
+  h1,h2,h3,.title,.btn,button,.eyebrow,.wordmark,.logo{font-family:'Montserrat','Inter','Segoe UI',system-ui,sans-serif;}
+  @media(min-width:761px){ .navlinks{flex-wrap:nowrap; align-items:center;} .navlinks .langsel{width:auto; margin:0 0 0 6px;} }
+  /* Accessibilité (A-18) : focus clavier visible */
+  :focus-visible{outline:3px solid #C85E2D; outline-offset:2px; border-radius:6px;}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -451,9 +461,9 @@ const FAMILIES = [
 
 const SERVICES = [
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="1.5" y="6" width="13" height="10" rx="1.5"/><path d="M14.5 9h3.8l3.2 3.2V16h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>', t:"Livraison 48 h sur Dakar", d:"Tournées à jour fixe par zone. Vous savez quand DISTRIVIA passe."},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', t:"Stock permanent", d:"Zéro rupture sur le cœur de gamme, même pendant les pics de fêtes."},
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', t:"Disponibilité en temps réel", d:"Le stock affiché au catalogue est celui de l'entrepôt, mis à jour à chaque livraison."},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M3 12l8.6-8.6a2 2 0 0 1 1.4-.6H20a1 1 0 0 1 1 1v7a2 2 0 0 1-.6 1.4L11.8 21a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8z"/><circle cx="16.5" cy="7.5" r="1.4"/></svg>', t:"Prix de gros affichés", d:"Prix carton, palette et contrat — transparents, sans marchandage."},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 2.5h12V21l-2.5-1.6L13 21l-2.5-1.6L8 21l-2.5-1.6L6 21z" fill="none"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg>', t:"Facture systématique", d:"Conformité réglementaire garantie sur chaque produit livré."},
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 2.5h12V21l-2.5-1.6L13 21l-2.5-1.6L8 21l-2.5-1.6L6 21z" fill="none"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg>', t:"Reçu à chaque paiement", d:"Chaque versement à la caisse donne un reçu, retrouvé ensuite dans votre espace client."},
 ];
 
 /* ---------- État ---------- */
@@ -661,7 +671,7 @@ const I18N = {
   hero_cta2:{fr:"Voir le catalogue",en:"View catalog",zh:"查看目录",es:"Ver catálogo"},
   hero_band1:{fr:"FAMILLES DE PRODUITS",en:"PRODUCT FAMILIES",zh:"产品系列",es:"FAMILIAS DE PRODUCTOS"},
   hero_band2:{fr:"DÉLAI DE LIVRAISON",en:"DELIVERY TIME",zh:"配送时间",es:"PLAZO DE ENTREGA"},
-  hero_band3:{fr:"CONFORME ANTI-PLASTIQUE",en:"ANTI-PLASTIC COMPLIANT",zh:"符合禁塑规定",es:"CONFORME ANTIPLÁSTICO"},
+  hero_band3:{fr:"PRODUITS AU CATALOGUE",en:"PRODUCTS IN CATALOG",zh:"目录产品",es:"PRODUCTOS EN CATÁLOGO"},
   why_eyebrow:{fr:"Pourquoi DISTRIVIA",en:"Why DISTRIVIA",zh:"为何选择 DISTRIVIA",es:"Por qué DISTRIVIA"},
   why_title:{fr:"Un seul fournisseur, tout votre approvisionnement",en:"One supplier, all your sourcing",zh:"一个供应商，满足全部采购",es:"Un solo proveedor, todo su abastecimiento"},
   why_lead:{fr:"Nous combinons prix de gros, stock permanent, livraison fiable et conformité réglementaire — ce qu'aucun acteur du marché ne réunit aujourd'hui.",en:"We combine wholesale prices, permanent stock, reliable delivery and regulatory compliance — something no other player offers today.",zh:"我们结合批发价格、常备库存、可靠配送和合规保障——这是目前市场上独一无二的。",es:"Combinamos precios de mayorista, stock permanente, entrega fiable y conformidad normativa — algo que ningún actor del mercado reúne hoy."},
@@ -987,6 +997,14 @@ function announcementsHTML(){
 /* ============================================================
    RENDER
    ============================================================ */
+/* A-18 : donne un nom accessible aux boutons-icônes et aux champs qui n'en ont pas */
+function a11yPass(root){
+  try{
+    (root||document).querySelectorAll("button, a[onclick]").forEach(b=>{ if(b.getAttribute("aria-label")) return; const txt=(b.textContent||"").trim(); if(!txt){ const l=b.getAttribute("title")||b.dataset.label; if(l) b.setAttribute("aria-label", l); } });
+    (root||document).querySelectorAll("input:not([type=hidden]), select, textarea").forEach(i=>{ if(i.getAttribute("aria-label")||i.id&&document.querySelector('label[for="'+i.id+'"]')) return; const prev=i.previousElementSibling; const l=(prev&&prev.tagName==="LABEL"&&prev.textContent.trim())||i.getAttribute("placeholder")||i.getAttribute("title"); if(l) i.setAttribute("aria-label", l); });
+  }catch(e){}
+}
+new MutationObserver(()=>{ clearTimeout(window.__a11yT); window.__a11yT=setTimeout(()=>a11yPass(), 120); }).observe(document.documentElement, { childList:true, subtree:true });
 function render(){
   const v = {
     home:vHome, "client-auth":()=>vAuth("client"), client:vClientSpace,
@@ -1166,9 +1184,9 @@ function vHome(){
       <button class="btn lg ghost" onclick="go('catalog')">${t("hero_cta2")}</button>
     </div>
     <div class="heroband">
-      <div class="it"><span class="n">7</span><span class="l">${t("hero_band1")}</span></div>
+      <div class="it"><span class="n">${(catalogProducts&&catalogProducts.length)?new Set(catalogProducts.map(p=>p.family).filter(Boolean)).size:FAMILIES.length}</span><span class="l">${t("hero_band1")}</span></div>
       <div class="it"><span class="n">48 h</span><span class="l">${t("hero_band2")}</span></div>
-      <div class="it"><span class="n">100 %</span><span class="l">${t("hero_band3")}</span></div>
+      <div class="it"><span class="n">${(catalogProducts&&catalogProducts.length)||"—"}</span><span class="l">${t("hero_band3")}</span></div>
     </div>
   </div></div>
 
