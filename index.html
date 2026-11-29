@@ -183,6 +183,36 @@
   .badge{display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#fff;}
   .badge.new{background:var(--gris);} .badge.confirmed{background:var(--bleu);} .badge.delivered{background:var(--vert);}
   .badge.cancelled{background:var(--rouge);} .badge.pending{background:var(--terra);} .badge.resolved{background:var(--vert);}
+  .badge.shipping{background:var(--jaune);} .badge.paid{background:#1f5530;} .badge.staff{background:#E4DECF;color:var(--bleu);} .badge.web{background:#EAF0F7;color:var(--bleu);}
+  .pill.in-cart{background:#EAF0F7;border-color:var(--bleu);}
+  .ocards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);}
+  .ocard{min-width:0;background:#fff;border:1px solid #E8E2D4;border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(15,42,74,.05);}
+  .ocard-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+  .ocard-ref{font-weight:800;color:var(--bleu);font-size:15px;}
+  .ocard-sub{font-size:12px;color:var(--gris);margin-top:2px;}
+  .ocard-items{font-size:13px;color:#444;margin:10px 0 0;line-height:1.5;}
+  .ocard-f{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #E8E2D4;}
+  .ocard-tot{font-weight:800;color:var(--bleu);} .ocard-tot small{font-weight:600;color:var(--terra);margin-left:6px;}
+  .ostep{display:flex;align-items:flex-start;margin:14px 0 4px;}
+  .ostep .st{display:flex;flex-direction:column;align-items:center;min-width:58px;}
+  .ostep .dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#E4DECF;color:var(--gris);}
+  .ostep .st.done .dot{background:var(--vert);color:#fff;} .ostep .st.cur .dot{box-shadow:0 0 0 4px rgba(46,107,62,.18);}
+  .ostep .lb{font-size:10.5px;margin-top:4px;text-align:center;color:var(--gris);} .ostep .st.done .lb{color:var(--bleu);font-weight:700;}
+  .ostep .bar{flex:1;height:3px;margin-top:9px;background:#E4DECF;} .ostep .bar.done{background:var(--vert);}
+  @media (max-width:600px){
+    .acctnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;}
+    .acctnav::-webkit-scrollbar{display:none;}
+    .acctnav button{white-space:nowrap;padding:10px 12px;flex:0 0 auto;}
+    .ostep .st{min-width:0;flex:0 0 auto;max-width:62px;}
+    .ostep .lb{font-size:9.5px;line-height:1.2;}
+    .ostep .bar{min-width:6px;}
+    .ostep .st .lb + .lb{display:none;}
+    .ocard{padding:12px;}
+    .ocard-f{flex-direction:column;align-items:stretch;}
+    .ocard-f .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;}
+    .ocard-f .btn{width:100%;padding-left:6px;padding-right:6px;}
+  }
+  .ocancel{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:#FBEDEA;color:var(--rouge);font-weight:700;font-size:13px;}
   .tablewrap{overflow-x:auto; background:#fff; border-radius:14px; box-shadow:var(--ombre); padding:6px;}
 
   /* CART */
@@ -707,6 +737,23 @@ const I18N = {
   ord_details:{fr:"Détails",en:"Details",zh:"详情",es:"Detalles"},
   ord_cart_btn:{fr:"Panier",en:"Cart",zh:"购物车",es:"Carrito"},
   ost_new:{fr:"Reçue",en:"Received",zh:"已收到",es:"Recibida"},
+  ost_accepted:{fr:"Acceptée",en:"Accepted",zh:"已接受",es:"Aceptada"},
+  ost_shipping:{fr:"En livraison",en:"Out for delivery",zh:"配送中",es:"En reparto"},
+  ost_paid:{fr:"Payée",en:"Paid",zh:"已付款",es:"Pagada"},
+  ost_saved:{fr:"Enregistrée",en:"Registered",zh:"已登记",es:"Registrada"},
+  ost_waiting:{fr:"En attente de validation par DISTRIVIA",en:"Awaiting confirmation by DISTRIVIA",zh:"等待 DISTRIVIA 确认",es:"Pendiente de validación por DISTRIVIA"},
+  ord_ch_web:{fr:"Commande en ligne",en:"Online order",zh:"在线订单",es:"Pedido en línea"},
+  ord_ch_staff:{fr:"Saisie par DISTRIVIA",en:"Entered by DISTRIVIA",zh:"DISTRIVIA 录入",es:"Registrado por DISTRIVIA"},
+  ord_total:{fr:"Total",en:"Total",zh:"合计",es:"Total"},
+  ord_est:{fr:"Estimation",en:"Estimate",zh:"估计",es:"Estimación"},
+  ord_due:{fr:"reste à payer",en:"left to pay",zh:"待付",es:"pendiente"},
+  ord_invoice:{fr:"Voir la facture",en:"View invoice",zh:"查看发票",es:"Ver factura"},
+  ord_filter_all:{fr:"Toutes",en:"All",zh:"全部",es:"Todas"},
+  ord_filter_open:{fr:"En cours",en:"In progress",zh:"进行中",es:"En curso"},
+  ord_filter_done:{fr:"Terminées",en:"Completed",zh:"已完成",es:"Terminadas"},
+  ord_live:{fr:"Mise à jour en temps réel",en:"Live updates",zh:"实时更新",es:"Actualización en tiempo real"},
+  ord_sent_title:{fr:"Commande envoyée",en:"Order sent",zh:"订单已发送",es:"Pedido enviado"},
+  ord_sent_body:{fr:"DISTRIVIA va valider votre commande. Vous suivrez chaque étape ici, en temps réel.",en:"DISTRIVIA will confirm your order. Follow every step here, live.",zh:"DISTRIVIA 将确认您的订单。您可以在此实时跟踪每一步。",es:"DISTRIVIA validará su pedido. Siga cada etapa aquí, en tiempo real."},
   ost_confirmed:{fr:"Confirmée",en:"Confirmed",zh:"已确认",es:"Confirmada"},
   ost_delivered:{fr:"Livrée",en:"Delivered",zh:"已送达",es:"Entregada"},
   ost_cancelled:{fr:"Annulée",en:"Cancelled",zh:"已取消",es:"Cancelada"},
@@ -995,10 +1042,11 @@ function vTrack(){
     <div class="card" style="padding:22px">
       <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:12px">
         <div><div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px">${t("inv_col_status")}</div>
-          <div style="font-size:18px;font-weight:800;color:var(--bleu)">${statusLabels[o.status]||o.status||""}</div></div>
+          <div style="font-size:18px;font-weight:800;color:var(--bleu)">${o.stage?stageLabel(o.stage,"web"):(statusLabels[o.status]||o.status||"")}</div></div>
         <div style="text-align:right"><div style="font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px">${t("inv_col_date")}</div>
           <div style="font-weight:700">${esc((o.date||o.created||"").slice(0,10))}</div></div>
       </div>
+      ${o.stage?stepperHTML({stage:o.stage, channel:"web", date:o.date}):""}
       ${o.clientName||o.client_name?`<p style="margin-bottom:10px"><b>${t("inv_billed")||"Client"} :</b> ${esc(o.clientName||o.client_name)}${o.matricule?" ("+esc(o.matricule)+")":""}</p>`:""}
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         <tr style="background:var(--bleu);color:#fff"><th style="padding:8px 10px;text-align:left">${t("ord_col_articles")}</th><th style="padding:8px 10px;text-align:right">${t("appt_subject")==="Objet"?"Qté":"Qty"}</th></tr>
@@ -1020,7 +1068,7 @@ async function loadTrackOrder(num){
     const snap = k ? await fdb.collection("portal_track").doc(k).get() : null;
     if(snap && snap.exists){
       const d = snap.data()||{};
-      if(d.num===num) trackOrder = { num:d.num, status:d.status, date:d.date, delivered:d.delivered, clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
+      if(d.num===num || d.webRef===num || d.lookup===num) trackOrder = { num:d.num, webRef:d.webRef||"", stage:d.stage||"", status:d.status, date:d.date, delivered:d.delivered, clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
     }
   }catch(e){ console.warn("track:", e); }
   trackLoading = false;
@@ -1161,10 +1209,15 @@ function myUnitPrice(prod){
   if(prod.promoPrice && prod.promoPrice<p) p=prod.promoPrice;
   return p;
 }
+function unitPriceFor(prod){
+  if(!prod) return null;
+  if(myPricing) return myUnitPrice(prod);
+  const p = prod.promoPrice || prod.price;          // pas encore de tarif client : prix public (ou promo)
+  return (typeof p==="number" && p>0) ? p : null;
+}
 function cartEstimate(){
-  if(!myPricing) return null;
   let sum=0, any=false;
-  cart.forEach(l=>{ const prod=catalogProducts.find(p=>p.name===l.name); const pu=prod?myUnitPrice(prod):null; if(pu!=null){ sum+=pu*l.qty; any=true; } });
+  cart.forEach(l=>{ const prod=catalogProducts.find(p=>p.name===l.name); const pu=unitPriceFor(prod); if(pu!=null){ sum+=pu*l.qty; any=true; } });
   return any?sum:null;
 }
 let _negoSubmitting=false;
@@ -1217,7 +1270,14 @@ function myPricesHTML(){
 }
 function reorderFrom(id){
   const o=_ordersCache[id]; if(!o||!Array.isArray(o.items)) return;
-  o.items.forEach(it=>{ const ex=cart.find(l=>l.name===it.name); if(ex) ex.qty+=(it.qty||1); else cart.push({name:it.name, family:it.family||"", qty:it.qty||1}); });
+  let skipped=0;
+  o.items.forEach(it=>{
+    const prod = catalogProducts.find(p=>(it.productId!=null && String(p.id)===String(it.productId))) || catalogProducts.find(p=>p.name===it.name);
+    if(catalogProducts.length && !prod){ skipped++; return; }        // article retiré du catalogue
+    const name = prod ? prod.name : it.name;
+    const ex=cart.find(l=>l.name===name); if(ex) ex.qty+=(+it.qty||1); else cart.push({name, family:(prod&&prod.family)||it.family||"", qty:+it.qty||1});
+  });
+  if(skipped) setTimeout(()=>toast(skipped+" article(s) n'est plus au catalogue"), 1200);
   acctTab="new"; if(view!=="client"){ go("client"); } else { render(); } toast(t("reorder_done"));
 }
 window.reorderFrom=reorderFrom;
@@ -1546,18 +1606,81 @@ async function renderAcctBody(){
 
 /* ----- Client: orders list ----- */
 let _ordersCache = {};   // id -> order (pour le détail)
+let ordFilter = "all";
+/* Les commandes du client = ses commandes en ligne (portal_orders) + TOUTES ses commandes dans Gestion
+   (y compris celles saisies par l'équipe), publiées dans son document client. Gestion fait foi pour l'étape. */
+function buildMyOrders(web, data){
+  const g = (data && Array.isArray(data.orders)) ? data.orders : [];
+  const out = [];
+  const webRefs = new Set();
+  (web||[]).forEach(w=>{
+    webRefs.add(w.ref);
+    const go = g.find(o=>o.webRef===w.ref);
+    let stage = go ? go.stage : (w.status==="cancelled" ? "cancelled" : w.status==="new" ? "new" : (w.stage || (w.status==="delivered"?"delivered":"confirmed")));
+    out.push({ key:w.id||w.ref, ref:go?go.num:w.ref, webRef:w.ref, channel:"web", stage,
+      date:(w.created||"").slice(0,10), confirmedAt:w.confirmedAt||(go?go.date:""), deliveredAt:(go&&go.deliveredDate)||w.deliveredAt||"",
+      items: go ? go.lines : (w.items||[]).map(i=>({ name:i.name, qty:i.qty, price:i.estPrice })),
+      total: go ? go.total : (w.estTotal||null), estimated: !go, paid: go?go.paid:0, due: go?go.due:null,
+      invoiceNum: go?go.invoiceNum:"", blNum: go?go.blNum:"", delivery:w.delivery, zone:w.zone, note:w.note, raw:w });
+  });
+  g.forEach(o=>{
+    if(o.webRef && webRefs.has(o.webRef)) return;
+    out.push({ key:"g:"+o.num, ref:o.num, webRef:o.webRef||"", channel:o.channel||"staff", stage:o.stage, date:o.date||"",
+      confirmedAt:o.date||"", deliveredAt:o.deliveredDate||"", items:o.lines||[], total:o.total, estimated:false, paid:o.paid, due:o.due,
+      invoiceNum:o.invoiceNum||"", blNum:o.blNum||"", delivery:o.deliveryMode==="pickup"?"pickup":"delivery", zone:"", note:"" });
+  });
+  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || String(b.ref).localeCompare(String(a.ref)));
+}
+function stageLabel(st, channel){ return ({ new:t("ost_new"), confirmed:channel==="staff"?t("ost_saved"):t("ost_accepted"), shipping:t("ost_shipping"), delivered:t("ost_delivered"), paid:t("ost_paid"), cancelled:t("ost_cancelled") })[st] || st; }
+function stageBadge(st){ return ({ new:"new", confirmed:"confirmed", shipping:"shipping", delivered:"delivered", paid:"paid", cancelled:"cancelled" })[st] || "new"; }
+function stepperHTML(o){
+  if(o.stage==="cancelled") return `<div class="ocancel">✕ ${t("ost_cancelled")}</div>`;
+  const order = o.channel==="staff" ? ["confirmed","shipping","delivered","paid"] : ["new","confirmed","shipping","delivered","paid"];
+  const idx=Math.max(0, order.indexOf(o.stage));
+  const dates={ new:o.date, confirmed:o.confirmedAt, delivered:o.deliveredAt };
+  return `<div class="ostep">${order.map((k,i)=>{
+    const done=i<=idx, cur=i===idx;
+    const lb = stageLabel(k, o.channel);
+    const d = dates[k] && done ? `<div class="lb" style="font-weight:400">${String(dates[k]).slice(0,10).split("-").reverse().join("/")}</div>` : "";
+    return `<div class="st ${done?"done":""} ${cur?"cur":""}"><div class="dot">${done?"✓":i+1}</div><div class="lb">${lb}</div>${d}</div>${i<order.length-1?`<div class="bar ${i<idx?"done":""}"></div>`:""}`;
+  }).join("")}</div>`;
+}
 async function clientOrdersHTML(){
-  const list=await dbList("portal_orders","client_id",session.id);
-  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:14px">${t("ord_none")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  const [web, data] = await Promise.all([
+    dbList("portal_orders","client_id",session.id).catch(()=>[]),
+    loadMyClientData(true).catch(()=>null)
+  ]);
+  const list = buildMyOrders(web, data);
   _ordersCache = {};
-  list.forEach(o=>{ _ordersCache[o.id||o.ref] = o; });
-  return `<div class="tablewrap"><table>
-    <tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th>${t("ord_col_articles")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${list.map(o=>`<tr><td><b>${esc(o.ref)}</b></td><td>${(o.created||"").slice(0,10)}</td>
-      <td>${(o.items||[]).map(i=>i.qty+"× "+esc(i.name)).join(", ")}</td>
-      <td><span class="badge ${o.status}">${orderStatusLabel(o.status)}</span></td>
-      <td><button class="btn sm outline" data-vieworder="${esc(o.id||o.ref)}">${t("ord_details")}</button> <button class="btn sm" data-reorder="${esc(o.id||o.ref)}">${t("reorder")}</button></td></tr>`).join("")}
-  </table></div>`;
+  list.forEach(o=>{ _ordersCache[o.key] = o; });
+  attachOrdersLive();
+  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:14px">${t("ord_none")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  const isOpen = o => !["delivered","paid","cancelled"].includes(o.stage);
+  const shown = list.filter(o => ordFilter==="all" ? true : ordFilter==="open" ? isOpen(o) : !isOpen(o));
+  const nOpen = list.filter(isOpen).length;
+  const chip=(k,l)=>`<button class="btn sm ${ordFilter===k?"":"outline"}" onclick="ordFilter='${k}';renderAcctBody()">${l}</button>`;
+  return `<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+      <div class="row" style="gap:6px">${chip("all",t("ord_filter_all")+" ("+list.length+")")}${chip("open",t("ord_filter_open")+" ("+nOpen+")")}${chip("done",t("ord_filter_done"))}</div>
+      <span class="muted" style="font-size:12px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vert);margin-right:5px"></span>${t("ord_live")}</span>
+    </div>
+    <div class="ocards">${shown.map(o=>`<div class="ocard">
+      <div class="ocard-h">
+        <div><div class="ocard-ref">${esc(o.ref)}</div>
+          <div class="ocard-sub">${o.date?esc(o.date.split("-").reverse().join("/")):""} · <span class="badge ${o.channel==="web"?"web":"staff"}">${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}</span>${o.webRef&&o.webRef!==o.ref?` · ${esc(o.webRef)}`:""}</div></div>
+        <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span>
+      </div>
+      ${o.stage==="new"?`<div class="muted" style="font-size:12.5px;margin-top:8px">${t("ost_waiting")}</div>`:""}
+      ${stepperHTML(o)}
+      <div class="ocard-items">${(o.items||[]).map(i=>`${+i.qty||0}× ${esc(i.name||"")}`).join(" · ")}</div>
+      <div class="ocard-f">
+        <div class="ocard-tot">${o.total!=null&&o.total!==""?`${o.estimated?t("ord_est"):t("ord_total")} : ${money(o.total)}${(!o.estimated&&o.due>0&&["delivered","shipping","confirmed"].includes(o.stage)&&o.invoiceNum)?`<small>${money(o.due)} ${t("ord_due")}</small>`:""}`:""}</div>
+        <div class="row" style="gap:6px">
+          ${o.invoiceNum?`<button class="btn sm outline" onclick="setTab('invoices')">${t("ord_invoice")}</button>`:""}
+          <button class="btn sm outline" data-vieworder="${esc(o.key)}">${t("ord_details")}</button>
+          <button class="btn sm" data-reorder="${esc(o.key)}">${t("reorder")}</button>
+        </div>
+      </div>
+    </div>`).join("") || `<p class="muted">—</p>`}</div>`;
 }
 function statusLabel(s){ return {new:"Reçue",confirmed:"Confirmée",delivered:"Livrée",cancelled:"Annulée",pending:"En attente",resolved:"Résolue"}[s]||s; }
 function orderStatusLabel(s){ const m={new:"ost_new",confirmed:"ost_confirmed",delivered:"ost_delivered",cancelled:"ost_cancelled",pending:"ost_pending",resolved:"ost_resolved"}; return m[s]?t(m[s]):s; }
@@ -1760,15 +1883,23 @@ function orderTimeline(o){
 }
 function showOrder(id){
   const o=_ordersCache[id]; if(!o) return;
-  openModal(`<button class="x" onclick="closeModal()">×</button><h3 style="color:var(--bleu)">Commande ${esc(o.ref)}</h3>
-    <p class="muted">${(o.created||"").slice(0,10)} · <span class="badge ${o.status}">${statusLabel(o.status)}</span></p>
-    ${orderTimeline(o)}
-    <table style="margin-top:6px"><tr><th>Article</th><th class="num">Qté</th></tr>
-    ${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}${i.note?`<div class="muted">${esc(i.note)}</div>`:""}</td><td class="num">${i.qty}</td></tr>`).join("")}</table>
+  const hasPrices=(o.items||[]).some(i=>i.price!=null);
+  openModal(`<button class="x" onclick="closeModal()">×</button>
+    <h3 style="color:var(--bleu)">${esc(o.ref)}</h3>
+    <p class="muted">${o.date?esc(o.date.split("-").reverse().join("/")):""} · ${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}${o.webRef&&o.webRef!==o.ref?" · "+esc(o.webRef):""} · <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span></p>
+    ${stepperHTML(o)}
+    <div class="tablewrap"><table style="margin-top:6px"><tr><th>${t("ord_col_articles")}</th><th class="num">Qté</th>${hasPrices?`<th class="num">PU</th><th class="num">${t("ord_total")}</th>`:""}</tr>
+    ${(o.items||[]).map(i=>`<tr><td>${esc(i.name||"")}</td><td class="num">${+i.qty||0}</td>${hasPrices?`<td class="num">${i.price!=null?money(i.price):"—"}</td><td class="num">${i.price!=null?money(i.price*(+i.qty||0)):"—"}</td>`:""}</tr>`).join("")}
+    ${o.total!=null&&o.total!==""?`<tr><td colspan="${hasPrices?3:1}" style="text-align:right"><b>${o.estimated?t("ord_est"):t("ord_total")}</b></td><td class="num"><b>${money(o.total)}</b></td></tr>`:""}
+    </table></div>
+    ${!o.estimated&&o.invoiceNum?`<p style="margin-top:10px">Facture <b>${esc(o.invoiceNum)}</b> · ${money(o.paid||0)} payé${o.due>0?` · <b style="color:var(--terra)">${money(o.due)} ${t("ord_due")}</b>`:""}</p>`:""}
+    ${o.blNum?`<p class="muted">Bon de livraison : <b>${esc(o.blNum)}</b></p>`:""}
     ${o.note?`<p class="muted" style="margin-top:12px"><b>Note :</b> ${esc(o.note)}</p>`:""}
-    <p class="muted" style="margin-top:12px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
-    ${o.localNum?`<p class="muted">Référence interne : <b>${esc(o.localNum)}</b></p>`:""}
-    <button class="btn full" style="margin-top:16px" onclick="closeModal()">Fermer</button>`);
+    <p class="muted" style="margin-top:8px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      ${o.invoiceNum?`<button class="btn outline" style="flex:1" onclick="closeModal();setTab('invoices')">${t("ord_invoice")}</button>`:""}
+      <button class="btn" style="flex:1" onclick="closeModal();reorderFrom('${esc(o.key)}')">${t("reorder")}</button>
+    </div>`);
 }
 function bindOrderDetails(){
   document.querySelectorAll("[data-vieworder]").forEach(b=> b.onclick = ()=> showOrder(b.dataset.vieworder));
@@ -1786,7 +1917,8 @@ function clientNewOrderHTML(){
         <h3 style="color:var(--bleu); margin-bottom:6px">${t("choose_products")}</h3>
         <p class="muted" style="margin-bottom:12px">${t("choose_hint")}</p>
         ${fams.map(f=>`<div style="margin-bottom:14px"><div style="font-weight:700; color:var(--bleu); margin-bottom:6px">${f.emoji||"▸"} ${esc(f.name)}</div>
-          <div>${f.items.map(i=>`<span class="pill" data-add="${esc(i.name)}|${esc(f.name)}">${esc(i.name)} +</span>`).join("")}</div></div>`).join("")}
+          <div>${f.items.map(i=>{ const pr=catalogProducts.find(p=>p.name===i.name); const pu=unitPriceFor(pr); const inCart=cart.find(l=>l.name===i.name);
+            return `<span class="pill${inCart?" in-cart":""}" data-add="${esc(i.name)}|${esc(f.name)}">${esc(i.name)}${pu!=null?` <b style="color:var(--terra);font-weight:700">· ${money(pu)}</b>`:""}${inCart?` <b>×${inCart.qty}</b>`:" +"}</span>`; }).join("")}</div></div>`).join("")}
       </div>
     </div>
     <div>
@@ -1820,7 +1952,7 @@ function cartSuggestionsHTML(){
   const sugg = pool.slice(0,4);
   if(!sugg.length) return "";
   return `<div class="sugg-box">
-    <h4>💡 ${t("sugg_title")}</h4><div class="muted">${t("sugg_hint")}</div>
+    <h4><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>${t("sugg_title")}</h4><div class="muted">${t("sugg_hint")}</div>
     <div class="sugg-list">
       ${sugg.map(p=>`<div class="sugg-item">
         <div class="si-img">${p.img?`<img src="${p.img}" alt="">`:"▸"}</div>
@@ -1839,7 +1971,7 @@ function cartHTML(){
   if(!cart.length) return `<p class="muted">${t("cart_empty")}</p>`;
   const lines = cart.map((l,i)=>{
     const prod = catalogProducts.find(p=>p.name===l.name);
-    const pu = prod ? myUnitPrice(prod) : null;
+    const pu = unitPriceFor(prod);
     const lineTot = pu!=null ? pu*l.qty : null;
     return `<div class="cartline">
     <div><div style="font-weight:600">${esc(l.name)}</div><div class="muted">${esc(l.family)}${pu!=null?` · ${money(pu)}${isMyNegotiated(prod)?` <span class="myprice-tag neg">${t("negotiated")}</span>`:""}`:""}</div></div>
@@ -1880,13 +2012,18 @@ async function _doSubmitOrder(){
   const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
   const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
     client_phone:(el("o-phone")?el("o-phone").value.trim():((session&&session.phone)||""))||"",
-    items:cart.map(l=>({name:l.name||"",family:l.family||"",qty:+l.qty||1})), note:(el("o-note")?el("o-note").value.trim():"")||"",
+    items:cart.map(l=>{ const prod=catalogProducts.find(p=>p.name===l.name);
+      return {name:l.name||"",family:l.family||"",qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:unitPriceFor(prod)}; }),
+    note:(el("o-note")?el("o-note").value.trim():"")||"",
     delivery:(el("o-delivery")?el("o-delivery").value:"delivery")||"delivery", zone:(el("o-zone")?el("o-zone").value.trim():"")||"",
+    estTotal:(()=>{ const e=cartEstimate(); return (typeof e==="number"&&isFinite(e))?e:null; })(),
     status:"new", created:nowISO() };
   try{
     await dbInsert("portal_orders", row);
     cart=[]; acctTab="orders"; render();
-    toast("Commande "+ref+" envoyée ✓");
+    openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(ref)}</p><p class="muted">${t("ord_sent_body")}</p>
+      <button class="btn full" style="margin-top:16px" onclick="closeModal()">OK</button></div>`);
   }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
   }finally{ _orderSubmitting=false; }
 }
@@ -2077,24 +2214,42 @@ window.clientDevisHTML=clientDevisHTML;
 /* Pastille « devis prêt » : un devis chiffré depuis la dernière visite de l'onglet */
 /* Suivi TEMPS RÉEL : dès que DISTRIVIA fait avancer une commande, l'onglet se met à jour tout seul */
 let _ordersLiveAttached=false;
+let _stageSeen = null;   // réf -> étape, pour annoncer les changements
+function _announceStages(list){
+  const now={}; list.forEach(o=>{ now[o.key]=o.stage; });
+  if(_stageSeen){
+    list.forEach(o=>{
+      const before=_stageSeen[o.key]; if(!before || before===o.stage) return;
+      const msg={ confirmed:"est acceptée ✓", shipping:"est en cours de livraison", delivered:"a été livrée ✓", paid:"est réglée ✓", cancelled:"a été annulée" }[o.stage];
+      if(msg) toast("Votre commande "+o.ref+" "+msg);
+    });
+  }
+  _stageSeen=now;
+}
+/* Suivi TEMPS RÉEL : commandes en ligne + document client publié par Gestion */
 function attachOrdersLive(){
   if(_ordersLiveAttached || !CONFIGURED || !session || session.kind!=="client") return;
   _ordersLiveAttached=true;
-  fbReady().then(()=>{
-    let first=true;
+  let web=null, data=undefined, timer=null;
+  const refresh=()=>{ clearTimeout(timer); timer=setTimeout(()=>{
+    if(web===null || data===undefined) return;
+    _myDataCache = { key:(session.email||"")+"|"+(session.name||""), at:Date.now(), data };
+    if(data && data.pricing){ myPricing = Object.assign({ tierName:"Détail", tierDiscount:0, remise:0, customPrices:{}, matricule:"", clientName:"" }, data.pricing); }
+    _announceStages(buildMyOrders(web, data));
+    if(view==="client" && acctTab==="orders" && !document.querySelector(".modalbg")) renderAcctBody();
+  }, 250); };
+  fbReady().then(async ()=>{
     fdb.collection("portal_orders").where("client_id","==",session.id).onSnapshot(snap=>{
-      if(first){ first=false; return; }   // ignorer l'instantané initial
-      if(view==="client" && (acctTab==="orders")) renderAcctBody();
-      snap.docChanges().forEach(ch=>{
-        if(ch.type==="modified"){ const d=ch.doc.data();
-          if(d.status==="confirmed") toast("Votre commande "+(d.ref||"")+" est confirmée ✓");
-          if(d.status==="delivered") toast("Votre commande "+(d.ref||"")+" a été livrée ✓");
-        }
-      });
+      web = snap.docs.map(d=>Object.assign({ id:d.id }, d.data())); refresh();
     }, ()=>{});
+    const keys=[ await invoiceKey("e", session.email), await invoiceKey("n", session.name) ].filter(Boolean);
+    const found={};
+    keys.forEach(k=> fdb.collection("portal_clientdata").doc(k).onSnapshot(snap=>{
+      found[k] = snap.exists ? snap.data() : null;
+      data = keys.map(x=>found[x]).find(d=>d && d.client && d.client.name) || null; refresh();
+    }, ()=>{ found[k]=null; data = data===undefined ? null : data; refresh(); }));
   }).catch(()=>{});
 }
-
 async function refreshDevisDot(){
   try{
     if(!CONFIGURED || !session || session.kind!=="client") return;
@@ -2350,8 +2505,8 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
 })();
 if("serviceWorker" in navigator){
   // Enregistrement + mise à jour forcée : évite qu'une PWA installée reste figée sur une ancienne version en cache
-  navigator.serviceWorker.register("sw.js").then(reg=>{ try{ reg.update(); }catch(e){} }).catch(()=>{});
-  try{ navigator.serviceWorker.getRegistrations().then(regs=> regs.forEach(r=>{ try{ r.update(); }catch(e){} })).catch(()=>{}); }catch(e){}
+  navigator.serviceWorker.register("sw.js").then(reg=>{ try{ const u=reg.update(); if(u&&u.catch) u.catch(()=>{}); }catch(e){} }).catch(()=>{});
+  // (mise à jour limitée au service worker de CETTE app ; erreurs de mise à jour ignorées proprement)
 }
 </script>
 </body>
