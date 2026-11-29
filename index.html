@@ -427,15 +427,19 @@ const firebaseConfig = {
 
 const CONFIGURED = !!(firebaseConfig.apiKey && firebaseConfig.projectId);
 let fdb = null;  // firestore
+/* Session Firebase PROPRE au Portail : les 3 applications sont servies depuis la même adresse ;
+   avec l'application Firebase par défaut, se connecter ici en client remplaçait aussi le compte
+   du personnel ouvert dans Gestion ou le Workspace (enregistrements refusés). Instance nommée = session séparée. */
+let fbApp = null;
 if(CONFIGURED){
   try{
-    firebase.initializeApp(firebaseConfig);
-    fdb = firebase.firestore();
+    fbApp = firebase.initializeApp(firebaseConfig, "distrivia-portail");
+    fdb = fbApp.firestore();
     // Cache local Firestore : réponses instantanées au retour
     try{ fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{}); }catch(e){}
     if(firebase.auth){
       // Persiste la session anonyme → fbReady() résout immédiatement aux visites suivantes
-      try{ firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}); }catch(e){}
+      try{ fbApp.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}); }catch(e){}
       // Phase 1 : plus de connexion anonyme. Catalogue, annonces et suivi sont publics ;
       // le reste exige un compte client/fournisseur Firebase (règles Firestore v2).
     }
@@ -818,13 +822,13 @@ async function sha256(str){
 let _authKnown = null;
 async function fbReady(){
   if(!CONFIGURED || !firebase.auth) return;
-  if(firebase.auth().currentUser) return;
+  if(fbApp.auth().currentUser) return;
   if(!_authKnown) _authKnown = new Promise(res=>{ const to=setTimeout(res,2500);
-    const u=firebase.auth().onAuthStateChanged(()=>{ clearTimeout(to); u(); res(); }); });
+    const u=fbApp.auth().onAuthStateChanged(()=>{ clearTimeout(to); u(); res(); }); });
   await _authKnown;
 }
 /* ===== Phase 1 — comptes Firebase pour clients et fournisseurs ===== */
-function fbUser(){ return (CONFIGURED && firebase.auth) ? firebase.auth().currentUser : null; }
+function fbUser(){ return (CONFIGURED && firebase.auth) ? fbApp.auth().currentUser : null; }
 function emailVerified(){ const u=fbUser(); return !CONFIGURED || !!(u && u.emailVerified); }
 function portalAuthErr(e){
   const c=e&&e.code;
@@ -874,7 +878,7 @@ async function dbSignUp(kind, payload){
   if(CONFIGURED){
     // Phase 1 : compte Firebase (mot de passe géré par Firebase, email à confirmer)
     let cred;
-    try{ cred = await firebase.auth().createUserWithEmailAndPassword(email, payload.password); }
+    try{ cred = await fbApp.auth().createUserWithEmailAndPassword(email, payload.password); }
     catch(e){ throw new Error(portalAuthErr(e)); }
     const uidF = cred.user.uid;
     try{ await cred.user.updateProfile({ displayName: payload.name }); }catch(e){}
@@ -894,11 +898,11 @@ async function dbSignIn(kind, email, password){
   email = email.toLowerCase();
   if(CONFIGURED){
     let cred;
-    try{ cred = await firebase.auth().signInWithEmailAndPassword(email, password); }
+    try{ cred = await fbApp.auth().signInWithEmailAndPassword(email, password); }
     catch(e){ throw new Error(portalAuthErr(e)); }
     const snap = await fdb.collection(table).doc(cred.user.uid).get();
     if(!snap.exists){
-      await firebase.auth().signOut();
+      await fbApp.auth().signOut();
       throw new Error("Ce compte n'est pas un compte "+(kind==="client"?"client":"fournisseur")+". Utilisez l'autre espace, ou créez un compte ici.");
     }
     const data = snap.data();
@@ -1535,7 +1539,7 @@ async function doReset(kind){
   if(!CONFIGURED){ el("a-fb").innerHTML=`<div class="err">Service hors-ligne. Contactez DISTRIVIA.</div>`; return; }
   el("a-fb").innerHTML=`<p class="muted" style="margin-top:8px">Envoi…</p>`;
   const okMsg=`<div class="ok">Si un compte existe pour ${esc(email)}, un email de réinitialisation vient d'être envoyé.</div>`;
-  try{ await firebase.auth().sendPasswordResetEmail(email); el("a-fb").innerHTML=okMsg; }
+  try{ await fbApp.auth().sendPasswordResetEmail(email); el("a-fb").innerHTML=okMsg; }
   catch(e){
     if(e && e.code==="auth/user-not-found"){ el("a-fb").innerHTML=okMsg; return; }
     el("a-fb").innerHTML=`<div class="err">${esc(portalAuthErr(e))}</div>`;
@@ -2592,7 +2596,7 @@ function closeModal(){ el("modal").innerHTML=""; }
 function go(v){ view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
 function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier") renderAcctBody(); if(view==="catalog") bindCatalog(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ firebase.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
@@ -2623,7 +2627,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
         session=null; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){}
         if(view==="client"||view==="supplier"){ view="home"; render(); }
       }
-      if(fu && fu.isAnonymous){ try{ await firebase.auth().signOut(); }catch(e){} }
+      if(fu && fu.isAnonymous){ try{ await fbApp.auth().signOut(); }catch(e){} }
       await loadCatalog(); loadAnnouncements();
       render(); // rafraîchit l'en-tête/pied avec les coordonnées à jour
       if(view==="client"&&acctTab==="new") renderAcctBody();
