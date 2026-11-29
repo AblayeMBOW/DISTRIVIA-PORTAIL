@@ -495,7 +495,7 @@ const I18N = {
   nav_supplier:{fr:"Espace fournisseur",en:"Supplier area",zh:"供应商专区",es:"Área proveedor"},
   // Onglets espace client
   tab_orders:{fr:"Mes commandes",en:"My orders",zh:"我的订单",es:"Mis pedidos"},
-  tab_invoices:{fr:"Mes factures",en:"My invoices",zh:"我的发票",es:"Mis facturas"},
+  tab_invoices:{fr:"Mes paiements",en:"My payments",zh:"我的付款",es:"Mis pagos"},
   tab_new:{fr:"Nouvelle commande",en:"New order",zh:"新订单",es:"Nuevo pedido"},
   tab_appointments:{fr:"Rendez-vous",en:"Appointments",zh:"预约",es:"Citas"},
   tab_messages:{fr:"Messages",en:"Messages",zh:"消息",es:"Mensajes"},
@@ -593,11 +593,11 @@ const I18N = {
   chat_input_ph:{fr:"Votre message…",en:"Your message…",zh:"您的消息…",es:"Su mensaje…"},
   send:{fr:"Envoyer",en:"Send",zh:"发送",es:"Enviar"},
   // Factures client
-  inv_none:{fr:"Aucune facture pour le moment.",en:"No invoices yet.",zh:"暂无发票。",es:"Aún no hay facturas."},
-  inv_none2:{fr:"Vos factures apparaîtront ici dès qu'elles seront émises par DISTRIVIA.",en:"Your invoices will appear here once issued by DISTRIVIA.",zh:"DISTRIVIA 开具发票后将显示在此处。",es:"Sus facturas aparecerán aquí cuando DISTRIVIA las emita."},
+  inv_none:{fr:"Aucun paiement à suivre pour le moment.",en:"Nothing to pay yet.",zh:"暂无付款记录。",es:"Aún no hay pagos."},
+  inv_none2:{fr:"Vos commandes livrées ou réglées et vos versements apparaîtront ici.",en:"Your invoices will appear here once issued by DISTRIVIA.",zh:"DISTRIVIA 开具发票后将显示在此处。",es:"Sus facturas aparecerán aquí cuando DISTRIVIA las emita."},
   inv_balance:{fr:"Solde à régler",en:"Balance due",zh:"应付余额",es:"Saldo a pagar"},
-  inv_pay_hint:{fr:"Réglez auprès de DISTRIVIA (espèces, Wave, Orange Money). Le statut se met à jour automatiquement après encaissement.",en:"Pay DISTRIVIA (cash, Wave, Orange Money). Status updates automatically after payment.",zh:"向 DISTRIVIA 付款（现金、Wave、Orange Money）。收款后状态自动更新。",es:"Pague a DISTRIVIA (efectivo, Wave, Orange Money). El estado se actualiza tras el cobro."},
-  inv_col_invoice:{fr:"Facture",en:"Invoice",zh:"发票",es:"Factura"},
+  inv_pay_hint:{fr:"Réglez à la caisse DISTRIVIA (espèces, Wave, Orange Money, Free Money). Le statut se met à jour automatiquement après chaque versement.",en:"Pay DISTRIVIA (cash, Wave, Orange Money). Status updates automatically after payment.",zh:"向 DISTRIVIA 付款（现金、Wave、Orange Money）。收款后状态自动更新。",es:"Pague a DISTRIVIA (efectivo, Wave, Orange Money). El estado se actualiza tras el cobro."},
+  inv_col_invoice:{fr:"Commande",en:"Order",zh:"订单",es:"Pedido"},
   inv_col_date:{fr:"Date",en:"Date",zh:"日期",es:"Fecha"},
   inv_col_total:{fr:"Total",en:"Total",zh:"总计",es:"Total"},
   inv_col_paid:{fr:"Payé",en:"Paid",zh:"已付",es:"Pagado"},
@@ -747,7 +747,7 @@ const I18N = {
   ord_total:{fr:"Total",en:"Total",zh:"合计",es:"Total"},
   ord_est:{fr:"Estimation",en:"Estimate",zh:"估计",es:"Estimación"},
   ord_due:{fr:"reste à payer",en:"left to pay",zh:"待付",es:"pendiente"},
-  ord_invoice:{fr:"Voir la facture",en:"View invoice",zh:"查看发票",es:"Ver factura"},
+  ord_invoice:{fr:"Paiements",en:"Payments",zh:"付款",es:"Pagos"},
   ord_filter_all:{fr:"Toutes",en:"All",zh:"全部",es:"Todas"},
   ord_filter_open:{fr:"En cours",en:"In progress",zh:"进行中",es:"En curso"},
   ord_filter_done:{fr:"Terminées",en:"Completed",zh:"已完成",es:"Terminadas"},
@@ -1673,9 +1673,9 @@ async function clientOrdersHTML(){
       ${stepperHTML(o)}
       <div class="ocard-items">${(o.items||[]).map(i=>`${+i.qty||0}× ${esc(i.name||"")}`).join(" · ")}</div>
       <div class="ocard-f">
-        <div class="ocard-tot">${o.total!=null&&o.total!==""?`${o.estimated?t("ord_est"):t("ord_total")} : ${money(o.total)}${(!o.estimated&&o.due>0&&["delivered","shipping","confirmed"].includes(o.stage)&&o.invoiceNum)?`<small>${money(o.due)} ${t("ord_due")}</small>`:""}`:""}</div>
+        <div class="ocard-tot">${o.total!=null&&o.total!==""?`${o.estimated?t("ord_est"):t("ord_total")} : ${money(o.total)}${(!o.estimated&&o.due>0&&o.paid>0)?`<small>${money(o.due)} ${t("ord_due")}</small>`:""}`:""}</div>
         <div class="row" style="gap:6px">
-          ${o.invoiceNum?`<button class="btn sm outline" onclick="setTab('invoices')">${t("ord_invoice")}</button>`:""}
+          ${!o.estimated&&(o.paid>0)?`<button class="btn sm outline" onclick="setTab('invoices')">${t("ord_invoice")}</button>`:""}
           <button class="btn sm outline" data-vieworder="${esc(o.key)}">${t("ord_details")}</button>
           <button class="btn sm" data-reorder="${esc(o.key)}">${t("reorder")}</button>
         </div>
@@ -1730,7 +1730,7 @@ async function clientInvoicesHTML(){
   ${totalDue>0?`<div class="card" style="margin-bottom:14px;border-left:4px solid var(--terra)"><b>${t("inv_balance")} : ${money(totalDue)}</b><div class="muted" style="font-size:13px;margin-top:4px">${t("inv_pay_hint")}</div></div>`:""}
   <div class="tablewrap"><table>
     <tr><th>${t("inv_col_invoice")}</th><th>${t("inv_col_date")}</th><th class="num">${t("inv_col_total")}</th><th class="num">${t("inv_col_paid")}</th><th class="num">${t("inv_col_left")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b><div class="muted" style="font-size:11px">${esc(o.ref)}</div></td><td>${(o.date||"").split("-").reverse().join("/")}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td style="white-space:nowrap"><button class="btn sm b" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button> <button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
+    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b>${(o.payments||[]).length?`<div class="muted" style="font-size:11px">${o.payments.map(p=>(p.date||"").split("-").reverse().join("/")+" · "+money(p.amount)+(p.method?" ("+esc(p.method)+")":"")).join("<br>")}</div>`:""}</td><td>${(o.date||"").split("-").reverse().join("/")}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td style="white-space:nowrap"><button class="btn sm b" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button> <button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
   </table></div>`;
 }
 /* ===== Modale de confirmation à la marque (remplace confirm() natif) ===== */
@@ -1752,7 +1752,7 @@ function cartRecapHTML(){
     ${(typeof est==="number"&&isFinite(est))?`<p style="margin-top:12px;text-align:right"><b>${t("recap_est")} : <span style="color:var(--terra)">${money(est)}</span></b></p>`:""}`;
 }
 
-/* ===== Facture PDF téléchargeable (côté Portail) ===== */
+/* ===== Bon de commande PDF téléchargeable (côté Portail) ===== */
 function downloadInvoicePDF(num){
   const o=_invoiceCache[num]; if(!o) return;
   const co=_invoiceCompany||{};
@@ -1764,7 +1764,7 @@ function downloadInvoicePDF(num){
   doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
   doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
   doc.setFillColor(15,42,74); doc.roundedRect(W-74,28,60,16,2,2,"F");
-  doc.setTextColor(200,214,230); doc.setFontSize(7); doc.text("FACTURE",W-70,34);
+  doc.setTextColor(200,214,230); doc.setFontSize(7); doc.text("BON DE COMMANDE",W-70,34);
   doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(String(o.num||""),W-70,41);
   const frD=s=>{ if(!s) return ""; const p=(s||"").slice(0,10).split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s; };
   doc.setTextColor(90,90,90); doc.setFont("helvetica","normal"); doc.setFontSize(9);
@@ -1797,7 +1797,7 @@ function downloadInvoicePDF(num){
   doc.setFillColor(245,241,232); doc.rect(bx-4,y-4.5,W-16-(bx-4)+4,9,"F");
   doc.setFont("helvetica","bold"); doc.setFontSize(12);
   if(o.due>0){ doc.setTextColor(200,94,45); doc.text("RESTE DÛ",bx,y+1.5); doc.text(pm(o.due),W-16,y+1.5,{align:"right"}); }
-  else { doc.setTextColor(46,107,62); doc.text("FACTURE SOLDÉE ✓",bx,y+1.5); }
+  else { doc.setTextColor(46,107,62); doc.text("COMMANDE SOLDÉE",bx,y+1.5); }
   y+=14;
   if(o.dueDate&&o.due>0){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(90,90,90); doc.text("Échéance de paiement : "+frD(o.dueDate),14,y); }
   doc.setFontSize(7.5); doc.setTextColor(160,160,160);
@@ -1815,8 +1815,8 @@ function printClientInvoice(num){
   }).join("");
   const tva=rate>0?o.ttc-o.ttc/(1+rate/100):0; const ht=o.ttc-tva;
   const L = {
-    invoice:{fr:"FACTURE",en:"INVOICE",zh:"发票",es:"FACTURA"}[lang]||"FACTURE",
-    billed:{fr:"Facturé à",en:"Billed to",zh:"开票给",es:"Facturado a"}[lang],
+    invoice:{fr:"BON DE COMMANDE",en:"ORDER",zh:"订单",es:"PEDIDO"}[lang]||"BON DE COMMANDE",
+    billed:{fr:"Client",en:"Customer",zh:"客户",es:"Cliente"}[lang],
     date:{fr:"Date",en:"Date",zh:"日期",es:"Fecha"}[lang],
     order:{fr:"Réf. commande",en:"Order ref.",zh:"订单号",es:"Ref. pedido"}[lang],
     desig:{fr:"Désignation",en:"Description",zh:"品名",es:"Descripción"}[lang],
@@ -1828,7 +1828,7 @@ function printClientInvoice(num){
     total:{fr:"TOTAL",en:"TOTAL",zh:"总计",es:"TOTAL"}[lang],
     paid:{fr:"Déjà payé",en:"Paid",zh:"已付",es:"Pagado"}[lang],
     due:{fr:"Reste à payer",en:"Balance due",zh:"应付余额",es:"Saldo a pagar"}[lang],
-    settled:{fr:"✓ Facture acquittée",en:"✓ Invoice paid",zh:"✓ 已结清",es:"✓ Factura pagada"}[lang],
+    settled:{fr:"✓ Commande soldée",en:"✓ Order paid",zh:"✓ 已结清",es:"✓ Pedido pagado"}[lang],
     thanks:{fr:"Merci de votre confiance.",en:"Thank you for your business.",zh:"感谢您的信任。",es:"Gracias por su confianza."}[lang],
     notvat:{fr:"Non assujetti à la TVA",en:"VAT not applicable",zh:"不适用增值税",es:"No sujeto a IVA"}[lang],
   };
@@ -1892,12 +1892,12 @@ function showOrder(id){
     ${(o.items||[]).map(i=>`<tr><td>${esc(i.name||"")}</td><td class="num">${+i.qty||0}</td>${hasPrices?`<td class="num">${i.price!=null?money(i.price):"—"}</td><td class="num">${i.price!=null?money(i.price*(+i.qty||0)):"—"}</td>`:""}</tr>`).join("")}
     ${o.total!=null&&o.total!==""?`<tr><td colspan="${hasPrices?3:1}" style="text-align:right"><b>${o.estimated?t("ord_est"):t("ord_total")}</b></td><td class="num"><b>${money(o.total)}</b></td></tr>`:""}
     </table></div>
-    ${!o.estimated&&o.invoiceNum?`<p style="margin-top:10px">Facture <b>${esc(o.invoiceNum)}</b> · ${money(o.paid||0)} payé${o.due>0?` · <b style="color:var(--terra)">${money(o.due)} ${t("ord_due")}</b>`:""}</p>`:""}
+    ${!o.estimated&&(o.paid>0||o.due>0)?`<p style="margin-top:10px">${money(o.paid||0)} payé${o.due>0?` · <b style="color:var(--terra)">${money(o.due)} ${t("ord_due")}</b>`:""}</p>`:""}
     ${o.blNum?`<p class="muted">Bon de livraison : <b>${esc(o.blNum)}</b></p>`:""}
     ${o.note?`<p class="muted" style="margin-top:12px"><b>Note :</b> ${esc(o.note)}</p>`:""}
     <p class="muted" style="margin-top:8px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
     <div style="display:flex;gap:8px;margin-top:16px">
-      ${o.invoiceNum?`<button class="btn outline" style="flex:1" onclick="closeModal();setTab('invoices')">${t("ord_invoice")}</button>`:""}
+      ${!o.estimated&&o.paid>0?`<button class="btn outline" style="flex:1" onclick="closeModal();setTab('invoices')">${t("ord_invoice")}</button>`:""}
       <button class="btn" style="flex:1" onclick="closeModal();reorderFrom('${esc(o.key)}')">${t("reorder")}</button>
     </div>`);
 }
