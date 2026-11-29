@@ -1742,6 +1742,7 @@ async function loadMyClientData(force){
   const ident = (session.email||"")+"|"+(session.name||"");
   if(!force && _myDataCache && _myDataCache.key===ident && Date.now()-_myDataCache.at<60000) return _myDataCache.data;
   await fbReady();
+  if(!session) return null;                  // déconnecté pendant le chargement
   let data = null;
   const keys=[ await invoiceKey("e", session.email) ].filter(Boolean);   // phase 0 (A-08) : clé e-mail uniquement
   for(const k of keys){
