@@ -426,9 +426,8 @@ if(CONFIGURED){
     if(firebase.auth){
       // Persiste la session anonyme → fbReady() résout immédiatement aux visites suivantes
       try{ firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}); }catch(e){}
-      if(!firebase.auth().currentUser){
-        firebase.auth().signInAnonymously().catch(e=>console.warn("Auth:",e&&e.code));
-      }
+      // Phase 1 : plus de connexion anonyme. Catalogue, annonces et suivi sont publics ;
+      // le reste exige un compte client/fournisseur Firebase (règles Firestore v2).
     }
   }catch(e){ console.error("Firebase init:", e); }
 }
@@ -613,7 +612,7 @@ const I18N = {
   auth_email:{fr:"Email",en:"Email",zh:"邮箱",es:"Correo"},
   auth_pass:{fr:"Mot de passe",en:"Password",zh:"密码",es:"Contraseña"},
   auth_forgot:{fr:"Mot de passe oublié ?",en:"Forgot password?",zh:"忘记密码？",es:"¿Olvidó su contraseña?"},
-  auth_reset_intro:{fr:"Pour réinitialiser votre mot de passe, confirmez votre email et le téléphone associé à votre compte.",en:"To reset your password, confirm your email and the phone linked to your account.",zh:"要重置密码，请确认您的邮箱和账户绑定的电话。",es:"Para restablecer su contraseña, confirme su correo y el teléfono asociado a su cuenta."},
+  auth_reset_intro:{fr:"Saisissez l'email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.",en:"To reset your password, confirm your email and the phone linked to your account.",zh:"要重置密码，请确认您的邮箱和账户绑定的电话。",es:"Para restablecer su contraseña, confirme su correo y el teléfono asociado a su cuenta."},
   auth_phone_saved:{fr:"Téléphone enregistré",en:"Registered phone",zh:"注册电话",es:"Teléfono registrado"},
   auth_newpass:{fr:"Nouveau mot de passe",en:"New password",zh:"新密码",es:"Nueva contraseña"},
   auth_reset_btn:{fr:"Réinitialiser",en:"Reset",zh:"重置",es:"Restablecer"},
@@ -806,51 +805,98 @@ async function sha256(str){
    Collections : portal_clients, portal_suppliers, portal_orders,
    portal_appointments, portal_claims, portal_quotes, distrivia/etat (catalogue)
    ============================================================ */
+let _authKnown = null;
 async function fbReady(){
   if(!CONFIGURED || !firebase.auth) return;
   if(firebase.auth().currentUser) return;
-  await new Promise(res=>{ const to=setTimeout(res,2500);
-    const u=firebase.auth().onAuthStateChanged(x=>{ if(x){ clearTimeout(to); u(); res(); } }); });
+  if(!_authKnown) _authKnown = new Promise(res=>{ const to=setTimeout(res,2500);
+    const u=firebase.auth().onAuthStateChanged(()=>{ clearTimeout(to); u(); res(); }); });
+  await _authKnown;
+}
+/* ===== Phase 1 — comptes Firebase pour clients et fournisseurs ===== */
+function fbUser(){ return (CONFIGURED && firebase.auth) ? firebase.auth().currentUser : null; }
+function emailVerified(){ const u=fbUser(); return !CONFIGURED || !!(u && u.emailVerified); }
+function portalAuthErr(e){
+  const c=e&&e.code;
+  return c==="auth/email-already-in-use" ? "Un compte existe déjà avec cet email. Connectez-vous, ou utilisez « Mot de passe oublié »."
+    : c==="auth/invalid-email" ? "Adresse email invalide."
+    : c==="auth/weak-password" ? "Mot de passe trop faible (6 caractères minimum)."
+    : c==="auth/user-not-found"||c==="auth/wrong-password"||c==="auth/invalid-credential"||c==="auth/invalid-login-credentials"
+      ? "Email ou mot de passe incorrect. Compte créé avant le 29/11/2026 ? Recréez-le avec le même email (onglet « Créer un compte »)."
+    : c==="auth/too-many-requests" ? "Trop de tentatives — réessayez dans quelques minutes."
+    : c==="auth/network-request-failed" ? "Pas de connexion internet."
+    : (e&&e.message) || "Erreur";
+}
+async function sendVerify(){
+  const u=fbUser(); if(!u) return;
+  try{ await u.sendEmailVerification(); toast("Email de confirmation envoyé à "+u.email); }
+  catch(e){ toast(portalAuthErr(e)); }
+}
+async function recheckVerified(){
+  const u=fbUser(); if(!u) return false;
+  try{ await u.reload(); await u.getIdToken(true); }catch(e){}
+  const ok=!!(fbUser() && fbUser().emailVerified);
+  if(ok){ closeModal(); toast("Email confirmé ✓"); myPricingTried=false; _myDataCache=null;
+    if(session && session.kind==="client"){ detachOrdersLive(); attachOrdersLive(); }
+    loadMyPricing().then(()=>{ if(view==="client") renderAcctBody(); }); }
+  else toast("Email pas encore confirmé — ouvrez le lien reçu par email.");
+  return ok;
+}
+window.sendVerify=sendVerify; window.recheckVerified=recheckVerified;
+/* Commander, demander un devis ou négocier exige un email confirmé (anti-usurpation, A-06) */
+function requireVerified(){
+  if(emailVerified()) return true;
+  const u=fbUser();
+  openModal(`<h3 style="color:var(--bleu)">Confirmez votre email</h3>
+    <p style="margin:8px 0">Pour protéger votre compte, confirmez d'abord votre adresse <b>${esc((u&&u.email)||"")}</b> : ouvrez le lien reçu par email (pensez aux courriers indésirables).</p>
+    <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="recheckVerified()">J'ai confirmé</button><button class="btn ghost" onclick="sendVerify()">Renvoyer l'email</button><button class="btn ghost" onclick="closeModal()">Plus tard</button></div>`);
+  return false;
+}
+function verifyBannerHTML(){
+  if(emailVerified() || !session) return "";
+  return `<div style="background:#FFF6E5;border:1px solid #F0C36D;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px">
+    <b>Confirmez votre email</b> pour voir vos tarifs, commander et demander des devis. <a href="#" onclick="sendVerify();return false" style="color:var(--terra)">Renvoyer l'email</a> · <a href="#" onclick="recheckVerified();return false" style="color:var(--terra)">J'ai confirmé</a></div>`;
 }
 async function dbSignUp(kind, payload){
   const table = kind==="client" ? "portal_clients" : "portal_suppliers";
-  const hash = await sha256(payload.email.toLowerCase()+"|"+payload.password);
-  // SÉCURITÉ : ne JAMAIS stocker le mot de passe en clair — seul le hash part en base
-  const details = {...payload}; delete details.password;
+  const email = payload.email.toLowerCase();
+  const details = {...payload}; delete details.password;          // le mot de passe n'est JAMAIS stocké
   if(CONFIGURED){
-    await fbReady();
-    const snap = await fdb.collection(table).where("email","==",payload.email.toLowerCase()).limit(1).get();
-    if(!snap.empty) throw new Error("Un compte existe déjà avec cet email.");
-    const ref = await fdb.collection(table).add({
-      name:payload.name, email:payload.email.toLowerCase(), phone:payload.phone||"",
-      hash, details, kind, created:nowISO()
-    });
-    return { id:ref.id, name:payload.name, email:payload.email.toLowerCase(), kind };
+    // Phase 1 : compte Firebase (mot de passe géré par Firebase, email à confirmer)
+    let cred;
+    try{ cred = await firebase.auth().createUserWithEmailAndPassword(email, payload.password); }
+    catch(e){ throw new Error(portalAuthErr(e)); }
+    const uidF = cred.user.uid;
+    try{ await cred.user.updateProfile({ displayName: payload.name }); }catch(e){}
+    try{ await cred.user.sendEmailVerification(); }catch(e){}
+    await fdb.collection(table).doc(uidF).set({ uid:uidF, name:payload.name, email, phone:payload.phone||"", details, kind, created:nowISO() });
+    return { id:uidF, name:payload.name, email, kind };
   }
+  const hash = await sha256(email+"|"+payload.password);
   const d=demoDB();
-  if(d.accounts.some(a=>a.email===payload.email.toLowerCase())) throw new Error("Un compte existe déjà avec cet email.");
-  const acc={ id:uid(), kind, name:payload.name, email:payload.email.toLowerCase(), hash,
-    phone:payload.phone||"", details, created:nowISO() };
+  if(d.accounts.some(a=>a.email===email)) throw new Error("Un compte existe déjà avec cet email.");
+  const acc={ id:uid(), kind, name:payload.name, email, hash, phone:payload.phone||"", details, created:nowISO() };
   d.accounts.push(acc); demoSave(d);
   return acc;
 }
 async function dbSignIn(kind, email, password){
   const table = kind==="client" ? "portal_clients" : "portal_suppliers";
-  const hash = await sha256(email.toLowerCase()+"|"+password);
+  email = email.toLowerCase();
   if(CONFIGURED){
-    await fbReady();
-    const snap = await fdb.collection(table).where("email","==",email.toLowerCase()).limit(1).get();
-    if(snap.empty) throw new Error("Aucun compte "+(kind==="client"?"client":"fournisseur")+" avec cet email.");
-    const doc = snap.docs[0]; const data = doc.data();
-    if(data.hash !== hash) throw new Error("Mot de passe incorrect.");
-    // SÉCURITÉ : purge automatique des anciens comptes qui contiendraient le mot de passe en clair
-    if(data.details && data.details.password){
-      try{ const clean={...data.details}; delete clean.password; await fdb.collection(table).doc(doc.id).update({ details: clean }); }catch(e){}
+    let cred;
+    try{ cred = await firebase.auth().signInWithEmailAndPassword(email, password); }
+    catch(e){ throw new Error(portalAuthErr(e)); }
+    const snap = await fdb.collection(table).doc(cred.user.uid).get();
+    if(!snap.exists){
+      await firebase.auth().signOut();
+      throw new Error("Ce compte n'est pas un compte "+(kind==="client"?"client":"fournisseur")+". Utilisez l'autre espace, ou créez un compte ici.");
     }
-    return { id:doc.id, name:data.name, email:data.email, kind };
+    const data = snap.data();
+    return { id:cred.user.uid, name:data.name, email:data.email, kind };
   }
+  const hash = await sha256(email+"|"+password);
   const d=demoDB();
-  const acc=d.accounts.find(a=>a.email===email.toLowerCase() && a.hash===hash && a.kind===kind);
+  const acc=d.accounts.find(a=>a.email===email && a.hash===hash && a.kind===kind);
   if(!acc) throw new Error("Email ou mot de passe incorrect.");
   return acc;
 }
@@ -1223,6 +1269,7 @@ function cartEstimate(){
 let _negoSubmitting=false;
 async function submitNego(){
   if(_negoSubmitting) return;
+  if(!requireVerified()) return;
   const prod=el("ng-prod")?el("ng-prod").value:"", price=+(el("ng-price")?el("ng-price").value:0), qty=+(el("ng-qty")?el("ng-qty").value:1)||1;
   if(!prod||!(price>0)) return toast(t("nego_price")+" ?");
   _negoSubmitting=true;
@@ -1465,26 +1512,16 @@ function vAuth(kind){
 let authMode="login";
 function switchAuth(m){ authMode=m; const lt=el("tab-login"),st=el("tab-signup"); if(lt)lt.classList.toggle("active",m==="login"); if(st)st.classList.toggle("active",m==="signup"); renderAuthBody(); }
 async function doReset(kind){
-  const email=el("a-email").value.trim().toLowerCase(), phone=el("a-phone").value.trim(), np=el("a-newpass").value;
-  if(!email||!phone||!np){ el("a-fb").innerHTML=`<div class="err">Tous les champs sont requis.</div>`; return; }
-  if(np.length<6){ el("a-fb").innerHTML=`<div class="err">Le mot de passe doit faire au moins 6 caractères.</div>`; return; }
-  el("a-fb").innerHTML=`<p class="muted" style="margin-top:8px">Vérification…</p>`;
-  const table = kind==="client" ? "portal_clients" : "portal_suppliers";
-  const onlyDigits = s=>(s||"").replace(/[^\d]/g,"");
-  try{
-    if(!CONFIGURED){ el("a-fb").innerHTML=`<div class="err">Service hors-ligne. Contactez DISTRIVIA.</div>`; return; }
-    await fbReady();
-    const snap = await fdb.collection(table).where("email","==",email).limit(1).get();
-    if(snap.empty){ el("a-fb").innerHTML=`<div class="err">Aucun compte avec cet email.</div>`; return; }
-    const doc=snap.docs[0], data=doc.data();
-    // vérifie le téléphone (comparaison sur les chiffres uniquement)
-    const savedPhone = onlyDigits(data.phone);
-    if(!savedPhone || onlyDigits(phone)!==savedPhone){ el("a-fb").innerHTML=`<div class="err">Le téléphone ne correspond pas à ce compte. Contactez DISTRIVIA si besoin.</div>`; return; }
-    const newHash = await sha256(email+"|"+np);
-    await fdb.collection(table).doc(doc.id).update({ hash:newHash });
-    el("a-fb").innerHTML=`<div class="ok">Mot de passe réinitialisé ✓ Vous pouvez vous connecter.</div>`;
-    setTimeout(()=>switchAuth("login"), 1500);
-  }catch(e){ el("a-fb").innerHTML=`<div class="err">${esc(e.message||"Erreur")}</div>`; }
+  const email=el("a-email").value.trim().toLowerCase();
+  if(!email){ el("a-fb").innerHTML=`<div class="err">Saisissez votre email.</div>`; return; }
+  if(!CONFIGURED){ el("a-fb").innerHTML=`<div class="err">Service hors-ligne. Contactez DISTRIVIA.</div>`; return; }
+  el("a-fb").innerHTML=`<p class="muted" style="margin-top:8px">Envoi…</p>`;
+  const okMsg=`<div class="ok">Si un compte existe pour ${esc(email)}, un email de réinitialisation vient d'être envoyé.</div>`;
+  try{ await firebase.auth().sendPasswordResetEmail(email); el("a-fb").innerHTML=okMsg; }
+  catch(e){
+    if(e && e.code==="auth/user-not-found"){ el("a-fb").innerHTML=okMsg; return; }
+    el("a-fb").innerHTML=`<div class="err">${esc(portalAuthErr(e))}</div>`;
+  }
 }
 window.doReset=doReset;
 function renderAuthBody(){
@@ -1501,8 +1538,6 @@ function renderAuthBody(){
   } else if(authMode==="forgot"){
     b.innerHTML=`<p class="muted" style="margin-bottom:6px">${t("auth_reset_intro")}</p>
       <label>${t("auth_email")}</label><input id="a-email" type="email" autocomplete="username">
-      <label>${t("auth_phone_saved")}</label><input id="a-phone" placeholder="+221 77 …">
-      <label>${t("auth_newpass")}</label><input id="a-newpass" type="password" placeholder="min. 6 caractères">
       <button class="btn full" style="margin-top:18px" onclick="doReset('${kind}')">${t("auth_reset_btn")}</button>
       <div style="text-align:center;margin-top:10px"><a href="#" onclick="switchAuth('login');return false" style="color:var(--gris);font-size:13px;text-decoration:none">${t("auth_back_login")}</a></div>
       <div id="a-fb"></div>`;
@@ -1561,6 +1596,7 @@ function vClientSpace(){
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
     </div>
+    ${verifyBannerHTML()}
     <div class="acctnav">${tabs.map(([k,l])=>`<button class="${acctTab===k?'active':''}" onclick="setTab('${k}')">${l}${k==="devis"?'<span id="devis-dot" style="width:8px;height:8px;border-radius:50%;background:var(--terra);margin-left:6px;vertical-align:middle;display:inline-block;opacity:0;transition:opacity .3s"></span>':""}</button>`).join("")}</div>
     <div id="acct-body"><p class="muted">Chargement…</p></div>
   </div></section>`;
@@ -1702,6 +1738,7 @@ async function invoiceKey(kind, value){
 let _myDataCache = null;   // { key, at, data }
 async function loadMyClientData(force){
   if(!CONFIGURED || !session) return null;
+  if(!emailVerified()) return null;          // phase 1 : dossier client réservé aux emails confirmés
   const ident = (session.email||"")+"|"+(session.name||"");
   if(!force && _myDataCache && _myDataCache.key===ident && Date.now()-_myDataCache.at<60000) return _myDataCache.data;
   await fbReady();
@@ -2005,6 +2042,7 @@ function cartRemove(i){ cart.splice(i,1); refreshCartArea(); }
 let _orderSubmitting=false;
 function submitOrder(){
   if(!cart.length || _orderSubmitting) return;
+  if(!requireVerified()) return;
   confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
 }
 window.submitOrder=submitOrder;
@@ -2035,6 +2073,7 @@ async function _doSubmitOrder(){
 let _devisSubmitting=false;
 function submitDevis(){
   if(!cart.length || _devisSubmitting) return;
+  if(!requireVerified()) return;
   confirmModal({ title:t("devis_send_q"), body:cartRecapHTML(), okLabel:t("devis_request") }, ()=>_doSubmitDevis());
 }
 async function _doSubmitDevis(){
@@ -2143,6 +2182,7 @@ window.downloadDevisPDF=downloadDevisPDF;
 let _convertingDevis = false;
 function convertDevisToOrder(docId){
   if(_convertingDevis) return;
+  if(!requireVerified()) return;
   const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
   if(!d){ toast("Devis introuvable."); return; }
   const lines=(d.quoteLines&&d.quoteLines.length)?d.quoteLines:(d.items||[]);
@@ -2262,7 +2302,7 @@ function attachOrdersLive(){
       web = snap.docs.map(d=>Object.assign({ id:d.id }, d.data())); refresh();
     }, ()=>{}));
     // Phase 0 (A-08) : dossier lu uniquement par la clé e-mail (plus de clé calculée depuis le nom)
-    const keys=[ await invoiceKey("e", sEmail) ].filter(Boolean);
+    const keys=emailVerified() ? [ await invoiceKey("e", sEmail) ].filter(Boolean) : [];
     if(!mine()) return;
     const found={};
     if(!keys.length){ data=null; refresh(); }
@@ -2496,7 +2536,7 @@ function closeModal(){ el("modal").innerHTML=""; }
 function go(v){ view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
 function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier") renderAcctBody(); if(view==="catalog") bindCatalog(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ /* on garde la session anonyme Firebase */ }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ firebase.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
@@ -2520,6 +2560,14 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
   if(CONFIGURED){
     try{
       if(cmdParam){ loadTrackOrder(cmdParam); }
+      // Phase 1 : la session mémorisée n'est valable que si le compte Firebase connecté est le même
+      await fbReady();
+      const fu = fbUser();
+      if(session && (!fu || fu.isAnonymous || fu.uid!==session.id)){
+        session=null; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){}
+        if(view==="client"||view==="supplier"){ view="home"; render(); }
+      }
+      if(fu && fu.isAnonymous){ try{ await firebase.auth().signOut(); }catch(e){} }
       await loadCatalog(); loadAnnouncements();
       render(); // rafraîchit l'en-tête/pied avec les coordonnées à jour
       if(view==="client"&&acctTab==="new") renderAcctBody();
