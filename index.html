@@ -1646,12 +1646,12 @@ async function renderAcctBody(){
     try{
     if(acctTab==="orders"){ body.innerHTML=await clientOrdersHTML(); bindOrderDetails(); return; }
     if(acctTab==="invoices"){ body.innerHTML=await clientInvoicesHTML(); return; }
-    if(acctTab==="new") return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker();
+    if(acctTab==="new"){ if(myAddresses===null) await loadAddresses(); return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker(); }
     if(acctTab==="devis") return body.innerHTML=await clientDevisHTML();
     if(acctTab==="prices") return body.innerHTML=negoFormHTML()+myPricesHTML();
     if(acctTab==="appointments") return body.innerHTML=await clientApptHTML(), bindAppt();
     if(acctTab==="claims") return body.innerHTML=await clientClaimsHTML(), bindClaim();
-    if(acctTab==="profile") return body.innerHTML=profileHTML();
+    if(acctTab==="profile"){ await loadAddresses(true); return body.innerHTML=profileHTML(); }
     }catch(e){ body.innerHTML=`<div class="card" style="text-align:center"><p class="muted" style="margin-bottom:12px">${t("load_retry")}</p><button class="btn" onclick="renderAcctBody()">↻</button></div>`; return; }
   } else if(view==="supplier"){
     if(acctTab==="quotes") return body.innerHTML=await supplierQuotesHTML();
@@ -1988,7 +1988,8 @@ function clientNewOrderHTML(){
         ${cart.length?`
         <label>${t("delivery_mode")}</label>
         <select id="o-delivery"><option value="delivery">${t("delivery_home")}</option><option value="pickup">${t("delivery_pickup")}</option></select>
-        <label>${t("delivery_zone")}</label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc((session&&session.zone)||"")}">
+        ${(myAddresses&&myAddresses.length)?`<label>Adresse enregistrée</label><select id="o-addr" onchange="(function(v){ const a=(myAddresses||[])[+v]; if(a){ document.getElementById('o-zone').value=[a.zone,a.details].filter(Boolean).join(', '); const ph=document.getElementById('o-phone'); if(ph&&a.phone) ph.value=a.phone; } })(this.value)"><option value="">— Choisir —</option>${myAddresses.map((a,i)=>`<option value="${i}">${esc(addrLabel(a))}</option>`).join("")}</select>`:""}
+        <label>${t("delivery_zone")}</label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc((myAddresses&&myAddresses[0]&&[myAddresses[0].zone,myAddresses[0].details].filter(Boolean).join(", "))||(session&&session.zone)||"")}">
         <label>${t("phone_label")}</label><input id="o-phone" placeholder="+221 77 …" value="${esc((session&&session.phone)||"")}">
         <label>${t("note_label")}</label><textarea id="o-note" placeholder="${t("note_ph")}"></textarea>
         <button class="btn full" style="margin-top:14px" onclick="submitOrder()">${t("send_order")}</button>
@@ -2080,6 +2081,7 @@ async function _doSubmitOrder(){
     status:"new", created:nowISO() };
   try{
     await dbInsert("portal_orders", row);
+    if(row.delivery!=="pickup" && row.zone){ rememberAddress(row.zone, row.client_phone).catch(()=>{}); }
     cart=[]; acctTab="orders"; render();
     openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
       <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(ref)}</p><p class="muted">${t("ord_sent_body")}</p>
@@ -2295,7 +2297,7 @@ let _liveUnsubs = [], _liveSid = null;
 function detachOrdersLive(){
   _liveUnsubs.forEach(u=>{ try{ u(); }catch(e){} });
   _liveUnsubs = []; _liveSid = null; _ordersLiveAttached = false;
-  _myDataCache = null; _stageSeen = null;
+  _myDataCache = null; _stageSeen = null; myAddresses = null;
 }
 function attachOrdersLive(){
   if(!CONFIGURED || !session || session.kind!=="client") return;
@@ -2538,6 +2540,41 @@ async function submitQuote(){
 }
 
 /* ----- Profile ----- */
+/* ===== Phase 3 — carnet d'adresses de livraison (stocké dans le compte du client, portal_clients/{uid}) ===== */
+let myAddresses = null;
+async function loadAddresses(force){
+  if(myAddresses && !force) return myAddresses;
+  myAddresses = [];
+  if(!CONFIGURED || !session || session.kind!=="client") return myAddresses;
+  try{ await fbReady(); const d = await fdb.collection("portal_clients").doc(session.id).get(); myAddresses = (d.exists && Array.isArray(d.data().addresses)) ? d.data().addresses : []; }catch(e){ console.warn("adresses:", e); }
+  return myAddresses;
+}
+async function saveAddresses(list){
+  myAddresses = list.slice(0, 12);
+  if(!CONFIGURED || !session) return;
+  try{ await fbReady(); await fdb.collection("portal_clients").doc(session.id).update({ addresses: myAddresses }); }catch(e){ toast("Adresse non enregistrée"); console.warn(e); }
+}
+function addrLabel(a){ return [a.label, a.zone, a.details].filter(Boolean).join(" — "); }
+async function rememberAddress(zone, phone){
+  zone = String(zone||"").trim(); if(!zone) return;
+  const list = await loadAddresses();
+  if(list.some(a=>a.zone.toLowerCase()===zone.toLowerCase())) return;
+  await saveAddresses([{ label:"Adresse "+(list.length+1), zone, details:"", phone:phone||"" }].concat(list));
+}
+async function deleteAddress(i){ const list=await loadAddresses(); list.splice(i,1); await saveAddresses(list); renderAcctBody(); toast("Adresse supprimée"); }
+async function editAddressLabel(i){ const list=await loadAddresses(); const a=list[i]; if(!a) return;
+  openModal(`<h3>Modifier l'adresse</h3><label>Nom (ex. Boutique Plateau)</label><input id="ad-label" value="${esc(a.label||"")}"><label>Zone / quartier</label><input id="ad-zone" value="${esc(a.zone||"")}"><label>Précisions (repère, étage…)</label><input id="ad-det" value="${esc(a.details||"")}"><label>Téléphone sur place</label><input id="ad-tel" value="${esc(a.phone||"")}">
+    <div class="row" style="margin-top:12px;gap:8px"><button class="btn" id="ad-ok">Enregistrer</button><button class="btn ghost" onclick="closeModal()">Annuler</button></div>`);
+  el("ad-ok").onclick=async ()=>{ list[i]={ label:el("ad-label").value.trim(), zone:el("ad-zone").value.trim(), details:el("ad-det").value.trim(), phone:el("ad-tel").value.trim() }; if(!list[i].zone) return toast("Zone requise"); await saveAddresses(list); closeModal(); renderAcctBody(); toast("Adresse enregistrée ✓"); };
+}
+async function addAddress(){ const list=await loadAddresses(); list.push({ label:"", zone:"", details:"", phone:"" }); myAddresses=list; editAddressLabel(list.length-1); }
+window.deleteAddress=deleteAddress; window.editAddressLabel=editAddressLabel; window.addAddress=addAddress;
+function addressesHTML(){
+  const list = myAddresses||[];
+  return `<div class="panel" style="margin:14px 0 0"><h3 style="color:var(--bleu);margin-bottom:10px">Mes adresses de livraison</h3>
+    ${list.length? list.map((a,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee"><div><b>${esc(a.label||"Adresse")}</b><div class="muted" style="font-size:13px">${esc([a.zone,a.details,a.phone].filter(Boolean).join(" · "))}</div></div><div class="row" style="gap:6px"><button class="btn outline sm" onclick="editAddressLabel(${i})">Modifier</button><button class="btn outline sm" onclick="deleteAddress(${i})">Supprimer</button></div></div>`).join("") : `<p class="muted">Aucune adresse enregistrée. Elles sont mémorisées à chaque commande livrée.</p>`}
+    <button class="btn sm" style="margin-top:10px" onclick="addAddress()">Ajouter une adresse</button></div>`;
+}
 function profileHTML(){
   return `<div class="panel" style="margin:0">
     <h3 style="color:var(--bleu); margin-bottom:10px">${t("prof_title")}</h3>
@@ -2546,7 +2583,7 @@ function profileHTML(){
     ${session.phone?`<p><b>${t("prof_phone")} :</b> ${esc(session.phone)}</p>`:""}
     <p class="muted" style="margin-top:14px">${t("ct_phone_t")} : +221 77 527 82 24</p>
     <button class="btn outline" style="margin-top:14px" onclick="logout()">${t("prof_logout")}</button>
-  </div>`;
+  </div>${session.kind==="client"?addressesHTML():""}`;
 }
 
 /* ---------- Modal / nav helpers ---------- */
