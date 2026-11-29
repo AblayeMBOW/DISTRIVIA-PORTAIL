@@ -1491,6 +1491,7 @@ function renderAuthBody(){
   const kind = view==="client-auth"?"client":"supplier";
   const isClient = kind==="client";
   const b=el("auth-body");
+  if(!b) return;   // l'utilisateur a quitté l'écran de connexion entre-temps
   if(authMode==="login"){
     b.innerHTML=`<label>${t("auth_email")}</label><input id="a-email" type="email" autocomplete="username">
       <label>${t("auth_pass")}</label><input id="a-pass" type="password" autocomplete="current-password">
@@ -1525,6 +1526,7 @@ async function doLogin(kind){
   el("a-fb").innerHTML=`<p class="muted" style="margin-top:8px">Connexion…</p>`;
   try{
     const acc=await dbSignIn(kind, email, pass);
+    detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
     session={ kind, id:acc.id, name:acc.name, email:acc.email };
     saveSession(); acctTab = kind==="client"?"orders":"quotes"; go(kind); toast("Bienvenue, "+acc.name);
     // catalogue en arrière-plan (ne bloque pas l'affichage)
@@ -1543,6 +1545,7 @@ async function doSignup(kind){
   el("a-fb").innerHTML=`<p class="muted" style="margin-top:8px">Création du compte…</p>`;
   try{
     const acc=await dbSignUp(kind, payload);
+    detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
     session={ kind, id:acc.id, name:acc.name, email:acc.email };
     saveSession(); acctTab=isClient?"orders":"quotes"; go(kind); toast("Compte créé. Bienvenue, "+name+" !");
     loadMyPricing().then(()=>loadCatalog()).then(()=>{ if(view==="client") renderAcctBody(); else if(view==="catalog") rerenderCatalog(); });
@@ -1703,7 +1706,7 @@ async function loadMyClientData(force){
   if(!force && _myDataCache && _myDataCache.key===ident && Date.now()-_myDataCache.at<60000) return _myDataCache.data;
   await fbReady();
   let data = null;
-  const keys=[ await invoiceKey("e", session.email), await invoiceKey("n", session.name) ].filter(Boolean);
+  const keys=[ await invoiceKey("e", session.email) ].filter(Boolean);   // phase 0 (A-08) : clé e-mail uniquement
   for(const k of keys){
     const snap=await fdb.collection("portal_clientdata").doc(k).get();
     if(snap.exists){ const d=snap.data()||{}; if(d.client && d.client.name){ data=d; break; } }
@@ -2226,28 +2229,48 @@ function _announceStages(list){
   }
   _stageSeen=now;
 }
-/* Suivi TEMPS RÉEL : commandes en ligne + document client publié par Gestion */
+/* Suivi TEMPS RÉEL : commandes en ligne + document client publié par Gestion
+   Phase 0 (A-09) : les écoutes sont liées au compte qui les a ouvertes et coupées à la déconnexion
+   (sur un appareil partagé, le client suivant ne reçoit plus les données du précédent). */
+let _liveUnsubs = [], _liveSid = null;
+function detachOrdersLive(){
+  _liveUnsubs.forEach(u=>{ try{ u(); }catch(e){} });
+  _liveUnsubs = []; _liveSid = null; _ordersLiveAttached = false;
+  _myDataCache = null; _stageSeen = null;
+}
 function attachOrdersLive(){
-  if(_ordersLiveAttached || !CONFIGURED || !session || session.kind!=="client") return;
+  if(!CONFIGURED || !session || session.kind!=="client") return;
+  if(_ordersLiveAttached && _liveSid===session.id) return;
+  if(_ordersLiveAttached) detachOrdersLive();          // autre compte sur le même appareil
   _ordersLiveAttached=true;
+  const sid = session.id, sEmail = session.email||"", sName = session.name||"";
+  _liveSid = sid;
+  const mine = ()=> !!session && session.id===sid && _liveSid===sid;
   let web=null, data=undefined, timer=null;
   const refresh=()=>{ clearTimeout(timer); timer=setTimeout(()=>{
+    if(!mine()) return;
     if(web===null || data===undefined) return;
-    _myDataCache = { key:(session.email||"")+"|"+(session.name||""), at:Date.now(), data };
+    _myDataCache = { key:sEmail+"|"+sName, at:Date.now(), data };
     if(data && data.pricing){ myPricing = Object.assign({ tierName:"Détail", tierDiscount:0, remise:0, customPrices:{}, matricule:"", clientName:"" }, data.pricing); }
     _announceStages(buildMyOrders(web, data));
     if(view==="client" && acctTab==="orders" && !document.querySelector(".modalbg")) renderAcctBody();
   }, 250); };
   fbReady().then(async ()=>{
-    fdb.collection("portal_orders").where("client_id","==",session.id).onSnapshot(snap=>{
+    if(!mine()) return;
+    _liveUnsubs.push(fdb.collection("portal_orders").where("client_id","==",sid).onSnapshot(snap=>{
+      if(!mine()) return;
       web = snap.docs.map(d=>Object.assign({ id:d.id }, d.data())); refresh();
-    }, ()=>{});
-    const keys=[ await invoiceKey("e", session.email), await invoiceKey("n", session.name) ].filter(Boolean);
+    }, ()=>{}));
+    // Phase 0 (A-08) : dossier lu uniquement par la clé e-mail (plus de clé calculée depuis le nom)
+    const keys=[ await invoiceKey("e", sEmail) ].filter(Boolean);
+    if(!mine()) return;
     const found={};
-    keys.forEach(k=> fdb.collection("portal_clientdata").doc(k).onSnapshot(snap=>{
+    if(!keys.length){ data=null; refresh(); }
+    keys.forEach(k=> _liveUnsubs.push(fdb.collection("portal_clientdata").doc(k).onSnapshot(snap=>{
+      if(!mine()) return;
       found[k] = snap.exists ? snap.data() : null;
       data = keys.map(x=>found[x]).find(d=>d && d.client && d.client.name) || null; refresh();
-    }, ()=>{ found[k]=null; data = data===undefined ? null : data; refresh(); }));
+    }, ()=>{ found[k]=null; data = data===undefined ? null : data; refresh(); })));
   }).catch(()=>{});
 }
 async function refreshDevisDot(){
@@ -2473,7 +2496,7 @@ function closeModal(){ el("modal").innerHTML=""; }
 function go(v){ view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
 function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier") renderAcctBody(); if(view==="catalog") bindCatalog(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ /* on garde la session anonyme Firebase */ }catch(e){} } session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ /* on garde la session anonyme Firebase */ }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
