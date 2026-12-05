@@ -3,6 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <script>/* thème appliqué avant l'affichage (pas de flash) */(function(){try{var m=localStorage.getItem("distrivia-theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script id="ds-common">
+/* DISTRIVIA — code commun aux 3 applications (P1) : formats d'affichage et placement des messages.
+   Source unique : distrivia-gestion/tools/ds-common.js — injecté par tools/apply_common.py dans chaque index.html.
+   Affichage uniquement : ces fonctions ne modifient jamais une valeur stockée (Firebase, sauvegardes, exports CSV).
+   Montants : arrondis au franc, milliers séparés par une espace insécable, devise « FCFA » attachée par une
+   espace insécable → le montant ne peut pas être coupé en fin de ligne. Le signe négatif est un tiret ASCII.
+   Dates : jj/mm/aaaa. Une date « AAAA-MM-JJ » est lue telle quelle (aucun objet Date, donc aucun décalage de fuseau).
+   Un horodatage complet (avec heure, Z ou décalage) est converti dans le fuseau de l'entreprise (Africa/Dakar, UTC+0). */
+var DS_NBSP = " ", DS_TZ = "Africa/Dakar";
+function dsNum(n){ var v = Math.round(+n || 0); if(!isFinite(v)) v = 0; return (v < 0 ? "-" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, DS_NBSP); }
+function dsMoney(n){ return dsNum(n) + DS_NBSP + "FCFA"; }
+function dsParts(d){
+  if(d == null || d === "") return null;
+  if(d instanceof Date || typeof d === "number"){ var x = new Date(d); if(isNaN(x)) return null; return dsZoned(x); }
+  var s = String(d).trim(), m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/);
+  if(!m) return null;
+  if(m[6] && m[4] != null){ var z = new Date(s); return isNaN(z) ? null : dsZoned(z); }   // horodatage absolu → heure de Dakar
+  return { y:m[1], m:m[2], d:m[3], H:m[4] || null, M:m[5] || null };                      // date ou heure « murale » : lue telle quelle
+}
+function dsZoned(x){
+  try{ var o = {}; new Intl.DateTimeFormat("en-GB", {timeZone:DS_TZ, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(x).forEach(function(p){ o[p.type] = p.value; });
+       return { y:o.year, m:o.month, d:o.day, H:o.hour, M:o.minute }; }
+  catch(e){ var i = x.toISOString(); return { y:i.slice(0,4), m:i.slice(5,7), d:i.slice(8,10), H:i.slice(11,13), M:i.slice(14,16) }; }
+}
+function dsDate(d){ var p = dsParts(d); return p ? p.d + "/" + p.m + "/" + p.y : (d == null ? "" : String(d)); }
+function dsDateTime(d){ var p = dsParts(d); if(!p) return d == null ? "" : String(d); return p.d + "/" + p.m + "/" + p.y + (p.H != null ? " à " + p.H + ":" + p.M : ""); }
+/* Montant pour carte d'indicateur : chiffres + devise en plus petit (HTML, à insérer tel quel). */
+function dsMoneyHTML(n){ return dsNum(n) + '<span class="ds-cur">' + DS_NBSP + 'FCFA</span>'; }
+/* Carte d'indicateur commune. o = {label, value (HTML déjà échappé), trend, dir:'up'|'down'|'flat', state:'ok'|'warn'|'bad', airy, go, attrs} */
+function dsKpi(o){
+  var c = "ds-kpi" + (o.airy ? " ds-kpi--airy" : "") + (o.state ? " is-" + o.state : "");
+  return '<div class="' + c + '"' + (o.go ? ' data-go="' + o.go + '" role="button" tabindex="0"' : "") + (o.attrs ? " " + o.attrs : "") + '>'
+    + '<div class="ds-kpi-l">' + o.label + '</div><div class="ds-kpi-v">' + o.value + '</div>'
+    + (o.trend ? '<div class="ds-kpi-t' + (o.dir ? " " + o.dir : "") + '">' + o.trend + '</div>' : "") + '</div>';
+}
+/* Ajustement des valeurs KPI : une valeur ne passe jamais à la ligne. Si elle ne tient pas dans sa carte, toutes les
+   valeurs de la même rangée sont réduites ensemble (même taille dans la rangée), sans descendre sous 15 px. */
+var DS_KPI_V = ".ds-kpi-v,.cards>.card>.v,.stat>.v,.cs-kpi>.v,.rp-kv,.cash-kpis>.ck>.v";
+function dsFitKpis(root){
+  var all = (root || document).querySelectorAll(DS_KPI_V), groups = new Map();
+  for(var i = 0; i < all.length; i++){ var v = all[i], row = v.parentElement && v.parentElement.parentElement; if(!row || !v.offsetParent) continue; if(!groups.has(row)) groups.set(row, []); groups.get(row).push(v); }
+  groups.forEach(function(vs){
+    vs.forEach(function(v){ v.style.fontSize = ""; });
+    var base = parseFloat(getComputedStyle(vs[0]).fontSize) || 24, size = base;
+    vs.forEach(function(v){ var box = v.parentElement, cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); var need = v.scrollWidth; if(need > avail && avail > 0) size = Math.min(size, Math.max(15, Math.floor(base * avail / need * 10) / 10)); });
+    if(size < base) vs.forEach(function(v){ v.style.fontSize = size + "px"; });
+  });
+}
+var dsFitQueued = false;
+function dsFitSoon(){ if(dsFitQueued) return; dsFitQueued = true; requestAnimationFrame(function(){ dsFitQueued = false; try{ dsFitKpis(); }catch(e){} }); }
+/* Messages de confirmation (toasts) : jamais au-dessus d'un bouton, d'un onglet ou d'une action principale.
+   Le message est placé dans la première bande libre (bas de l'écran au-dessus des barres fixes, puis haut sous l'en-tête,
+   puis bandes intermédiaires) ; il ne capte aucun clic et se replace au défilement. */
+var DS_ACTIONS = 'button,a[href],[role=tab],[role=button],input:not([type=hidden]),select,textarea,.btn,[data-tab],[data-mggo],[onclick]';
+function dsRectsHit(r, list){ var n = 0; for(var i = 0; i < list.length; i++){ var b = list[i]; if(r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top) n++; } return n; }
+function dsVisibleActions(t){
+  var out = [], els = document.querySelectorAll(DS_ACTIONS), H = innerHeight, W = innerWidth;
+  for(var i = 0; i < els.length; i++){ var e = els[i]; if(e === t || t.contains(e)) continue; var r = e.getBoundingClientRect(); if(r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+    var x = Math.min(W - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(H - 1, Math.max(0, r.top + r.height / 2)), top = document.elementFromPoint(x, y);
+    if(top && (top === e || e.contains(top) || top.contains(e))) out.push(r); }
+  return out;
+}
+var DS_CHROME = 'header,[role=banner],.topbar,.m-top,.mg-top,.mp-top,nav,[role=navigation],.bottom-nav,.bottomnav,.tabbar';
+function dsPlaceToast(t){
+  if(!t || t.style.display === "none") return;
+  var H = innerHeight, m = 12, safeB = 0, safeT = 0, chrome = [];
+  // barres d'en-tête et de navigation (fixes, collantes ou simplement en haut/bas de l'écran) : jamais recouvertes
+  var bars = new Set(document.querySelectorAll(DS_CHROME));
+  document.querySelectorAll("body *").forEach(function(e){ if(e === t || bars.has(e)) return; var p = getComputedStyle(e).position; if(p === "fixed" || p === "sticky") bars.add(e); });
+  bars.forEach(function(e){ if(e === t || t.contains(e)) return; var cs = getComputedStyle(e); if(cs.display === "none" || cs.visibility === "hidden") return;
+    var r = e.getBoundingClientRect(); if(r.height < 8 || r.width < 40 || r.bottom <= 0 || r.top >= H || r.height > H * .4) return;
+    chrome.push(r);
+    if(r.bottom >= H - 2) safeB = Math.max(safeB, H - r.top); else if(r.top <= 2) safeT = Math.max(safeT, r.bottom); });
+  t.style.top = "auto"; t.style.bottom = (safeB + m) + "px";
+  var h = t.offsetHeight, acts = dsVisibleActions(t).concat(chrome), r0 = t.getBoundingClientRect();
+  var cand = [H - safeB - m - h, safeT + m], step = Math.max(24, Math.round(h / 2));
+  for(var y = H - safeB - m - h - step; y > safeT + m; y -= step) cand.push(y);
+  var best = cand[0], bestHit = Infinity;
+  for(var i = 0; i < cand.length; i++){ var y0 = cand[i], r = {left:r0.left, right:r0.right, top:y0, bottom:y0 + h}; var hit = dsRectsHit(r, acts); if(hit < bestHit){ bestHit = hit; best = y0; } if(hit === 0) break; }
+  t.style.bottom = "auto"; t.style.top = Math.round(best) + "px"; t.dataset.dsHits = String(bestHit);
+}
+function dsToastShown(t){ try{ dsPlaceToast(t); }catch(e){} }
+(function(){
+  var start = function(){
+    try{ new MutationObserver(dsFitSoon).observe(document.body, {childList:true, subtree:true}); }catch(e){}
+    addEventListener("resize", dsFitSoon); dsFitSoon();
+    var q = false, re = function(){ var t = document.getElementById("toast"); if(q || !t || t.style.display === "none") return; q = true; requestAnimationFrame(function(){ q = false; dsToastShown(t); }); };
+    addEventListener("scroll", re, {passive:true, capture:true}); addEventListener("resize", re);
+  };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DISTRIVIA — Espace client & fournisseur</title>
@@ -424,6 +516,10 @@ table tbody tr:hover, table tr:hover td { background: rgba(245,241,232,.55); }
   --ds-th-h:40px; --ds-row-h:44px; --ds-cell-px:12px;
   /* Cartes et navigation */
   --ds-card-r:10px; --ds-card-p:20px;
+  /* Carte d'indicateur (KPI) — densité standard (Gestion, Workspace) et aérée (Portail client) */
+  --ds-kpi-pad:16px 18px; --ds-kpi-gap:6px; --ds-kpi-minh:96px;
+  --ds-kpi-l-fs:13px; --ds-kpi-l-fw:500; --ds-kpi-v-fs:24px; --ds-kpi-v-fw:650; --ds-kpi-t-fs:12px; --ds-kpi-cur:.58em;
+  --ds-kpi-airy-pad:20px 24px; --ds-kpi-airy-gap:8px; --ds-kpi-airy-minh:112px; --ds-kpi-airy-v-fs:28px;
   --ds-sidebar-w:248px; --ds-topnav-h:60px; --ds-nav-item-h:40px; --ds-nav-fs:13px; --ds-icon:18px;
   /* Mouvement */
   --ds-ease:cubic-bezier(.2,.8,.2,1); --ds-dur:150ms; --ds-dur-lg:220ms;
@@ -765,6 +861,86 @@ td.num,th.num{white-space:nowrap;}
   td .row{flex-wrap:nowrap; align-items:center;}
 }
 
+/* ---------- Montants : chiffres tabulaires, jamais coupés ---------- */
+.num,.amt,.ds-amt{font-variant-numeric:tabular-nums; white-space:nowrap;}
+td.num,th.num,td.r,th.r{text-align:right;}
+
+/* ---------- Carte d'indicateur (KPI) commune aux 3 applications ----------
+   Balisage de référence (dsKpi() dans ds-common.js) :
+     <div class="ds-kpi [ds-kpi--airy] [is-ok|is-warn|is-bad]"><div class="ds-kpi-l">Libellé</div>
+       <div class="ds-kpi-v">71 400<span class="ds-cur"> FCFA</span></div><div class="ds-kpi-t up|down|flat">+12 % vs mois préc.</div></div>
+   Les balisages existants (Gestion .cards>.card, Workspace .stat, Portail .cs-kpi, Rapports .rp-kpi) suivent la même règle.
+   Libellé au-dessus, valeur en chiffres tabulaires sur une seule ligne (réduite automatiquement si la carte est étroite),
+   tendance en pastille. État : point coloré devant le libellé ; seule la valeur « critique » passe en rouge. */
+.ds-kpi,.cards>.card,.stat,.cs-kpi,.rp-kpi,.cash-kpis>.ck{
+  display:flex; flex-direction:column; justify-content:flex-start; gap:var(--ds-kpi-gap); min-width:0;
+  padding:var(--ds-kpi-pad); min-height:var(--ds-kpi-minh); box-sizing:border-box;
+  background:var(--ds-surface); border:1px solid var(--ds-border); border-radius:var(--ds-card-r); box-shadow:var(--ds-sh-1); color:var(--ds-text);
+}
+.ds-kpi-l,.cards>.card>.l,.stat>.l,.cs-kpi>.l,.rp-kl,.cash-kpis>.ck>.l{
+  order:-1; margin:0; font-family:var(--ds-font-ui); font-size:var(--ds-kpi-l-fs); font-weight:var(--ds-kpi-l-fw); line-height:1.35;
+  color:var(--ds-text-2); text-transform:none; letter-spacing:0;
+}
+.ds-kpi-v,.cards>.card>.v,.stat>.v,.cs-kpi>.v,.rp-kv,.cash-kpis>.ck>.v{
+  margin:0; font-family:var(--ds-font-ui); font-size:var(--ds-kpi-v-fs); font-weight:var(--ds-kpi-v-fw); line-height:1.2; letter-spacing:-.015em;
+  color:var(--ds-text); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+  white-space:nowrap; overflow:visible; text-overflow:clip; word-break:normal; overflow-wrap:normal;
+}
+.ds-cur{font-size:var(--ds-kpi-cur); font-weight:600; letter-spacing:0; color:inherit; opacity:.72; margin-left:.1em;}
+.ds-kpi-t,.cards>.card>.delta,.rp-ks,.cash-kpis>.ck>.s{font-size:var(--ds-kpi-t-fs); font-weight:500; color:var(--ds-text-2); line-height:1.4;}
+.ds-kpi-t.up,.ds-kpi-t.down,.ds-kpi-t.flat,.cards>.card>.delta{align-self:flex-start; font-weight:600; padding:2px 8px; border-radius:var(--ds-r-pill,999px); white-space:nowrap;}
+.ds-kpi-t.up,.cards>.card>.delta.up{color:var(--ds-success); background:var(--ds-success-soft);}
+.ds-kpi-t.down,.cards>.card>.delta.down{color:var(--ds-danger); background:var(--ds-danger-soft);}
+.ds-kpi-t.flat,.cards>.card>.delta.flat{color:var(--ds-text-2); background:var(--ds-sunken,var(--ds-surface-2));}
+/* États (couleurs sémantiques uniques) */
+.ds-kpi.is-ok>.ds-kpi-l::before,.cash-kpis>.ck.ok>.l::before,.cards>.card.g>.l::before,.stat.v>.l::before,.cs-kpi.ok>.l::before,
+.ds-kpi.is-warn>.ds-kpi-l::before,.cards>.card.t>.l::before,.stat.t>.l::before,.stat.y>.l::before,.cs-kpi.accent>.l::before,
+.ds-kpi.is-bad>.ds-kpi-l::before,.cash-kpis>.ck.bad>.l::before,.cards>.card.r>.l::before,.stat.r>.l::before,.cs-kpi.danger>.l::before{
+  content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:7px; vertical-align:1px; background:var(--ds-success);}
+.ds-kpi.is-warn>.ds-kpi-l::before,.cards>.card.t>.l::before,.stat.t>.l::before,.stat.y>.l::before,.cs-kpi.accent>.l::before{background:var(--ds-warning);}
+.ds-kpi.is-bad>.ds-kpi-l::before,.cash-kpis>.ck.bad>.l::before,.cards>.card.r>.l::before,.stat.r>.l::before,.cs-kpi.danger>.l::before{background:var(--ds-danger);}
+.ds-kpi.is-bad>.ds-kpi-v,.cash-kpis>.ck.bad>.v,.cards>.card.r>.v,.stat.r>.v,.cs-kpi.danger>.v{color:var(--ds-danger);}
+.cards>.card.g>.v,.cards>.card.t>.v,.stat.v>.v,.stat.t>.v,.stat.y>.v,.cs-kpi.ok>.v,.cs-kpi.accent>.v{color:var(--ds-text);}
+.stat,.stat.v,.stat.t,.stat.r,.stat.y{color:var(--ds-text);}
+.cs-kpi.accent,.cs-kpi.danger,.cs-kpi.ok{border-left:1px solid var(--ds-border);}
+/* Densité aérée : Portail client */
+.ds-kpi--airy,.cs-kpi{padding:var(--ds-kpi-airy-pad); gap:var(--ds-kpi-airy-gap); min-height:var(--ds-kpi-airy-minh);}
+.ds-kpi--airy>.ds-kpi-v,.cs-kpi>.v{font-size:var(--ds-kpi-airy-v-fs);}
+/* Cartes cliquables */
+.ds-kpi[data-go],.nav-card,button.cs-kpi:not(:disabled){cursor:pointer;}
+.ds-kpi[data-go]:hover,.nav-card:hover,button.cs-kpi:not(:disabled):hover{border-color:var(--ds-border-strong); box-shadow:var(--ds-sh-2);}
+@media(max-width:760px){
+  .ds-kpi,.cards>.card,.stat,.rp-kpi,.cash-kpis>.ck{min-height:84px; padding:14px;}
+  .ds-kpi-v,.cards>.card>.v,.stat>.v,.rp-kv,.cash-kpis>.ck>.v{font-size:20px;}
+  .ds-kpi--airy,.cs-kpi{padding:16px; min-height:96px;}
+  .ds-kpi--airy>.ds-kpi-v,.cs-kpi>.v{font-size:22px;}
+}
+
+/* ---------- Messages de confirmation (toasts) : placés par dsPlaceToast(), ne captent aucun clic ---------- */
+#toast{pointer-events:none; left:50%; transform:translateX(-50%); max-width:min(560px, calc(100vw - 32px)); width:max-content; text-align:center; line-height:1.4; z-index:1000;}
+@media(max-width:760px){ #toast{font-size:14px; padding:10px 16px;} }
+/* KPI : libellé, valeur et tendance alignés d'une carte à l'autre dans une même rangée (sous-grille),
+   même quand un libellé tient sur deux lignes ou qu'une carte n'a pas de tendance. */
+.ds-kpis,.cards,.cs-kpis,.rp-kpis,.cash-kpis{display:grid;}
+.ds-kpis>.ds-kpi,.cards>.card,.cs-kpis>.cs-kpi,.rp-kpis>.rp-kpi,.grid>.stat,.cash-kpis>.ck{display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:var(--ds-kpi-gap); align-content:start;}
+.cs-kpis>.cs-kpi,.grid>.stat{grid-row:span 2;}   /* libellé + valeur */
+.ds-kpi-l,.cards>.card>.l,.stat>.l,.cs-kpi>.l,.rp-kl,.cash-kpis>.ck>.l{align-self:start;}
+.ds-kpi-v,.cards>.card>.v,.stat>.v,.cs-kpi>.v,.rp-kv,.cash-kpis>.ck>.v{align-self:end;}
+.ds-kpi-t,.cards>.card>.delta,.rp-ks,.cash-kpis>.ck>.s{align-self:start; justify-self:start;}
+/* Caisse : carte principale « Encaissé » en bleu nuit (mise en avant), textes clairs */
+.cash-kpis>.ck.ck-main{background:var(--ds-primary); border-color:var(--ds-primary); color:#fff;}
+html[data-theme="dark"] .cash-kpis>.ck.ck-main{background:#1B3D63; border-color:#1B3D63;}
+.cash-kpis>.ck.ck-main>.l,.cash-kpis>.ck.ck-main>.s{color:rgba(255,255,255,.78);}
+.cash-kpis>.ck.ck-main>.v{color:#fff;}
+/* sélecteurs hérités repris ici pour que le thème sombre généré ne les recolore pas */
+.ck .l{color:var(--ds-text-2);} .ck .v{color:var(--ds-text);} .ck .s{color:var(--ds-text-2);}
+.ck.bad .v{color:var(--ds-danger);}
+html[data-theme="dark"] .cash-kpis .ck .l,html[data-theme="dark"] .cash-kpis .ck .s{color:var(--ds-text-2);}
+html[data-theme="dark"] .cash-kpis .ck .v{color:var(--ds-text);}
+html[data-theme="dark"] .cash-kpis .ck.bad .v{color:var(--ds-danger);}
+html[data-theme="dark"] .cash-kpis .ck.ck-main .v{color:#fff;}
+html[data-theme="dark"] .cash-kpis .ck.ck-main .l,html[data-theme="dark"] .cash-kpis .ck.ck-main .s{color:rgba(255,255,255,.78);}
+
 /* ---------- Norme corporate — Portail client ---------- */
 h2.title{font-size:var(--ds-fs-page); font-weight:var(--ds-fw-page); line-height:var(--ds-lh-tight); letter-spacing:-.01em;}
 .hero h1{font-size:clamp(28px,3.2vw,36px); font-weight:700; line-height:1.15; letter-spacing:-.015em;}
@@ -785,8 +961,6 @@ header .topbar{min-height:var(--ds-topnav-h);}
 .acctnav button.active{font-weight:600;}
 .cs-subnav button{font-size:var(--ds-fs-secondary); min-height:var(--ds-h-sm); padding:0 14px;}
 .cs-bell{width:38px; height:38px;}
-.cs-kpi .v{font-family:var(--ds-font-ui); font-size:20px; font-weight:var(--ds-fw-page); letter-spacing:-.01em;}
-.cs-kpi .l{font-size:var(--ds-fs-meta);}
 /* Catalogue */
 .cat-search,.cat-sort{min-height:var(--ds-input-h); font-size:var(--ds-input-fs); border-radius:var(--ds-input-r);}
 .cat-chip{min-height:var(--ds-h-sm); font-size:var(--ds-fs-secondary); padding:0 14px;}
@@ -804,6 +978,20 @@ header .topbar{padding-top:0; padding-bottom:0; height:var(--ds-topnav-h);}
 .mp-lang{font-size:16px;}
 #chat-send{align-self:flex-end; min-height:var(--ds-h-md);}
 .tiergros h3{font-size:var(--ds-fs-section); font-weight:var(--ds-fw-section);}
+
+/* ---------- P1 — Couleurs d'action : bleu nuit pour les actions principales, terracotta réservé à l'achat ----------
+   .btn.buy (et l'ajout au panier .prod-add) = parcours d'achat : commander, recommander, panier, envoyer la commande. */
+.btn:not(.outline):not(.ghost):not(.b){background:var(--ds-primary); color:var(--ds-on-primary,#fff);}
+.btn:not(.outline):not(.ghost):not(.b):hover:not(:disabled){background:var(--ds-primary-hover);}
+.btn.buy:not(.outline):not(.ghost){background:var(--ds-accent); color:#fff;}
+.btn.buy:not(.outline):not(.ghost):hover:not(:disabled){background:var(--ds-accent-hover);}
+.btn.outline{color:var(--ds-primary); border-color:var(--ds-border-strong);}
+html[data-theme="dark"] .btn.outline{color:var(--ds-text);}
+.btn.outline:hover:not(:disabled){background:var(--ds-primary-soft); border-color:var(--ds-primary);}
+.btn.outline.buy{color:var(--ds-accent-text); border-color:currentColor;}
+/* En-tête public : le bouton d'accès aux espaces n'est pas un achat → bouton clair sur la barre bleu nuit */
+.navlinks .cta{background:#fff; color:#0F2A4A; font-weight:600;}
+.navlinks .cta:hover{background:#E8EEF5; color:#0F2A4A;}
 
 /*DS-END*/</style>
 <style id="ds-dark">/*DARK-START*/
@@ -1291,12 +1479,12 @@ function demoSave(d){ LS.save(d); }
 const el = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Formate un prix en FCFA avec un espace normal (évite l'espace insécable de toLocaleString)
-const money = n => (Math.round(n)||0).toLocaleString("fr-FR").replace(/[\s\u202f\u00a0]/g," ")+" F";
-const fmt = n => (Math.round(n)||0).toLocaleString("fr-FR")+" F";
+const money = n => dsMoney(n);   // montant affiché : « 71 400 FCFA », insécable (voir ds-format)
+const fmt = n => dsMoney(n);
 const today = () => new Date().toISOString().slice(0,10);
 const nowISO = () => new Date().toISOString();
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(m){ const t=el("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2600); }
+function toast(m){ const t=el("toast"); t.textContent=m; t.style.display="block"; dsToastShown(t); clearTimeout(t._t); t._t=setTimeout(()=>t.style.display="none",2600); }
 
 /* ---------- Hash léger (offuscation mot de passe portail) ---------- */
 async function sha256(str){
@@ -1560,7 +1748,7 @@ function vMobileHomeP(){
   <div class="mp-hero">
     <div class="mp-hi">${esc(COMPANY.name||"DISTRIVIA")}</div>
     <div class="mp-sub">${esc(COMPANY.slogan||t("hero_sub")||"Fournitures professionnelles livrées vite à Dakar")}</div>
-    <button class="mp-cta" onclick="go('catalog')">${t("hero_cta2")}</button>
+    <button class="mp-cta buy" onclick="go('catalog')">${t("hero_cta2")}</button>
   </div>
   <div class="mp-badges">
     <div class="mp-badge">${ics('<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 7h11v10M14 9h4l3 3.5V17h-2"/>')} ${t("svc1_t")||"Livraison rapide"}</div>
@@ -1694,7 +1882,7 @@ function vHome(){
     <h1>${t("hero_title_a")} <span class="acc">48 h</span> ${t("hero_title_b")}</h1>
     <p>${t("hero_sub")}</p>
     <div class="actions">
-      <button class="btn lg" onclick="go('client-auth')">${t("hero_cta1")}</button>
+      <button class="btn buy lg" onclick="go('client-auth')">${t("hero_cta1")}</button>
       <button class="btn lg ghost" onclick="go('catalog')">${t("hero_cta2")}</button>
     </div>
     <div class="heroband">
@@ -2129,7 +2317,7 @@ function vClientSpace(){
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       <div class="row" style="gap:8px">
         <button class="cs-bell ${acctTab==="notifs"?"on":""}" onclick="setTab('notifs')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bell-n" style="${_notifCount?"":"display:none"}">${_notifCount}</span></button>
-        ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
+        ${cart.length?`<button class="btn buy" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
       </div>
     </div>
     ${verifyBannerHTML()}
@@ -2160,7 +2348,7 @@ function setTab(t){ acctTab=t; if(view==="client"||view==="supplier") render(); 
    documents du client (portal_orders / portal_devis / portal_payproofs,
    lus par client_id = son identifiant Firebase). Aucune donnée inventée.
    ============================================================ */
-const frD = d => d ? String(d).slice(0,10).split("-").reverse().join("/") : "";
+const frD = d => d ? dsDate(d) : "";
 const PAY_DECL_METHODS = ["Wave","Orange Money","Free Money","Virement bancaire","Chèque","Espèces"];
 let _csCache = null;          // instantané du compte client (15 s)
 let _profDoc = null;          // portal_clients/{uid} (favoris, notifications lues)
@@ -2338,20 +2526,20 @@ async function clientHomeHTML(){
   const last = orders.slice(0,5);
   const K=(v,l,cls,go)=>`<button class="cs-kpi ${cls||""}" ${go?`onclick="setTab('${go}')"`:"disabled"}><span class="v">${v}</span><span class="l">${l}</span></button>`;
   setTimeout(updateBell, 0);
-  if(!orders.length && !data) return `<div class="card" style="text-align:center"><h3 style="margin-bottom:8px">Bienvenue chez DISTRIVIA</h3><p class="muted" style="margin-bottom:14px">Votre tableau de bord se remplira dès votre première commande. Si vous êtes déjà client, demandez à DISTRIVIA de rattacher votre compte à l'adresse <b>${esc(session.email||"")}</b>.</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  if(!orders.length && !data) return `<div class="card" style="text-align:center"><h3 style="margin-bottom:8px">Bienvenue chez DISTRIVIA</h3><p class="muted" style="margin-bottom:14px">Votre tableau de bord se remplira dès votre première commande. Si vous êtes déjà client, demandez à DISTRIVIA de rattacher votre compte à l'adresse <b>${esc(session.email||"")}</b>.</p><button class="btn buy" onclick="setTab('new')">${t("tab_new")}</button></div>`;
   return `
   ${fin.overdue.length?`<div class="cs-alert warn"><b>${fin.overdue.length} échéance(s) dépassée(s) — ${money(fin.echu)}</b><span>Réglez ou déclarez votre paiement pour éviter un blocage des ventes à crédit.</span><button class="btn sm" onclick="openPayDecl()">Déclarer un paiement</button></div>`:""}
   ${fin.pendingProofs.length?`<div class="cs-alert info"><b>${fin.pendingProofs.length} paiement(s) déclaré(s) en cours de vérification — ${money(fin.pendingAmt)}</b><span>Ils seront déduits de votre solde dès confirmation par DISTRIVIA.</span></div>`:""}
   <div class="cs-kpis">
-    ${K(money(buy12),"Achats sur 12 mois","","orders")}
+    ${K(dsMoneyHTML(buy12),"Achats sur 12 mois","","orders")}
     ${K(orders.length,"Commandes","","orders")}
     ${K(nOpen,"En cours",nOpen?"accent":"","orders")}
     ${K(nDeliv,"Livrées","","orders")}
     ${K(devisPend,"Devis en cours","","devis")}
     ${K(unpaid,"Factures à régler",unpaid?"accent":"","invoices")}
-    ${K(money(fin.encours),"Solde à payer",fin.encours>0?"accent":"","invoices")}
-    ${K(money(fin.echu),"Dont échu",fin.echu>0?"danger":"","invoices")}
-    ${K(money(fin.avoir),"Avoir disponible",fin.avoir>0?"ok":"","invoices")}
+    ${K(dsMoneyHTML(fin.encours),"Solde à payer",fin.encours>0?"accent":"","invoices")}
+    ${K(dsMoneyHTML(fin.echu),"Dont échu",fin.echu>0?"danger":"","invoices")}
+    ${K(dsMoneyHTML(fin.avoir),"Avoir disponible",fin.avoir>0?"ok":"","invoices")}
   </div>
   <div class="cs-grid">
     <div class="card cs-chart"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>Mes achats — 6 derniers mois</h3>
@@ -2365,8 +2553,8 @@ async function clientHomeHTML(){
     </div>
   </div>
   <div class="cs-quick">
-    <button class="btn" onclick="setTab('new')">Nouvelle commande</button>
-    ${last.length?`<button class="btn outline" onclick="reorderFrom('${esc(last[0].key)}')">Recommander ${esc(last[0].ref)}</button>`:""}
+    <button class="btn buy" onclick="setTab('new')">Nouvelle commande</button>
+    ${last.length?`<button class="btn outline buy" onclick="reorderFrom('${esc(last[0].key)}')">Recommander ${esc(last[0].ref)}</button>`:""}
     ${fin.encours>0?`<button class="btn outline" onclick="openPayDecl()">Déclarer un paiement</button>`:""}
     <button class="btn outline" onclick="setTab('devis')">Mes devis</button>
     <button class="btn outline" onclick="setTab('claims')">Contacter DISTRIVIA</button>
@@ -2401,12 +2589,12 @@ async function clientFinanceHTML(){
   let body="";
   if(finTab==="situation"){
     body = `<div class="cs-kpis">
-      <div class="cs-kpi ${fin.encours>0?"accent":""}"><span class="v">${money(fin.encours)}</span><span class="l">Encours total</span></div>
-      <div class="cs-kpi ${fin.echu>0?"danger":""}"><span class="v">${money(fin.echu)}</span><span class="l">Échu</span></div>
-      <div class="cs-kpi"><span class="v">${money(fin.nonEchu)}</span><span class="l">Non échu</span></div>
-      <div class="cs-kpi ${fin.avoir>0?"ok":""}"><span class="v">${money(fin.avoir)}</span><span class="l">Avoir disponible</span></div>
-      ${fin.creditLimit>0?`<div class="cs-kpi"><span class="v">${money(fin.creditLimit)}</span><span class="l">Plafond de crédit</span></div><div class="cs-kpi ${fin.creditAvail<=0?"danger":"ok"}"><span class="v">${money(fin.creditAvail)}</span><span class="l">Crédit disponible</span></div>`:""}
-      ${fin.pendingProofs.length?`<div class="cs-kpi"><span class="v">${money(fin.pendingAmt)}</span><span class="l">Déclaré, en vérification</span></div>`:""}
+      <div class="cs-kpi ${fin.encours>0?"accent":""}"><span class="v">${dsMoneyHTML(fin.encours)}</span><span class="l">Encours total</span></div>
+      <div class="cs-kpi ${fin.echu>0?"danger":""}"><span class="v">${dsMoneyHTML(fin.echu)}</span><span class="l">Échu</span></div>
+      <div class="cs-kpi"><span class="v">${dsMoneyHTML(fin.nonEchu)}</span><span class="l">Non échu</span></div>
+      <div class="cs-kpi ${fin.avoir>0?"ok":""}"><span class="v">${dsMoneyHTML(fin.avoir)}</span><span class="l">Avoir disponible</span></div>
+      ${fin.creditLimit>0?`<div class="cs-kpi"><span class="v">${dsMoneyHTML(fin.creditLimit)}</span><span class="l">Plafond de crédit</span></div><div class="cs-kpi ${fin.creditAvail<=0?"danger":"ok"}"><span class="v">${dsMoneyHTML(fin.creditAvail)}</span><span class="l">Crédit disponible</span></div>`:""}
+      ${fin.pendingProofs.length?`<div class="cs-kpi"><span class="v">${dsMoneyHTML(fin.pendingAmt)}</span><span class="l">Déclaré, en vérification</span></div>`:""}
     </div>
     ${fin.payTerms?`<p class="muted" style="margin:4px 0 12px">Délai de paiement accordé : <b>${fin.payTerms} jours</b> après la commande.</p>`:""}
     ${fin.encours>0?`<div class="cs-quick"><button class="btn" onclick="openPayDecl()">Déclarer un paiement</button><span class="muted" style="font-size:13px">${t("inv_pay_hint")}</span></div>`:`<div class="cs-alert ok"><b>Votre compte est à jour.</b><span>Aucun montant à régler.</span></div>`}
@@ -2644,7 +2832,7 @@ function stepperHTML(o){
   return `<div class="ostep">${order.map((k,i)=>{
     const done=i<=idx, cur=i===idx;
     const lb = stageLabel(k, o.channel);
-    const d = dates[k] && done ? `<div class="lb" style="font-weight:400">${String(dates[k]).slice(0,10).split("-").reverse().join("/")}</div>` : "";
+    const d = dates[k] && done ? `<div class="lb" style="font-weight:400">${dsDate(dates[k])}</div>` : "";
     return `<div class="st ${done?"done":""} ${cur?"cur":""}"><div class="dot">${done?"✓":i+1}</div><div class="lb">${lb}</div>${d}</div>${i<order.length-1?`<div class="bar ${i<idx?"done":""}"></div>`:""}`;
   }).join("")}</div>`;
 }
@@ -2657,7 +2845,7 @@ async function clientOrdersHTML(){
   _ordersCache = {};
   list.forEach(o=>{ _ordersCache[o.key] = o; });
   attachOrdersLive();
-  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:14px">${t("ord_none")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:14px">${t("ord_none")}</p><button class="btn buy" onclick="setTab('new')">${t("tab_new")}</button></div>`;
   const isOpen = o => !["delivered","paid","cancelled"].includes(o.stage);
   const shown = list.filter(o => ordFilter==="all" ? true : ordFilter==="open" ? isOpen(o) : !isOpen(o));
   const nOpen = list.filter(isOpen).length;
@@ -2669,7 +2857,7 @@ async function clientOrdersHTML(){
     <div class="ocards">${shown.map(o=>`<div class="ocard">
       <div class="ocard-h">
         <div><div class="ocard-ref">${esc(o.ref)}</div>
-          <div class="ocard-sub">${o.date?esc(o.date.split("-").reverse().join("/")):""} · <span class="badge ${o.channel==="web"?"web":"staff"}">${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}</span>${o.webRef&&o.webRef!==o.ref?` · ${esc(o.webRef)}`:""}</div></div>
+          <div class="ocard-sub">${o.date?esc(dsDate(o.date)):""} · <span class="badge ${o.channel==="web"?"web":"staff"}">${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}</span>${o.webRef&&o.webRef!==o.ref?` · ${esc(o.webRef)}`:""}</div></div>
         <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span>
       </div>
       ${o.stage==="new"?`<div class="muted" style="font-size:12.5px;margin-top:8px">${t("ost_waiting")}</div>`:""}
@@ -2680,7 +2868,7 @@ async function clientOrdersHTML(){
         <div class="row" style="gap:6px">
           ${!o.estimated&&(o.paid>0)?`<button class="btn sm outline" onclick="setTab('invoices')">${t("ord_invoice")}</button>`:""}
           <button class="btn sm outline" data-vieworder="${esc(o.key)}">${t("ord_details")}</button>
-          <button class="btn sm" data-reorder="${esc(o.key)}">${t("reorder")}</button>
+          <button class="btn buy sm" data-reorder="${esc(o.key)}">${t("reorder")}</button>
         </div>
       </div>
     </div>`).join("") || `<p class="muted">—</p>`}</div>`;
@@ -2735,7 +2923,7 @@ async function clientInvoicesHTML(){
   ${totalDue>0?`<div class="card" style="margin-bottom:14px;border-left:4px solid var(--terra)"><b>${t("inv_balance")} : ${money(totalDue)}</b><div class="muted" style="font-size:13px;margin-top:4px">${t("inv_pay_hint")}</div></div>`:""}
   <div class="tablewrap"><table>
     <tr><th>${t("inv_col_invoice")}</th><th>${t("inv_col_date")}</th><th class="num">${t("inv_col_total")}</th><th class="num">${t("inv_col_paid")}</th><th class="num">${t("inv_col_left")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b>${(o.payments||[]).length?`<div class="muted" style="font-size:11px">${o.payments.map(p=>(p.date||"").split("-").reverse().join("/")+" · "+money(p.amount)+(p.method?" ("+esc(p.method)+")":"")).join("<br>")}</div>`:""}</td><td>${(o.date||"").split("-").reverse().join("/")}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td style="white-space:nowrap"><button class="btn sm b" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button> <button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
+    ${orders.map(o=>`<tr><td><b>${esc(o.num)}</b>${(o.payments||[]).length?`<div class="muted" style="font-size:11px">${o.payments.map(p=>dsDate(p.date)+" · "+money(p.amount)+(p.method?" ("+esc(p.method)+")":"")).join("<br>")}</div>`:""}</td><td>${dsDate(o.date)}</td><td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num">${o.due?'<b style="color:var(--terra)">'+money(o.due)+'</b>':'—'}</td><td>${stBadge[o.st]}</td><td style="white-space:nowrap"><button class="btn sm b" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button> <button class="btn sm outline" onclick="printClientInvoice('${esc(o.num)}')">${t("inv_print")}</button></td></tr>`).join("")}
   </table></div>`;
 }
 /* ===== Modale de confirmation à la marque (remplace confirm() natif) ===== */
@@ -2845,7 +3033,7 @@ function printClientInvoice(num){
         <div style="font-size:11px;color:#555;margin-top:8px;line-height:1.5">Dakar · Sénégal<br>contact@distrivia.sn · +221 77 527 82 24${co.ninea?`<br>NINEA : ${esc(co.ninea)}`:""}${co.rccm?` · RCCM : ${esc(co.rccm)}`:""}</div>
       </div>
       <div style="text-align:right"><div style="background:#0F2A4A;color:#fff;padding:10px 18px;border-radius:8px"><div style="font-size:11px;letter-spacing:2px;opacity:.8">${L.invoice}</div><div style="font-size:18px;font-weight:800">${esc(o.num)}</div></div>
-        <div style="font-size:12px;color:#555;margin-top:8px">${L.date} : ${(o.date||"").split("-").reverse().join("/")}</div>
+        <div style="font-size:12px;color:#555;margin-top:8px">${L.date} : ${dsDate(o.date)}</div>
         <div style="font-size:11px;color:#6B6B64">${L.order} : ${esc(o.ref)}</div></div>
     </div>
     <div style="margin:16px 0;font-size:12px"><div style="font-size:10px;color:#6B6B64;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">${L.billed}</div>
@@ -2882,7 +3070,7 @@ function orderTimeline(o){
     const bar=i<steps.length-1?`<div style="flex:1;height:3px;margin-top:10px;background:${i<idx?"var(--vert)":"#E4DECF"}"></div>`:"";
     return `<div style="display:flex;flex-direction:column;align-items:center;min-width:74px">
       ${dot}<div style="font-size:11px;font-weight:${done?"700":"400"};color:${done?"var(--bleu)":"var(--gris)"};margin-top:5px;text-align:center">${s.label}</div>
-      ${s.date&&done?`<div style="font-size:10px;color:var(--gris)">${s.date.split("-").reverse().join("/")}</div>`:""}
+      ${s.date&&done?`<div style="font-size:10px;color:var(--gris)">${dsDate(s.date)}</div>`:""}
     </div>${bar}`;
   }).join("")}</div>`;
 }
@@ -2891,7 +3079,7 @@ function showOrder(id){
   const hasPrices=(o.items||[]).some(i=>i.price!=null);
   openModal(`<button class="x" onclick="closeModal()">×</button>
     <h3 style="color:var(--bleu)">${esc(o.ref)}</h3>
-    <p class="muted">${o.date?esc(o.date.split("-").reverse().join("/")):""} · ${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}${o.webRef&&o.webRef!==o.ref?" · "+esc(o.webRef):""} · <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span></p>
+    <p class="muted">${o.date?esc(dsDate(o.date)):""} · ${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}${o.webRef&&o.webRef!==o.ref?" · "+esc(o.webRef):""} · <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span></p>
     ${stepperHTML(o)}
     <div class="tablewrap"><table style="margin-top:6px"><tr><th>${t("ord_col_articles")}</th><th class="num">Qté</th>${hasPrices?`<th class="num">PU</th><th class="num">${t("ord_total")}</th>`:""}</tr>
     ${(o.items||[]).map(i=>`<tr><td>${esc(i.name||"")}</td><td class="num">${+i.qty||0}</td>${hasPrices?`<td class="num">${i.price!=null?money(i.price):"—"}</td><td class="num">${i.price!=null?money(i.price*(+i.qty||0)):"—"}</td>`:""}</tr>`).join("")}
@@ -2903,7 +3091,7 @@ function showOrder(id){
     <p class="muted" style="margin-top:8px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
     <div style="display:flex;gap:8px;margin-top:16px">
       ${!o.estimated&&o.paid>0?`<button class="btn outline" style="flex:1" onclick="closeModal();setTab('invoices')">${t("ord_invoice")}</button>`:""}
-      <button class="btn" style="flex:1" onclick="closeModal();reorderFrom('${esc(o.key)}')">${t("reorder")}</button>
+      <button class="btn buy" style="flex:1" onclick="closeModal();reorderFrom('${esc(o.key)}')">${t("reorder")}</button>
     </div>`);
 }
 function bindOrderDetails(){
@@ -2939,7 +3127,7 @@ function clientNewOrderHTML(){
         <label>${t("delivery_zone")}</label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc((myAddresses&&myAddresses[0]&&[myAddresses[0].zone,myAddresses[0].details].filter(Boolean).join(", "))||(session&&session.zone)||"")}">
         <label>${t("phone_label")}</label><input id="o-phone" placeholder="+221 77 …" value="${esc((session&&session.phone)||"")}">
         <label>${t("note_label")}</label><textarea id="o-note" placeholder="${t("note_ph")}"></textarea>
-        <button class="btn full" style="margin-top:14px" onclick="submitOrder()">${t("send_order")}</button>
+        <button class="btn buy full" style="margin-top:14px" onclick="submitOrder()">${t("send_order")}</button>
         <button class="btn outline full" style="margin-top:8px" onclick="submitDevis()">${t("devis_request")}</button>
         <p class="muted" style="margin-top:8px">${t("order_confirm_note")}</p>
         ${myPricing?`<p class="muted" style="margin-top:4px;font-size:12px">${t("est_note")}</p>`:``}
@@ -3202,7 +3390,7 @@ async function clientDevisHTML(){
     }
   }catch(e){ list=[]; }
   window.__devisCache=list;
-  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn buy" onclick="setTab('new')">${t("tab_new")}</button></div>`;
   const devStatus=s=>({new:t("dev_st_new"),processing:t("dev_st_processing"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
   const devBadge=s=> s==="processed"||s==="accepted"?"delivered":(s==="cancelled"?"cancelled":"new");
   const isPro = d=> (d.status==="processed"||d.status==="accepted") && d.quoteLines && d.quoteLines.length;
@@ -3311,7 +3499,7 @@ async function clientApptHTML(){
         const subj = a.subjectKey?t("appt_"+a.subjectKey):(a.subject||"");
         const slot = a.slotKey?(a.slotKey==="am"?t("appt_morning"):t("appt_afternoon")):(a.slot||"");
         const canCancel = a.status==="pending"||a.status==="confirmed";
-        return `<tr><td>${esc(subj)}</td><td>${esc(a.date||"")} · ${esc(slot)}</td><td><span class="badge ${a.status}">${apptStatusLabel(a.status)}</span>${a.cancelReason?`<div class="muted" style="font-size:11px">${esc(a.cancelReason)}</div>`:""}</td>
+        return `<tr><td>${esc(subj)}</td><td>${esc(dsDate(a.date))} · ${esc(slot)}</td><td><span class="badge ${a.status}">${apptStatusLabel(a.status)}</span>${a.cancelReason?`<div class="muted" style="font-size:11px">${esc(a.cancelReason)}</div>`:""}</td>
         <td>${canCancel?`<button class="btn sm outline" onclick="cancelApptUI('${esc(a.id)}')">${t("appt_cancel")}</button>`:""}</td></tr>`;
       }).join("")}</table></div>`
       :`<div class="card"><p class="muted">${t("appt_none")}</p></div>`}</div>
