@@ -676,6 +676,51 @@ html[data-theme="dark"] [style*="color:var(--terra)"]{color:#E2AB8D!important}
 html[data-theme="dark"] [style*="color:var(--vert)"]{color:#9BD4AA!important}
 }
 /*DARK-END*/</style>
+<style id="cs-lot1">/* Espace client — Lot Portail-1 (tokens DS : thème clair/sombre automatique) */
+.cs-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.cs-kpi{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--ds-r-lg);background:var(--ds-surface);border:1px solid var(--ds-border);cursor:pointer;min-height:68px;transition:border-color var(--ds-dur),box-shadow var(--ds-dur)}
+.cs-kpi:disabled,div.cs-kpi{cursor:default}
+.cs-kpi:not(:disabled):not(div):hover{border-color:var(--ds-border-strong);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cs-kpi:focus-visible{outline:2px solid var(--ds-primary);outline-offset:2px}
+.cs-kpi .v{font-family:var(--ds-font-display);font-weight:800;font-size:19px;color:var(--ds-text);line-height:1.15;word-break:break-word}
+.cs-kpi .l{font-size:12.5px;color:var(--ds-text-2,var(--gris))}
+.cs-kpi.accent{border-left:4px solid var(--ds-accent)} .cs-kpi.danger{border-left:4px solid var(--ds-danger)} .cs-kpi.danger .v{color:var(--ds-danger)} .cs-kpi.ok{border-left:4px solid var(--ds-success)}
+.cs-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px} .cs-grid>.card{margin:0;min-width:0}
+.cs-grid h3,.cs-h{color:var(--ds-primary);font-size:16px;margin:0 0 10px} .cs-h{margin-top:16px}
+html[data-theme="dark"] .cs-grid h3,html[data-theme="dark"] .cs-h{color:#8DB4E2}
+.cs-bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:18px}
+.cs-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.cs-bf{width:100%;max-width:46px;background:var(--ds-accent);border-radius:6px 6px 0 0;display:block}
+.cs-bv{font-size:10.5px;color:var(--ds-text-2,var(--gris));margin-bottom:3px;white-space:nowrap}
+.cs-bl{font-size:11.5px;color:var(--ds-text-2,var(--gris));margin-top:5px}
+.cs-quick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.cs-alert{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:12px 14px;border-radius:var(--ds-r-lg);margin:0 0 12px;border:1px solid var(--ds-border);background:var(--ds-surface)}
+.cs-alert b{color:var(--ds-text)} .cs-alert span{font-size:13px;color:var(--ds-text-2,var(--gris));flex:1 1 220px}
+.cs-alert.warn{background:var(--ds-danger-soft);border-color:transparent} .cs-alert.warn b{color:var(--ds-danger)}
+.cs-alert.info{background:var(--ds-info-soft);border-color:transparent} .cs-alert.ok{background:var(--ds-success-soft);border-color:transparent} .cs-alert.ok b{color:var(--ds-success)}
+.cs-notifs{display:flex;flex-direction:column;gap:6px}
+.cs-notif{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:var(--ds-r-md);border:1px solid var(--ds-border);background:var(--ds-surface);cursor:pointer;width:100%}
+.cs-notif:hover{background:var(--ds-sunken)} .cs-notif:focus-visible{outline:2px solid var(--ds-primary);outline-offset:1px}
+.cs-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:transparent}
+.cs-notif.unread .cs-dot{background:var(--ds-accent)} .cs-notif.unread.warn .cs-dot{background:var(--ds-danger)} .cs-notif.unread b{font-weight:800}
+.cs-nb{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0} .cs-nb b{font-weight:600;color:var(--ds-text);font-size:14px} .cs-nb span{font-size:13px;color:var(--ds-text-2,var(--gris))}
+.cs-nd{font-size:12px;color:var(--ds-text-2,var(--gris));white-space:nowrap}
+.cs-notifs.compact .cs-notif{padding:8px 10px}
+.cs-bell{all:unset;position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--ds-border);background:var(--ds-surface);color:var(--ds-text);cursor:pointer;box-sizing:border-box}
+.cs-bell.on{border-color:var(--ds-accent);color:var(--ds-accent)} .cs-bell:focus-visible{outline:2px solid var(--ds-primary);outline-offset:2px}
+.cs-bell span{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--ds-danger);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cs-subnav{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:thin}
+.cs-subnav button{all:unset;box-sizing:border-box;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--ds-border);background:var(--ds-surface);color:var(--ds-text);font-size:13.5px;font-weight:600;cursor:pointer}
+.cs-subnav button.active{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-on-primary)}
+.cs-subnav button:focus-visible{outline:2px solid var(--ds-primary);outline-offset:2px}
+html[data-theme="dark"] .cs-subnav button.active{background:#8DB4E2;border-color:#8DB4E2;color:#0E1217}
+.cs-err{color:var(--ds-danger);background:var(--ds-danger-soft);padding:8px 10px;border-radius:8px;font-size:13.5px;margin-top:10px}
+.cs-stk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px} .cs-stk.ok{background:var(--ds-success-soft);color:var(--ds-success)} .cs-stk.low{background:var(--ds-warning-soft);color:var(--ds-warning)} .cs-stk.out{background:var(--ds-danger-soft);color:var(--ds-danger)}
+.pill.out{opacity:.55;cursor:not-allowed;text-decoration:line-through}
+.cs-chart{display:flex;flex-direction:column} .cs-chart .cs-bars{flex:1;min-height:170px}
+@media (min-width:1100px){ .cs-kpis{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media (max-width:820px){ .cs-grid{grid-template-columns:1fr} .cs-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .cs-kpi .v{font-size:17px} .cs-bars{height:140px;gap:6px} .cs-bv{display:none} }
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -765,7 +810,7 @@ const SERVICES = [
 /* ---------- État ---------- */
 let view = "home";          // home | client-auth | client | supplier-auth | supplier
 let session = null;         // {kind:"client"|"supplier", id, name, email, ...}
-let acctTab = "orders";
+let acctTab = "home";
 let cart = [];              // [{name, family, qty, note}]
 let catalogProducts = [];   // produits venant de Gestion/Supabase (sinon FAMILIES)
 let catalogTiers = [];      // paliers de gros (épuré) venant de Gestion (sinon défaut)
@@ -1208,8 +1253,8 @@ async function dbSignIn(kind, email, password){
 }
 async function dbInsert(table, row){
   if(CONFIGURED){ await fbReady(); await fdb.collection(table).doc(row.id).set(row); return; }
-  const d=demoDB(); const key={ portal_orders:"orders", portal_appointments:"appointments", portal_claims:"claims", portal_quotes:"quotes", portal_devis:"devis" }[table];
-  d[key].push(row); demoSave(d);
+  const d=demoDB(); const key={ portal_orders:"orders", portal_appointments:"appointments", portal_claims:"claims", portal_quotes:"quotes", portal_devis:"devis", portal_payproofs:"payproofs" }[table];
+  (d[key]=d[key]||[]).push(row); demoSave(d);
 }
 async function dbList(table, ownerField, ownerId){
   if(CONFIGURED){
@@ -1218,7 +1263,7 @@ async function dbList(table, ownerField, ownerId){
     const rows = snap.docs.map(d=>d.data());
     return rows.sort((a,b)=>(a.created<b.created?1:-1));
   }
-  const d=demoDB(); const key={ portal_orders:"orders", portal_appointments:"appointments", portal_claims:"claims", portal_quotes:"quotes", portal_devis:"devis" }[table];
+  const d=demoDB(); const key={ portal_orders:"orders", portal_appointments:"appointments", portal_claims:"claims", portal_quotes:"quotes", portal_devis:"devis", portal_payproofs:"payproofs" }[table];
   return (d[key]||[]).filter(r=>r[ownerField]===ownerId).sort((a,b)=>(a.created<b.created?1:-1));
 }
 let catalogLoaded = false;
@@ -1553,7 +1598,7 @@ function isFav(name){ return favs.has(name); }
 function toggleFav(name, btn){
   if(favs.has(name)){ favs.delete(name); toast(t("fav_removed")); }
   else { favs.add(name); toast(t("fav_added")); }
-  saveFavs();
+  saveFavs(); syncFavsToAccount();
   if(catFilter==="__favs__"){ rerenderCatalog(); return; }
   if(btn){ btn.classList.toggle("on", favs.has(name)); btn.textContent = favs.has(name)?"♥":"♡"; }
   const chip=document.querySelector('[data-catf="__favs__"] .fav-count'); if(chip) chip.textContent=favs.size;
@@ -1894,7 +1939,7 @@ async function doLogin(kind){
     const acc=await dbSignIn(kind, email, pass);
     detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
     session={ kind, id:acc.id, name:acc.name, email:acc.email };
-    saveSession(); acctTab = kind==="client"?"orders":"quotes"; go(kind); toast("Bienvenue, "+acc.name);
+    saveSession(); acctTab = kind==="client"?"home":"quotes"; go(kind); toast("Bienvenue, "+acc.name);
     // catalogue en arrière-plan (ne bloque pas l'affichage)
     loadMyPricing().then(()=>loadCatalog()).then(()=>{ if(view==="client") renderAcctBody(); else if(view==="catalog") rerenderCatalog(); });
   }catch(e){ el("a-fb").innerHTML=`<div class="err">${esc(e.message||"Connexion impossible.")}</div>`; }
@@ -1913,7 +1958,7 @@ async function doSignup(kind){
     const acc=await dbSignUp(kind, payload);
     detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
     session={ kind, id:acc.id, name:acc.name, email:acc.email };
-    saveSession(); acctTab=isClient?"orders":"quotes"; go(kind); toast("Compte créé. Bienvenue, "+name+" !");
+    saveSession(); acctTab=isClient?"home":"quotes"; go(kind); toast("Compte créé. Bienvenue, "+name+" !");
     loadMyPricing().then(()=>loadCatalog()).then(()=>{ if(view==="client") renderAcctBody(); else if(view==="catalog") rerenderCatalog(); });
   }catch(e){ el("a-fb").innerHTML=`<div class="err">${esc(e.message||"Création impossible.")}</div>`; }
 }
@@ -1921,11 +1966,15 @@ async function doSignup(kind){
 /* ---------- CLIENT SPACE ---------- */
 function vClientSpace(){
   if(!session){ go("client-auth"); return ""; }
-  const tabs=[["orders",t("tab_orders")],["invoices",t("tab_invoices")],["new",t("tab_new")],["devis",t("tab_devis")],["prices",t("my_prices_tab")],["appointments",t("tab_appointments")],["claims",t("tab_messages")],["profile",t("tab_profile")]];
+  if(!["home","orders","invoices","new","devis","prices","appointments","claims","profile","notifs"].includes(acctTab)) acctTab="home";
+  const tabs=[["home","Tableau de bord"],["orders",t("tab_orders")],["invoices","Finances"],["new",t("tab_new")],["devis",t("tab_devis")],["prices",t("my_prices_tab")],["appointments",t("tab_appointments")],["claims",t("tab_messages")],["profile",t("tab_profile")]];
   return `<section><div class="wrap">
     <div class="row" style="justify-content:space-between; align-items:flex-end">
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
-      ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
+      <div class="row" style="gap:8px">
+        <button class="cs-bell ${acctTab==="notifs"?"on":""}" onclick="setTab('notifs')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bell-n" style="${_notifCount?"":"display:none"}">${_notifCount}</span></button>
+        ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
+      </div>
     </div>
     ${verifyBannerHTML()}
     <div class="acctnav">${tabs.map(([k,l])=>`<button class="${acctTab===k?'active':''}" onclick="setTab('${k}')">${l}${k==="devis"?'<span id="devis-dot" style="width:8px;height:8px;border-radius:50%;background:var(--terra);margin-left:6px;vertical-align:middle;display:inline-block;opacity:0;transition:opacity .3s"></span>':""}</button>`).join("")}</div>
@@ -1936,6 +1985,7 @@ function vClientSpace(){
 /* ---------- SUPPLIER SPACE ---------- */
 function vSupplierSpace(){
   if(!session){ go("supplier-auth"); return ""; }
+  if(!["quotes","newquote","claims","profile"].includes(acctTab)) acctTab="quotes";
   const tabs=[["quotes","Mes cotations"],["newquote","Nouvelle cotation"],["claims","Messages"],["profile","Mon profil"]];
   return `<section><div class="wrap">
     <div class="eyebrow">Espace fournisseur</div><h2 class="title">Bonjour, ${esc(session.name)}</h2>
@@ -1945,6 +1995,431 @@ function vSupplierSpace(){
 }
 
 function setTab(t){ acctTab=t; if(view==="client"||view==="supplier") render(); }
+
+/* ============================================================
+   ESPACE CLIENT — Lot Portail-1 (05/12/2026)
+   Tableau de bord, espace financier, paiements déclarés, notifications,
+   favoris synchronisés et produits habituels. Toutes les données viennent
+   de Gestion (portal_clientdata, publié pour CE client uniquement) et des
+   documents du client (portal_orders / portal_devis / portal_payproofs,
+   lus par client_id = son identifiant Firebase). Aucune donnée inventée.
+   ============================================================ */
+const frD = d => d ? String(d).slice(0,10).split("-").reverse().join("/") : "";
+const PAY_DECL_METHODS = ["Wave","Orange Money","Free Money","Virement bancaire","Chèque","Espèces"];
+let _csCache = null;          // instantané du compte client (15 s)
+let _profDoc = null;          // portal_clients/{uid} (favoris, notifications lues)
+async function loadClientProfileDoc(force){
+  if(!CONFIGURED || !session || session.kind!=="client") return null;
+  if(_profDoc && !force && _profDoc.__sid===session.id) return _profDoc;
+  await fbReady();
+  const d = await fdb.collection("portal_clients").doc(session.id).get();
+  _profDoc = Object.assign({ __sid:session.id }, d.exists ? d.data() : {});
+  // favoris : fusion appareil + compte (le compte suit le client sur tous ses appareils)
+  if(Array.isArray(_profDoc.favorites)){ let added=false; _profDoc.favorites.forEach(n=>{ if(!favs.has(n)){ favs.add(n); added=true; } }); if(added) saveFavs(); }
+  return _profDoc;
+}
+async function loadClientSnapshot(force){
+  if(!session) return null;
+  if(!force && _csCache && _csCache.sid===session.id && Date.now()-_csCache.at<15000) return _csCache;
+  const sid = session.id;
+  const [web, data, devis, proofs] = await Promise.all([
+    dbList("portal_orders","client_id",sid).catch(()=>[]),
+    loadMyClientData(true).catch(()=>null),
+    dbList("portal_devis","client_id",sid).catch(()=>[]),
+    dbList("portal_payproofs","client_id",sid).catch(()=>[]),
+    loadClientProfileDoc(force).catch(()=>null)
+  ]);
+  if(!session || session.id!==sid) return null;
+  _csCache = { sid, at:Date.now(), web, data, devis, proofs, orders:buildMyOrders(web, data) };
+  _csCache.orders.forEach(o=>{ _ordersCache[o.key]=o; });
+  if(data && data.company) _invoiceCompany = data.company;
+  ((data&&data.invoices)||[]).forEach(inv=>{ _invoiceCache[inv.num]=Object.assign({}, inv, { client:data.client||{} }); });
+  return _csCache;
+}
+/* Situation financière — l'encours et l'avoir viennent de Gestion ; l'échu dépend de la date du jour */
+function finSummary(data, proofs){
+  const inv = (data&&data.invoices)||[], ords=(data&&data.orders)||[];
+  const td = today();
+  const open = inv.filter(i=>+i.due>0);
+  const overdue = open.filter(i=>i.dueDate && i.dueDate<td);
+  const soon = open.filter(i=>i.dueDate && i.dueDate>=td && i.dueDate<=new Date(Date.now()+7*864e5).toISOString().slice(0,10));
+  const acc = (data&&data.account)||{};
+  const encours = typeof acc.encours==="number" ? acc.encours : ords.filter(o=>o.stage!=="cancelled").reduce((a,o)=>a+(+o.due||0),0);
+  const echu = overdue.reduce((a,i)=>a+(+i.due||0),0);
+  const pend = (proofs||[]).filter(p=>p.status==="submitted");
+  return { encours, echu, nonEchu:Math.max(0,encours-echu), avoir:+acc.avoir||0, creditLimit:+acc.creditLimit||0,
+    creditAvail: (+acc.creditLimit>0) ? Math.max(0,+acc.creditLimit-encours) : null, payTerms:+acc.payTerms||0,
+    overdue, soon, open, pendingProofs:pend, pendingAmt:pend.reduce((a,p)=>a+(+p.amount||0),0) };
+}
+function allPayments(data){
+  const out=[];
+  ((data&&data.invoices)||[]).forEach(i=>{
+    (i.payments||[]).forEach(p=>out.push({ date:p.date||"", num:i.num, amount:+p.amount||0, method:p.method||"" }));
+    (i.returns||[]).forEach(r=>{ if(+r.refund>0) out.push({ date:r.date||"", num:i.num, amount:-(+r.refund), method:"Remboursement "+(r.num||"") }); });
+  });
+  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function allAvoirs(data){
+  const out=[];
+  ((data&&data.invoices)||[]).forEach(i=> (i.returns||[]).forEach(r=> out.push(Object.assign({ orderNum:i.num }, r))));
+  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+/* Relevé : débit = commande facturée (montant brut), crédit = règlements et avoirs, débit = remboursements */
+function statementRows(data, from, to){
+  const mv=[];
+  ((data&&data.invoices)||[]).forEach(i=>{
+    const gross = typeof i.gross==="number" ? i.gross : (+i.ttc||0)+(+i.returned||0);
+    mv.push({ date:i.date||"", label:"Commande "+i.num, debit:gross, credit:0 });
+    (i.payments||[]).forEach(p=> mv.push({ date:p.date||i.date||"", label:"Règlement "+i.num+(p.method?" ("+p.method+")":""), debit:0, credit:+p.amount||0 }));
+    (i.returns||[]).forEach(r=>{
+      mv.push({ date:r.date||"", label:"Avoir "+(r.num||"")+" — "+i.num, debit:0, credit:+r.amount||0 });
+      if(+r.refund>0) mv.push({ date:r.date||"", label:"Remboursement "+(r.num||""), debit:+r.refund, credit:0 });
+    });
+  });
+  mv.sort((a,b)=>String(a.date).localeCompare(String(b.date)) || (b.debit-a.debit));
+  let bal=0, opening=0; const rows=[];
+  mv.forEach(m=>{ bal += m.debit - m.credit;
+    if(from && m.date<from){ opening=bal; return; }
+    if(to && m.date>to) return;
+    rows.push(Object.assign({}, m, { balance:bal })); });
+  const closing = rows.length ? rows[rows.length-1].balance : opening;
+  return { opening, rows, closing };
+}
+
+/* ---------- Notifications (dérivées des données réelles) ---------- */
+function buildNotifs(snap){
+  if(!snap) return [];
+  const N=[]; const td=today();
+  (snap.orders||[]).forEach(o=>{
+    const m={ confirmed:["Commande acceptée", o.channel==="staff"?"Votre commande "+o.ref+" est enregistrée.":"Votre commande "+o.ref+" a été acceptée par DISTRIVIA."],
+      shipping:["En cours de livraison","La commande "+o.ref+" est en route"+(o.blNum?" (BL "+o.blNum+")":"")+"."],
+      delivered:["Commande livrée","La commande "+o.ref+" a été livrée"+(o.deliveredAt?" le "+frD(o.deliveredAt):"")+"."],
+      paid:["Commande soldée","La commande "+o.ref+" est entièrement réglée."],
+      cancelled:["Commande annulée","La commande "+o.ref+" a été annulée."] }[o.stage];
+    if(m) N.push({ id:"o:"+o.key+":"+o.stage, cat:"orders", title:m[0], text:m[1], date:o.deliveredAt||o.confirmedAt||o.date||"", go:"orders" });
+  });
+  (snap.devis||[]).forEach(d=>{
+    if(d.status==="processed") N.push({ id:"d:"+(d.ref||d.id)+":processed", cat:"devis", title:"Devis prêt", text:"Votre devis "+(d.ref||"")+" est chiffré"+(typeof d.quoteTotal==="number"&&d.quoteTotal>0?" : "+money(d.quoteTotal):"")+".", date:String(d.processedAt?new Date(+d.processedAt).toISOString():d.created||""), go:"devis" });
+    if(d.status==="countered") N.push({ id:"d:"+(d.ref||d.id)+":countered", cat:"devis", title:"Contre-proposition", text:"DISTRIVIA a répondu à votre négociation "+(d.ref||"")+".", date:String(d.decidedAt||d.created||""), go:"devis" });
+    if(d.status==="cancelled") N.push({ id:"d:"+(d.ref||d.id)+":cancelled", cat:"devis", title:"Demande non retenue", text:"La demande "+(d.ref||"")+" n'a pas été retenue.", date:String(d.decidedAt||d.created||""), go:"devis" });
+  });
+  (snap.proofs||[]).forEach(p=>{
+    if(p.status==="validated") N.push({ id:"p:"+p.id+":ok", cat:"finance", title:"Paiement confirmé", text:"Votre paiement de "+money(+p.paidAmount||+p.amount||0)+" pour "+p.orderNum+" a été vérifié et encaissé.", date:String(p.decidedAt||p.created||""), go:"invoices" });
+    if(p.status==="rejected") N.push({ id:"p:"+p.id+":ko", cat:"finance", title:"Paiement non confirmé", text:"Le paiement déclaré pour "+p.orderNum+" n'a pas été confirmé"+(p.rejectReason?" : "+p.rejectReason:"")+".", date:String(p.decidedAt||p.created||""), go:"invoices", warn:true });
+  });
+  const d=snap.data;
+  ((d&&d.invoices)||[]).filter(i=>+i.due>0 && i.dueDate).forEach(i=>{
+    if(i.dueDate<td) N.push({ id:"e:"+i.num+":late", cat:"finance", title:"Échéance dépassée", text:i.num+" : "+money(i.due)+" à régler (échéance du "+frD(i.dueDate)+").", date:i.dueDate, go:"invoices", warn:true });
+    else if(i.dueDate<=new Date(Date.now()+7*864e5).toISOString().slice(0,10)) N.push({ id:"e:"+i.num+":soon", cat:"finance", title:"Échéance proche", text:i.num+" : "+money(i.due)+" à régler avant le "+frD(i.dueDate)+".", date:i.dueDate, go:"invoices" });
+  });
+  return N.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+function notifReadSet(){
+  const s=new Set(Array.isArray(_profDoc&&_profDoc.notifRead)?_profDoc.notifRead:[]);
+  try{ JSON.parse(localStorage.getItem("dv-notif-read-"+(session&&session.id))||"[]").forEach(x=>s.add(x)); }catch(e){}
+  return s;
+}
+async function markNotifsRead(ids){
+  if(!session || !ids.length) return;
+  const s=notifReadSet(); ids.forEach(i=>s.add(i));
+  const arr=[...s].slice(-300);
+  try{ localStorage.setItem("dv-notif-read-"+session.id, JSON.stringify(arr)); }catch(e){}
+  if(_profDoc) _profDoc.notifRead=arr;
+  if(CONFIGURED){ try{ await fbReady(); await fdb.collection("portal_clients").doc(session.id).update({ notifRead:arr }); }catch(e){ console.warn("notifRead:", e); } }
+  updateBell();
+}
+let _notifCount = 0;
+function updateBell(){
+  const n = _csCache ? buildNotifs(_csCache).filter(x=>!notifReadSet().has(x.id)).length : 0;
+  _notifCount = n;
+  const b=document.getElementById("bell-n"); if(b){ b.textContent=n; b.style.display=n?"":"none"; }
+}
+let notifFilter="all";
+async function clientNotifsHTML(){
+  const snap = await loadClientSnapshot(true);
+  const all = buildNotifs(snap), rd=notifReadSet();
+  const list = all.filter(n=> notifFilter==="all" ? true : notifFilter==="unread" ? !rd.has(n.id) : n.cat===notifFilter);
+  const nUnread = all.filter(n=>!rd.has(n.id)).length;
+  const chip=(k,l)=>`<button class="btn sm ${notifFilter===k?"":"outline"}" onclick="notifFilter='${k}';renderAcctBody()">${l}</button>`;
+  setTimeout(updateBell, 0);
+  return `<div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <div class="row" style="gap:6px;flex-wrap:wrap">${chip("all","Toutes ("+all.length+")")}${chip("unread","Non lues ("+nUnread+")")}${chip("orders","Commandes")}${chip("finance","Finances")}${chip("devis","Devis")}</div>
+      ${nUnread?`<button class="btn sm outline" id="nt-all" onclick="markAllNotifsRead()">Tout marquer comme lu</button>`:""}
+    </div>
+    ${list.length?`<div class="cs-notifs">${list.map(n=>`<button class="cs-notif ${rd.has(n.id)?"":"unread"} ${n.warn?"warn":""}" data-notif="${esc(n.id)}" data-go="${esc(n.go)}">
+      <span class="cs-dot"></span><span class="cs-nb"><b>${esc(n.title)}</b><span>${esc(n.text)}</span></span><span class="cs-nd">${esc(frD(n.date))}</span></button>`).join("")}</div>`
+      :`<div class="card" style="text-align:center"><p class="muted">${notifFilter==="unread"?"Aucune notification non lue.":"Aucune notification pour le moment."}</p></div>`}`;
+}
+function bindNotifs(){
+  document.querySelectorAll("[data-notif]").forEach(b=> b.onclick=async ()=>{ await markNotifsRead([b.dataset.notif]); setTab(b.dataset.go||"home"); });
+}
+async function markAllNotifsRead(){ await markNotifsRead(buildNotifs(_csCache).map(n=>n.id)); renderAcctBody(); toast("Notifications marquées comme lues"); }
+window.markNotifsRead=markNotifsRead; window.markAllNotifsRead=markAllNotifsRead;
+
+/* ---------- Tableau de bord ---------- */
+function monthKey(d){ return String(d||"").slice(0,7); }
+function lastMonths(n){ const out=[]; const d=new Date(); d.setDate(1); for(let i=n-1;i>=0;i--){ const x=new Date(d.getFullYear(), d.getMonth()-i, 1); out.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")); } return out; }
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+async function clientHomeHTML(){
+  if(CONFIGURED && !emailVerified()) return `<div class="card"><p>Confirmez votre adresse email pour afficher votre tableau de bord, vos commandes et votre situation de compte.</p></div>`;
+  const snap = await loadClientSnapshot(true);
+  if(!snap) return `<div class="card"><p class="muted">${t("load_retry")}</p></div>`;
+  const orders=snap.orders, data=snap.data, fin=finSummary(data, snap.proofs);
+  const real = orders.filter(o=>o.stage!=="cancelled" && !o.estimated);
+  const since12 = new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+  const buy12 = real.filter(o=>o.date>=since12).reduce((a,o)=>a+(+o.total||0),0);
+  const isOpen = o => !["delivered","paid","cancelled"].includes(o.stage);
+  const nOpen = orders.filter(isOpen).length, nDeliv = orders.filter(o=>o.stage==="delivered"||o.stage==="paid").length;
+  const devisPend = (snap.devis||[]).filter(d=>d.status==="new"||d.status==="processing"||d.status==="processed").length;
+  const unpaid = ((data&&data.invoices)||[]).filter(i=>+i.due>0).length;
+  const months = lastMonths(12), cur6=months.slice(6), prev6=months.slice(0,6);
+  const byM={}; real.forEach(o=>{ const k=monthKey(o.date); byM[k]=(byM[k]||0)+(+o.total||0); });
+  const sum=a=>a.reduce((s,k)=>s+(byM[k]||0),0), sC=sum(cur6), sP=sum(prev6);
+  const max=Math.max(1,...cur6.map(k=>byM[k]||0));
+  const delta = sP>0 ? Math.round((sC-sP)/sP*100) : null;
+  const notifs = buildNotifs(snap), rd=notifReadSet(); const unread=notifs.filter(n=>!rd.has(n.id));
+  const pays = allPayments(data).slice(0,5);
+  const last = orders.slice(0,5);
+  const K=(v,l,cls,go)=>`<button class="cs-kpi ${cls||""}" ${go?`onclick="setTab('${go}')"`:"disabled"}><span class="v">${v}</span><span class="l">${l}</span></button>`;
+  setTimeout(updateBell, 0);
+  if(!orders.length && !data) return `<div class="card" style="text-align:center"><h3 style="margin-bottom:8px">Bienvenue chez DISTRIVIA</h3><p class="muted" style="margin-bottom:14px">Votre tableau de bord se remplira dès votre première commande. Si vous êtes déjà client, demandez à DISTRIVIA de rattacher votre compte à l'adresse <b>${esc(session.email||"")}</b>.</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
+  return `
+  ${fin.overdue.length?`<div class="cs-alert warn"><b>${fin.overdue.length} échéance(s) dépassée(s) — ${money(fin.echu)}</b><span>Réglez ou déclarez votre paiement pour éviter un blocage des ventes à crédit.</span><button class="btn sm" onclick="openPayDecl()">Déclarer un paiement</button></div>`:""}
+  ${fin.pendingProofs.length?`<div class="cs-alert info"><b>${fin.pendingProofs.length} paiement(s) déclaré(s) en cours de vérification — ${money(fin.pendingAmt)}</b><span>Ils seront déduits de votre solde dès confirmation par DISTRIVIA.</span></div>`:""}
+  <div class="cs-kpis">
+    ${K(money(buy12),"Achats sur 12 mois","","orders")}
+    ${K(orders.length,"Commandes","","orders")}
+    ${K(nOpen,"En cours",nOpen?"accent":"","orders")}
+    ${K(nDeliv,"Livrées","","orders")}
+    ${K(devisPend,"Devis en cours","","devis")}
+    ${K(unpaid,"Factures à régler",unpaid?"accent":"","invoices")}
+    ${K(money(fin.encours),"Solde à payer",fin.encours>0?"accent":"","invoices")}
+    ${K(money(fin.echu),"Dont échu",fin.echu>0?"danger":"","invoices")}
+    ${K(money(fin.avoir),"Avoir disponible",fin.avoir>0?"ok":"","invoices")}
+  </div>
+  <div class="cs-grid">
+    <div class="card cs-chart"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>Mes achats — 6 derniers mois</h3>
+      <span class="muted" style="font-size:12.5px">${money(sC)}${delta!==null?` · <b style="color:${delta>=0?"var(--ds-success)":"var(--ds-danger)"}">${delta>=0?"+":""}${delta} %</b> vs 6 mois précédents (${money(sP)})`:sP===0&&sC>0?" · première période d'achats":""}</span></div>
+      <div class="cs-bars" role="img" aria-label="Achats mensuels des 6 derniers mois">${cur6.map(k=>{ const v=byM[k]||0, h=Math.round(v/max*100); const [y,m]=k.split("-");
+        return `<div class="cs-bar" title="${MOIS[+m-1]} ${y} : ${money(v)}"><span class="cs-bv">${v?money(v).replace(" F",""):""}</span><span class="cs-bf" style="height:${Math.max(v?4:0,h)}%"></span><span class="cs-bl">${MOIS[+m-1]}</span></div>`; }).join("")}</div>
+    </div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Notifications</h3>${unread.length?`<span class="badge pending">${unread.length} non lue(s)</span>`:""}</div>
+      ${notifs.length?`<div class="cs-notifs compact">${notifs.slice(0,4).map(n=>`<button class="cs-notif ${rd.has(n.id)?"":"unread"} ${n.warn?"warn":""}" data-notif="${esc(n.id)}" data-go="${esc(n.go)}"><span class="cs-dot"></span><span class="cs-nb"><b>${esc(n.title)}</b><span>${esc(n.text)}</span></span></button>`).join("")}</div>
+      <button class="btn sm outline" style="margin-top:8px" onclick="setTab('notifs')">Toutes les notifications</button>`:`<p class="muted">Aucune notification.</p>`}
+    </div>
+  </div>
+  <div class="cs-quick">
+    <button class="btn" onclick="setTab('new')">Nouvelle commande</button>
+    ${last.length?`<button class="btn outline" onclick="reorderFrom('${esc(last[0].key)}')">Recommander ${esc(last[0].ref)}</button>`:""}
+    ${fin.encours>0?`<button class="btn outline" onclick="openPayDecl()">Déclarer un paiement</button>`:""}
+    <button class="btn outline" onclick="setTab('devis')">Mes devis</button>
+    <button class="btn outline" onclick="setTab('claims')">Contacter DISTRIVIA</button>
+  </div>
+  <div class="cs-grid">
+    <div class="card"><h3>Dernières commandes</h3>${last.length?`<div class="tablewrap"><table><tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th class="num">${t("inv_col_total")}</th><th>${t("inv_col_status")}</th></tr>
+      ${last.map(o=>`<tr><td><a href="#" onclick="setTab('orders');return false"><b>${esc(o.ref)}</b></a></td><td>${esc(frD(o.date))}</td><td class="num">${o.total!=null&&o.total!==""?money(o.total)+(o.estimated?"*":""):"—"}</td><td><span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span></td></tr>`).join("")}</table></div>`:`<p class="muted">${t("ord_none")}</p>`}</div>
+    <div class="card"><h3>Derniers paiements</h3>${pays.length?`<div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Commande</th><th>Moyen</th><th class="num">Montant</th></tr>
+      ${pays.map(p=>`<tr><td>${esc(frD(p.date))}</td><td>${esc(p.num)}</td><td>${esc(p.method||"—")}</td><td class="num" style="color:${p.amount<0?"var(--ds-danger)":"var(--ds-success)"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun paiement enregistré.</p>`}</div>
+  </div>`;
+}
+
+/* ---------- Espace financier ---------- */
+let finTab = "situation";
+async function clientFinanceHTML(){
+  if(!CONFIGURED) return `<div class="card"><p class="muted">${t("inv_none2")}</p></div>`;
+  if(!emailVerified()) return `<div class="card"><p>Confirmez votre adresse email pour consulter votre situation de compte.</p></div>`;
+  const snap = await loadClientSnapshot(true);
+  const data = snap && snap.data;
+  if(!data) return `<div class="card" style="text-align:center"><p class="muted">${t("inv_none")}</p><p class="muted" style="font-size:13px">${t("inv_none2")}</p></div>`;
+  const fin = finSummary(data, snap.proofs);
+  const inv = (data.invoices||[]), pays=allPayments(data), avs=allAvoirs(data), proofs=(snap.proofs||[]);
+  const td=today();
+  const tabs=[["situation","Situation"],["invoices","Factures ("+inv.length+")"],["payments","Paiements ("+pays.length+")"],["avoirs","Avoirs ("+avs.length+")"],["proofs","Paiements déclarés ("+proofs.length+")"],["statement","Relevé"]];
+  const stBadge={paid:`<span class="badge delivered">${t("st_paid")}</span>`,partial:`<span class="badge pending">${t("st_partial")}</span>`,unpaid:`<span class="badge new">${t("st_topay")}</span>`};
+  const late = i => +i.due>0 && i.dueDate && i.dueDate<td;
+  const invRows = list => list.map(o=>`<tr><td><b>${esc(o.num)}</b>${(o.returns||[]).length?`<div class="muted" style="font-size:11px">avoir ${o.returns.map(r=>esc(r.num)).join(", ")}</div>`:""}</td><td>${esc(frD(o.date))}</td>
+      <td>${o.dueDate?`<span style="${late(o)?"color:var(--ds-danger);font-weight:700":""}">${esc(frD(o.dueDate))}${late(o)?" · échue":""}</span>`:"—"}</td>
+      <td class="num">${money(o.ttc)}</td><td class="num">${money(o.paid)}</td><td class="num"><b>${money(o.due)}</b></td><td>${stBadge[o.st]||""}</td>
+      <td style="white-space:nowrap"><button class="btn sm outline" onclick="downloadInvoicePDF('${esc(o.num)}')">PDF</button>${+o.due>0?` <button class="btn sm" onclick="openPayDecl('${esc(o.num)}')">Payer</button>`:""}</td></tr>`).join("");
+  const invHead = `<tr><th>${t("inv_col_invoice")}</th><th>${t("inv_col_date")}</th><th>Échéance</th><th class="num">${t("inv_col_total")}</th><th class="num">${t("inv_col_paid")}</th><th class="num">${t("inv_col_left")}</th><th>${t("inv_col_status")}</th><th></th></tr>`;
+  let body="";
+  if(finTab==="situation"){
+    body = `<div class="cs-kpis">
+      <div class="cs-kpi ${fin.encours>0?"accent":""}"><span class="v">${money(fin.encours)}</span><span class="l">Encours total</span></div>
+      <div class="cs-kpi ${fin.echu>0?"danger":""}"><span class="v">${money(fin.echu)}</span><span class="l">Échu</span></div>
+      <div class="cs-kpi"><span class="v">${money(fin.nonEchu)}</span><span class="l">Non échu</span></div>
+      <div class="cs-kpi ${fin.avoir>0?"ok":""}"><span class="v">${money(fin.avoir)}</span><span class="l">Avoir disponible</span></div>
+      ${fin.creditLimit>0?`<div class="cs-kpi"><span class="v">${money(fin.creditLimit)}</span><span class="l">Plafond de crédit</span></div><div class="cs-kpi ${fin.creditAvail<=0?"danger":"ok"}"><span class="v">${money(fin.creditAvail)}</span><span class="l">Crédit disponible</span></div>`:""}
+      ${fin.pendingProofs.length?`<div class="cs-kpi"><span class="v">${money(fin.pendingAmt)}</span><span class="l">Déclaré, en vérification</span></div>`:""}
+    </div>
+    ${fin.payTerms?`<p class="muted" style="margin:4px 0 12px">Délai de paiement accordé : <b>${fin.payTerms} jours</b> après la commande.</p>`:""}
+    ${fin.encours>0?`<div class="cs-quick"><button class="btn" onclick="openPayDecl()">Déclarer un paiement</button><span class="muted" style="font-size:13px">${t("inv_pay_hint")}</span></div>`:`<div class="cs-alert ok"><b>Votre compte est à jour.</b><span>Aucun montant à régler.</span></div>`}
+    ${fin.overdue.length?`<h3 class="cs-h">Échéances dépassées</h3><div class="tablewrap"><table>${invHead}${invRows(fin.overdue)}</table></div>`:""}
+    ${fin.open.filter(i=>!late(i)).length?`<h3 class="cs-h">À régler (non échu)</h3><div class="tablewrap"><table>${invHead}${invRows(fin.open.filter(i=>!late(i)))}</table></div>`:""}`;
+  } else if(finTab==="invoices"){
+    body = inv.length?`<div class="tablewrap"><table>${invHead}${invRows(inv)}</table></div>`:`<p class="muted">${t("inv_none")}</p>`;
+  } else if(finTab==="payments"){
+    body = pays.length?`<div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Commande</th><th>Moyen</th><th class="num">Montant</th></tr>
+      ${pays.map(p=>`<tr><td>${esc(frD(p.date))}</td><td>${esc(p.num)}</td><td>${esc(p.method||"—")}</td><td class="num" style="color:${p.amount<0?"var(--ds-danger)":"var(--ds-success)"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun paiement enregistré.</p>`;
+  } else if(finTab==="avoirs"){
+    body = `${fin.avoir>0?`<div class="cs-alert ok"><b>Avoir disponible : ${money(fin.avoir)}</b><span>Il peut être déduit de vos prochains règlements (à préciser à DISTRIVIA).</span></div>`:""}
+    ${avs.length?`<div class="tablewrap"><table><tr><th>Avoir</th><th>${t("inv_col_date")}</th><th>Commande</th><th>Motif</th><th class="num">Montant</th><th class="num">Remboursé</th></tr>
+      ${avs.map(a=>`<tr><td><b>${esc(a.num||"—")}</b></td><td>${esc(frD(a.date))}</td><td>${esc(a.orderNum)}</td><td class="muted">${esc(a.reason||"")}</td><td class="num">${money(a.amount)}</td><td class="num">${+a.refund>0?money(a.refund):"—"}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun avoir.</p>`}`;
+  } else if(finTab==="proofs"){
+    const st=p=> p.status==="validated"?`<span class="badge delivered">Confirmé</span>`:p.status==="rejected"?`<span class="badge cancelled">Non confirmé</span>`:`<span class="badge pending">En vérification</span>`;
+    body = `<div class="cs-quick"><button class="btn" onclick="openPayDecl()">Déclarer un paiement</button><span class="muted" style="font-size:13px">Un paiement déclaré n'est déduit qu'après vérification par DISTRIVIA.</span></div>
+    ${proofs.length?`<div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Commande</th><th>Moyen · réf.</th><th class="num">Montant</th><th>Statut</th></tr>
+      ${proofs.map(p=>`<tr><td>${esc(frD(p.payDate||p.created))}</td><td>${esc(p.orderNum)}</td><td>${esc(p.method||"")}${p.reference?`<div class="muted" style="font-size:11px">${esc(p.reference)}</div>`:""}</td><td class="num">${money(p.amount)}</td><td>${st(p)}${p.status==="rejected"&&p.rejectReason?`<div class="muted" style="font-size:11px">${esc(p.rejectReason)}</div>`:""}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun paiement déclaré.</p>`}`;
+  } else if(finTab==="statement"){
+    const y0=new Date(); const from=window.__stFrom||(y0.getFullYear()+"-01-01"), to=window.__stTo||today();
+    const s=statementRows(data, from, to);
+    body = `<div class="row" style="gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px">
+      <div><label for="st-from">Du</label><input id="st-from" type="date" value="${esc(from)}" max="${today()}"></div>
+      <div><label for="st-to">Au</label><input id="st-to" type="date" value="${esc(to)}" max="${today()}"></div>
+      <button class="btn sm outline" onclick="window.__stFrom=el('st-from').value;window.__stTo=el('st-to').value;if(window.__stFrom&&window.__stTo&&window.__stFrom>window.__stTo){toast('La date de début doit précéder la date de fin');return;}renderAcctBody()">Afficher</button>
+      <button class="btn sm" onclick="downloadStatement('pdf')">Relevé PDF</button><button class="btn sm outline" onclick="downloadStatement('csv')">CSV</button></div>
+      <div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Libellé</th><th class="num">Débit</th><th class="num">Crédit</th><th class="num">Solde</th></tr>
+      <tr><td colspan="4"><i>Solde au ${esc(frD(from))}</i></td><td class="num"><b>${money(s.opening)}</b></td></tr>
+      ${s.rows.map(r=>`<tr><td>${esc(frD(r.date))}</td><td>${esc(r.label)}</td><td class="num">${r.debit?money(r.debit):""}</td><td class="num">${r.credit?money(r.credit):""}</td><td class="num">${money(r.balance)}</td></tr>`).join("")}
+      <tr><td colspan="4"><b>Solde au ${esc(frD(to))}</b></td><td class="num"><b>${money(s.closing)}</b></td></tr></table></div>
+      <p class="muted" style="font-size:12px;margin-top:6px">Solde positif = montant restant à payer ; négatif = avoir en votre faveur. Seules les commandes livrées ou réglées figurent au relevé.</p>`;
+  }
+  return `<div class="cs-subnav" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${finTab===k}" class="${finTab===k?"active":""}" onclick="finTab='${k}';renderAcctBody()">${l}</button>`).join("")}</div>${body}`;
+}
+function downloadStatement(kind){
+  const snap=_csCache, data=snap&&snap.data; if(!data) return toast("Relevé indisponible");
+  const from=window.__stFrom||(new Date().getFullYear()+"-01-01"), to=window.__stTo||today();
+  const s=statementRows(data, from, to);
+  const name="releve-"+(data.client&&data.client.name||"client").replace(/[^\w-]+/g,"_")+"-"+from+"_"+to;
+  if(kind==="csv"){
+    const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    const lines=[["Date","Libellé","Débit","Crédit","Solde"].map(q).join(";"), [frD(from),"Solde d'ouverture","","",Math.round(s.opening)].map(q).join(";")]
+      .concat(s.rows.map(r=>[frD(r.date),r.label,r.debit?Math.round(r.debit):"",r.credit?Math.round(r.credit):"",Math.round(r.balance)].map(q).join(";")))
+      .concat([[frD(to),"Solde de clôture","","",Math.round(s.closing)].map(q).join(";")]);
+    const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+    return;
+  }
+  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
+  const { jsPDF } = window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"}); const W=doc.internal.pageSize.getWidth();
+  const pm=n=>(n<0?"-":"")+(Math.round(Math.abs(n))||0).toLocaleString("fr-FR").replace(/[\s  ]/g," ")+" F";
+  const co=data.company||{};
+  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F");
+  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.text("DISTRIVIA",14,14);
+  doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
+  doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
+  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text("Relevé de compte client",14,34);
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
+  doc.text((data.client&&data.client.name)||"",14,41); if(data.client&&data.client.matricule) doc.text("Réf. client : "+data.client.matricule,14,46);
+  doc.text("Période : "+frD(from)+" au "+frD(to),W-14,41,{align:"right"}); doc.text("Édité le "+frD(today()),W-14,46,{align:"right"});
+  let y=54; const hdr=()=>{ doc.setFillColor(15,42,74); doc.rect(14,y,W-28,8,"F"); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
+    doc.text("Date",16,y+5.5); doc.text("Libellé",36,y+5.5); doc.text("Débit",W-76,y+5.5,{align:"right"}); doc.text("Crédit",W-46,y+5.5,{align:"right"}); doc.text("Solde",W-16,y+5.5,{align:"right"}); y+=8; doc.setFont("helvetica","normal"); doc.setTextColor(40,40,40); doc.setFontSize(8.8); };
+  hdr();
+  const row=(d,l,de,cr,so,bold,i)=>{ if(y>270){ doc.addPage(); y=20; hdr(); } if(i%2){ doc.setFillColor(245,241,232); doc.rect(14,y,W-28,7,"F"); }
+    doc.setFont("helvetica",bold?"bold":"normal"); doc.text(d,16,y+5); doc.text(String(l).slice(0,58),36,y+5); if(de!=="") doc.text(de,W-76,y+5,{align:"right"}); if(cr!=="") doc.text(cr,W-46,y+5,{align:"right"}); doc.text(so,W-16,y+5,{align:"right"}); y+=7; };
+  row(frD(from),"Solde d'ouverture","","",pm(s.opening),true,0);
+  s.rows.forEach((r,i)=>row(frD(r.date),r.label,r.debit?pm(r.debit):"",r.credit?pm(r.credit):"",pm(r.balance),false,i+1));
+  row(frD(to),"Solde de clôture","","",pm(s.closing),true,0);
+  y+=6; doc.setFontSize(8); doc.setTextColor(110,110,110); doc.setFont("helvetica","normal");
+  doc.text("Solde positif = montant restant dû ; négatif = avoir en votre faveur.",14,y);
+  doc.setFontSize(7.5); doc.setTextColor(160,160,160);
+  doc.text("DISTRIVIA Distribution Group · Dakar, Sénégal"+(co.ninea?" · NINEA "+co.ninea:"")+(co.rccm?" · RCCM "+co.rccm:""),W/2,287,{align:"center"});
+  doc.save(name+".pdf");
+}
+window.downloadStatement=downloadStatement;
+
+/* ---------- Déclarer un paiement (preuve) — jamais validé automatiquement ---------- */
+function compressImage(file){
+  return new Promise((res,rej)=>{
+    if(!/^image\/(png|jpe?g|webp)$/.test(file.type)) return rej(new Error("Format accepté : photo JPG, PNG ou WEBP"));
+    if(file.size>12*1024*1024) return rej(new Error("Image trop lourde (12 Mo max)"));
+    const fr=new FileReader(); fr.onerror=()=>rej(new Error("Lecture de l'image impossible"));
+    fr.onload=()=>{ const im=new Image(); im.onerror=()=>rej(new Error("Image illisible")); im.onload=()=>{
+      let w=im.width,h=im.height; const m=1100; if(w>m||h>m){ const r=Math.min(m/w,m/h); w=Math.round(w*r); h=Math.round(h*r); }
+      const c=document.createElement("canvas"); c.width=w; c.height=h; c.getContext("2d").drawImage(im,0,0,w,h);
+      let q=.72, out=c.toDataURL("image/jpeg",q); while(out.length>600000 && q>.3){ q-=.12; out=c.toDataURL("image/jpeg",q); }
+      if(out.length>600000) return rej(new Error("Image trop lourde même compressée — recadrez la capture"));
+      res(out); }; im.src=fr.result; };
+    fr.readAsDataURL(file);
+  });
+}
+async function openPayDecl(orderNum){
+  if(!requireVerified()) return;
+  const snap = await loadClientSnapshot(true);
+  const data = snap && snap.data;
+  const pend = new Map(); (snap&&snap.proofs||[]).filter(p=>p.status==="submitted").forEach(p=>pend.set(p.orderNum,(pend.get(p.orderNum)||0)+(+p.amount||0)));
+  const due = ((data&&data.orders)||[]).filter(o=>o.stage!=="cancelled" && +o.due>0);
+  if(!due.length) return toast("Aucun montant à régler sur votre compte");
+  const sel = due.find(o=>o.num===orderNum) || due[0];
+  openModal(`<button class="x" onclick="closeModal()" aria-label="Fermer">×</button><h3>Déclarer un paiement</h3>
+    <p class="muted" style="font-size:13px;margin:4px 0 10px">Indiquez le paiement que vous avez effectué. Il sera <b>vérifié par DISTRIVIA</b> avant d'être déduit de votre solde.</p>
+    <label for="pd-o">Commande concernée</label><select id="pd-o">${due.map(o=>`<option value="${esc(o.num)}" ${o.num===sel.num?"selected":""}>${esc(o.num)} — reste ${money(o.due)}${pend.get(o.num)?" (déjà déclaré "+money(pend.get(o.num))+")":""}</option>`).join("")}</select>
+    <label for="pd-a">Montant payé (FCFA)</label><input id="pd-a" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,(+sel.due||0)-(pend.get(sel.num)||0))||""}">
+    <label for="pd-m">Moyen de paiement</label><select id="pd-m">${PAY_DECL_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
+    <label for="pd-r">Référence de la transaction</label><input id="pd-r" maxlength="60" placeholder="ex. ID de transaction Wave / n° de virement">
+    <label for="pd-d">Date du paiement</label><input id="pd-d" type="date" value="${today()}" max="${today()}">
+    <label for="pd-n">Commentaire (facultatif)</label><input id="pd-n" maxlength="200">
+    <label for="pd-f">Capture du reçu (facultatif)</label><input id="pd-f" type="file" accept="image/png,image/jpeg,image/webp">
+    <p id="pd-err" class="cs-err" role="alert" style="display:none"></p>
+    <div class="row" style="gap:8px;margin-top:14px"><button class="btn" id="pd-ok">Envoyer la déclaration</button><button class="btn ghost" onclick="closeModal()">Annuler</button></div>`);
+  const err=m=>{ const e=el("pd-err"); e.textContent=m; e.style.display=m?"":"none"; };
+  el("pd-o").onchange=()=>{ const o=due.find(x=>x.num===el("pd-o").value); if(o) el("pd-a").value=Math.max(0,(+o.due||0)-(pend.get(o.num)||0))||""; };
+  let busy=false;
+  el("pd-ok").onclick=async ()=>{
+    if(busy) return; err("");
+    const o=due.find(x=>x.num===el("pd-o").value); const amt=Math.round(+el("pd-a").value||0);
+    const method=el("pd-m").value, ref=el("pd-r").value.trim(), dt=el("pd-d").value, note=el("pd-n").value.trim();
+    if(!o) return err("Choisissez une commande");
+    if(!(amt>0)) return err("Montant invalide");
+    if(amt>+o.due) return err("Le montant dépasse le reste dû de "+o.num+" ("+money(o.due)+")");
+    if(method!=="Espèces" && ref.length<3) return err("Indiquez la référence de la transaction");
+    if(!dt || dt>today()) return err("Date de paiement invalide");
+    if((snap.proofs||[]).some(p=>p.status==="submitted" && p.orderNum===o.num && +p.amount===amt && String(p.reference||"")===ref)) return err("Ce paiement a déjà été déclaré et est en cours de vérification");
+    busy=true; const btn=el("pd-ok"); btn.disabled=true; btn.textContent="Envoi…";
+    try{
+      let image="";
+      const f=el("pd-f").files && el("pd-f").files[0];
+      if(f) image=await compressImage(f);
+      const row={ id:"pp_"+uid(), client_id:session.id, client_email:String(session.email||"").trim().toLowerCase(), client_name:session.name||"",
+        orderNum:o.num, amount:amt, method, reference:ref, payDate:dt, note, status:"submitted", created:nowISO() };
+      if(image) row.image=image;
+      await dbInsert("portal_payproofs", row);
+      _csCache=null; closeModal(); toast("Paiement déclaré — en attente de vérification par DISTRIVIA");
+      finTab="proofs"; if(acctTab!=="invoices"){ acctTab="invoices"; render(); } else renderAcctBody();
+    }catch(e){ console.warn("déclaration paiement:", e); busy=false; btn.disabled=false; btn.textContent="Envoyer la déclaration";
+      err(e && e.message && !/permission|insufficient/i.test(e.message) ? e.message : "Déclaration non envoyée (connexion ou droits). Réessayez — rien n'a été enregistré."); }
+  };
+}
+window.openPayDecl=openPayDecl;
+
+/* ---------- Favoris synchronisés + produits habituels ---------- */
+let _favSyncT=null;
+function syncFavsToAccount(){
+  if(!CONFIGURED || !session || session.kind!=="client") return;
+  clearTimeout(_favSyncT);
+  _favSyncT=setTimeout(async ()=>{ try{ await fbReady(); const list=[...favs].slice(0,200); await fdb.collection("portal_clients").doc(session.id).update({ favorites:list }); if(_profDoc) _profDoc.favorites=list; }catch(e){ console.warn("favoris:", e); } }, 800);
+}
+function frequentProducts(limit){
+  const orders = (_csCache&&_csCache.orders) || [];
+  const m={};
+  orders.filter(o=>o.stage!=="cancelled").forEach(o=> (o.items||[]).forEach(i=>{ const n=i.name; if(!n) return; const x=(m[n]=m[n]||{name:n,qty:0,times:0,last:""}); x.qty+=+i.qty||0; x.times++; if(o.date>x.last) x.last=o.date; }));
+  return Object.values(m).sort((a,b)=>b.times-a.times || b.qty-a.qty).slice(0,limit||8);
+}
+function stockTag(p){
+  if(!p || p.stock===undefined || p.stock===null || p.stock==="") return "";
+  return +p.stock<=0 ? `<span class="cs-stk out">Rupture</span>` : (+p.stock<=+(p.alert||0) ? `<span class="cs-stk low">Stock limité</span>` : `<span class="cs-stk ok">Disponible</span>`);
+}
+function quickPicksHTML(){
+  const freq = frequentProducts(8);
+  const favList = [...favs].filter(n=>catalogProducts.some(p=>p.name===n)).slice(0,12);
+  if(!freq.length && !favList.length) return "";
+  const pill = name => { const pr=catalogProducts.find(p=>p.name===name); const pu=unitPriceFor(pr); const inCart=cart.find(l=>l.name===name); const out=pr&&pr.stock!==undefined&&+pr.stock<=0;
+    return `<span class="pill${inCart?" in-cart":""}${out?" out":""}" ${out?"":`data-add="${esc(name)}|${esc((pr&&pr.family)||"")}"`} title="${out?"Rupture de stock":""}">${esc(name)}${pu!=null?` <b style="color:var(--terra);font-weight:700">· ${money(pu)}</b>`:""}${out?" · rupture":inCart?` <b>×${inCart.qty}</b>`:" +"}</span>`; };
+  return `<div class="card" style="margin-bottom:14px">
+    ${freq.length?`<h3 style="color:var(--bleu);margin-bottom:6px">Vos produits habituels</h3><div style="margin-bottom:${favList.length?12:0}px">${freq.map(f=>pill(f.name)).join("")}</div>`:""}
+    ${favList.length?`<h3 style="color:var(--bleu);margin-bottom:6px">♥ Mes favoris</h3><div>${favList.map(pill).join("")}</div>`:""}
+  </div>`;
+}
 
 /* ---------- ACCOUNT BODIES (rendered after main render) ---------- */
 async function renderAcctBody(){
@@ -1957,9 +2432,11 @@ async function renderAcctBody(){
     refreshDevisDot();
     if(acctTab==="devis" && session) try{ localStorage.setItem("dv-devis-seen-"+session.id, String(Date.now())); }catch(e){}
     try{
+    if(acctTab==="home"){ body.innerHTML=await clientHomeHTML(); bindNotifs(); return; }
+    if(acctTab==="notifs"){ body.innerHTML=await clientNotifsHTML(); bindNotifs(); return; }
     if(acctTab==="orders"){ body.innerHTML=await clientOrdersHTML(); bindOrderDetails(); return; }
-    if(acctTab==="invoices"){ body.innerHTML=await clientInvoicesHTML(); return; }
-    if(acctTab==="new"){ if(myAddresses===null) await loadAddresses(); return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker(); }
+    if(acctTab==="invoices"){ body.innerHTML=await clientFinanceHTML(); return; }
+    if(acctTab==="new"){ if(myAddresses===null) await loadAddresses(); if(!_csCache) await loadClientSnapshot().catch(()=>null); return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker(); }
     if(acctTab==="devis") return body.innerHTML=await clientDevisHTML();
     if(acctTab==="prices") return body.innerHTML=negoFormHTML()+myPricesHTML();
     if(acctTab==="appointments") return body.innerHTML=await clientApptHTML(), bindAppt();
@@ -2285,6 +2762,7 @@ function clientNewOrderHTML(){
     : FAMILIES.map(f=>({name:f.name, emoji:f.emoji, items:f.items.map(([n])=>({name:n}))}));
   return `<div class="grid g2">
     <div>
+      ${quickPicksHTML()}
       <div class="card">
         <h3 style="color:var(--bleu); margin-bottom:6px">${t("choose_products")}</h3>
         <p class="muted" style="margin-bottom:12px">${t("choose_hint")}</p>
@@ -2610,7 +3088,7 @@ let _liveUnsubs = [], _liveSid = null;
 function detachOrdersLive(){
   _liveUnsubs.forEach(u=>{ try{ u(); }catch(e){} });
   _liveUnsubs = []; _liveSid = null; _ordersLiveAttached = false;
-  _myDataCache = null; _stageSeen = null; myAddresses = null;
+  _myDataCache = null; _stageSeen = null; myAddresses = null; _csCache = null; _profDoc = null; _notifCount = 0; finTab = "situation"; notifFilter = "all"; ordFilter = "all"; window.__stFrom = window.__stTo = undefined;
 }
 function attachOrdersLive(){
   if(!CONFIGURED || !session || session.kind!=="client") return;
@@ -2627,7 +3105,9 @@ function attachOrdersLive(){
     _myDataCache = { key:sEmail+"|"+sName, at:Date.now(), data };
     if(data && data.pricing){ myPricing = Object.assign({ tierName:"Détail", tierDiscount:0, remise:0, customPrices:{}, matricule:"", clientName:"" }, data.pricing); }
     _announceStages(buildMyOrders(web, data));
-    if(view==="client" && acctTab==="orders" && !document.querySelector(".modalbg")) renderAcctBody();
+    _csCache = null;
+    if(view==="client" && ["orders","home","invoices","notifs"].includes(acctTab) && !document.querySelector(".modalbg") && !(document.activeElement&&document.activeElement.matches&&document.activeElement.matches("input,select,textarea"))) renderAcctBody();
+    else if(view==="client") loadClientSnapshot().then(updateBell).catch(()=>{});
   }, 250); };
   fbReady().then(async ()=>{
     if(!mine()) return;
