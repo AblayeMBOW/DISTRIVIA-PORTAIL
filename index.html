@@ -2317,7 +2317,7 @@ function vClientSpace(){
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       <div class="row" style="gap:8px">
         <button class="cs-bell ${acctTab==="notifs"?"on":""}" onclick="setTab('notifs')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bell-n" style="${_notifCount?"":"display:none"}">${_notifCount}</span></button>
-        <button class="btn" id="ck-hdr-btn" onclick="setTab('new')" ${(cartAdopt(),cart.length)?"":"hidden"}>Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>
+        <button class="btn" id="ck-hdr-btn" onclick="setTab('new')" ${(cartAdopt(),cart.length)?"":'hidden style="display:none"'}>Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>
       </div>
     </div>
     ${verifyBannerHTML()}
@@ -3381,7 +3381,7 @@ function ckRefresh(){
 }
 function ckHeaderCount(){
   const b = document.getElementById("ck-hdr-btn"); const n = cart.reduce((a,l)=>a+l.qty,0);
-  if(b){ b.textContent = "Panier ("+n+")"; b.hidden = !n; }
+  if(b){ b.textContent = "Panier ("+n+")"; b.hidden = !n; b.style.display = n ? "" : "none"; }
 }
 function ckFilter(){
   const q = el("ck-q") ? el("ck-q").value.trim().toLowerCase() : "";
