@@ -876,6 +876,193 @@ html[data-theme="dark"] [style*="color:var(--rouge)"]{color:#D99696!important}
 html[data-theme="dark"] [style*="color:var(--terra)"]{color:#E2AB8D!important}
 html[data-theme="dark"] [style*="color:var(--vert)"]{color:#9BD4AA!important}
 }
+
+/* ===== PANIER CLIENT (refonte 20/12/2026) — jetons --ds-*, palette DISTRIVIA ===== */
+.ck{--ck-navy:var(--ds-primary,#0F2A4A); --ck-ink:var(--ds-text,#17202B); --ck-slate:var(--ds-text-2,#4F5B69); --ck-line:var(--ds-border,#E6E1D7);
+  --ck-surface:var(--ds-surface,#fff); --ck-soft:var(--ds-surface-2,#FAF9F6); --ck-terra:#AD4F1D; --ck-green:var(--ds-success,#2E6B3E); --ck-red:var(--ds-danger,#A33B3B); --ck-ocre:var(--ds-warning,#7F5F18);
+  font-family:Inter, 'Segoe UI', system-ui, sans-serif; color:var(--ck-ink);}
+.ck-num, .ck b, .ck-qty input{font-variant-numeric:tabular-nums;}
+.ck-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 24px; margin:4px 0 18px;}
+.ck-kicker{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ck-terra);}
+.ck-title{letter-spacing:-.01em !important; margin:4px 0 0; font-size:24px; line-height:1.15; font-weight:700; color:var(--ck-navy); letter-spacing:-.01em; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.ck-count{font-size:13px; font-weight:600; color:var(--ck-slate); background:var(--ck-surface); border:1px solid var(--ck-line); border-radius:999px; padding:3px 10px; letter-spacing:0;}
+.ck-head-r{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.ck-steps{display:flex; align-items:center; gap:8px; list-style:none; margin:0; padding:0;}
+.ck-step{display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--ck-slate);}
+.ck-step span{width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; border:1.5px solid var(--ck-line); background:var(--ck-surface);}
+.ck-step-cur{color:var(--ck-navy);} .ck-step-cur span{border-color:var(--ck-navy); background:var(--ck-navy); color:#fff;}
+.ck-step-done{color:var(--ck-green);} .ck-step-done span{border-color:var(--ck-green); background:var(--ck-green); color:#fff;}
+.ck-step-sep{width:22px; height:1.5px; background:var(--ck-line); border-radius:2px;}
+.ck-ghost{display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px; border-radius:8px; border:1px solid var(--ck-line); background:var(--ck-surface); color:var(--ck-navy); font-weight:600; font-size:14px; cursor:pointer; transition:background .15s, border-color .15s;}
+.ck-ghost:hover{background:var(--ds-sunken,#F1EEE7); border-color:var(--ds-border-strong,#D3CCBE);}
+.ck-grid{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:24px; align-items:start;}
+.ck-main{display:flex; flex-direction:column; gap:18px; min-width:0;}
+.ck-aside{position:sticky; top:88px;}
+.ck-card{background:var(--ck-surface); border:1px solid var(--ck-line); border-radius:10px; padding:20px 22px; box-shadow:var(--ds-sh-1,0 1px 2px rgba(16,24,40,.05));}
+.ck-card-h{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
+.ck-card-h h3{margin:0; letter-spacing:0; font-size:18px; font-weight:700; color:var(--ck-navy); display:flex; align-items:center; gap:8px;}
+.ck-card-h p{margin:4px 0 0; font-size:13px; color:var(--ck-slate);}
+.ck-muted{color:var(--ck-slate); font-weight:500;}
+.ck-link{display:inline-flex; align-items:center; gap:5px; background:none; border:0; padding:4px 0; color:var(--ck-navy); font-weight:600; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(15,42,74,.25);}
+.ck-link:hover{text-decoration-color:currentColor;}
+.ck-link-danger{color:var(--ck-slate); text-decoration:none;} .ck-link-danger:hover{color:var(--ck-red);}
+/* Lignes */
+.ck-line{display:grid; grid-template-columns:76px minmax(0,1fr) auto 128px 36px; grid-template-areas:"img info qty sub del"; gap:14px 18px; align-items:center; padding:16px 0; border-top:1px solid var(--ck-line); transition:background .3s;}
+.ck-line:first-child{border-top:0;}
+.ck-line.is-block{background:linear-gradient(90deg, rgba(163,59,59,.045), transparent 70%); margin:0 -22px; padding-left:22px; padding-right:22px;}
+.ck-flash{background:rgba(127,95,24,.12) !important;}
+.ck-img{grid-area:img; width:76px; height:76px; border-radius:10px; background:var(--ck-soft); border:1px solid var(--ck-line); display:flex; align-items:center; justify-content:center; overflow:hidden; color:var(--ck-slate);}
+.ck-img img{width:100%; height:100%; object-fit:cover;}
+.ck-info{grid-area:info; min-width:0;}
+.ck-name{margin:0; font-size:15px; font-weight:600; letter-spacing:0; color:var(--ck-ink); line-height:1.35;}
+.ck-meta{font-size:12.5px; color:var(--ck-slate); margin-top:2px; display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+.ck-dot{width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.6;}
+.ck-price{margin-top:6px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+.ck-pu{font-size:14.5px; font-weight:700; color:var(--ck-navy);}
+.ck-old{font-size:12.5px; color:var(--ck-slate);}
+.ck-unit{font-size:12px; color:var(--ck-slate);}
+.ck-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.ck-av, .ck-tag{display:inline-flex; align-items:center; gap:5px; min-height:24px; padding:3px 9px; line-height:1.3; border-radius:999px; font-size:12px; font-weight:600;}
+.ck-av-ok{background:var(--ds-success-soft,#E7F1EA); color:var(--ck-green);}
+.ck-av-low, .ck-av-short{background:var(--ds-warning-soft,#F8F0DC); color:var(--ck-ocre);}
+.ck-av-out{background:var(--ds-danger-soft,#F9E8E8); color:var(--ck-red);}
+.ck-tag{background:var(--ds-accent-soft,#F7EBE3); color:var(--ds-accent-text,#9A4516);}
+.ck-tag-neg{background:var(--ds-primary-soft,#E8EEF5); color:var(--ck-navy);}
+.ck-msg{display:flex; align-items:flex-start; gap:6px; margin-top:8px; font-size:12.5px; font-weight:500;}
+.ck-msg svg{flex:0 0 auto; margin-top:2px;}
+.ck-msg-err{color:var(--ck-red);} .ck-msg-warn{color:var(--ck-ocre);}
+.ck-fix{margin-top:6px;}
+.ck-qty{grid-area:qty; display:inline-flex; align-items:center; height:38px; border:1px solid var(--ds-border-strong,#D3CCBE); border-radius:10px; background:var(--ck-surface); overflow:hidden;}
+.ck-qty button{width:38px; height:38px; font-size:13px; border:0; background:transparent; color:var(--ck-navy); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s;}
+.ck-qty button:hover:not(:disabled){background:var(--ds-sunken,#F1EEE7);}
+.ck-qty button:active:not(:disabled){background:var(--ds-primary-soft,#E8EEF5);}
+.ck-qty button:disabled{color:var(--ds-border-strong,#C8C0B0); cursor:not-allowed;}
+.ck-qty input{width:54px; height:38px; border:0; border-left:1px solid var(--ck-line); border-right:1px solid var(--ck-line); border-radius:0; text-align:center; font-weight:700; font-size:13px; padding:0; background:transparent; color:var(--ck-ink);}
+.ck-qty input:focus{outline:none; box-shadow:inset 0 0 0 2px rgba(27,61,99,.35);}
+.ck-qty input.is-err{box-shadow:inset 0 0 0 2px var(--ck-red); color:var(--ck-red);}
+.ck-qty.is-dis{opacity:.55;}
+.ck-sub{grid-area:sub; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:2px;}
+.ck-sub b{font-size:16px; color:var(--ck-navy); white-space:nowrap;}
+.ck-sub span{font-size:12px; color:var(--ck-slate); white-space:nowrap;}
+.ck-del{grid-area:del; width:36px; height:36px; border-radius:10px; border:0; background:transparent; color:var(--ck-slate); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s, color .15s;}
+.ck-del:hover{background:var(--ds-danger-soft,#F9E8E8); color:var(--ck-red);}
+.ck button:focus-visible, .ck a:focus-visible, .ck input:focus-visible, .ck select:focus-visible{outline:none; box-shadow:var(--ds-focus,0 0 0 3px rgba(27,61,99,.28));}
+.ck-skel{display:inline-block; height:14px; border-radius:6px; background:linear-gradient(90deg,var(--ds-sunken,#F1EEE7),var(--ck-soft),var(--ds-sunken,#F1EEE7)); background-size:200% 100%; animation:ckSk 1.2s linear infinite;}
+@keyframes ckSk{to{background-position:-200% 0}}
+.ck svg[aria-hidden] path[d^="M21 12a9 9"]{transform-origin:12px 12px; animation:ckSpin .8s linear infinite;}
+@keyframes ckSpin{to{transform:rotate(360deg)}}
+/* Livraison */
+.ck-seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 14px;}
+.ck-seg label{display:flex; align-items:center; gap:9px; padding:12px 14px; border:1.5px solid var(--ck-line); border-radius:10px; cursor:pointer; font-weight:500; font-size:13px; color:var(--ck-slate); margin:0; transition:border-color .15s, background .15s;}
+.ck-seg label input{position:absolute; opacity:0; width:1px; height:1px;}
+.ck-seg label.on{border-color:var(--ck-navy); color:var(--ck-navy); background:var(--ds-primary-soft,#E8EEF5);}
+.ck-seg label:focus-within{box-shadow:var(--ds-focus,0 0 0 3px rgba(27,61,99,.28));}
+.ck-fields{display:grid; grid-template-columns:1fr 1fr; gap:12px 14px;}
+.ck-f label{display:block; font-size:13px; font-weight:500; color:var(--ck-slate); margin:0 0 5px;}
+.ck-f label em{font-style:normal; font-weight:500; opacity:.8;}
+.ck-f input, .ck-f select{height:38px; padding:0 12px; border:1px solid var(--ds-border-strong,#D3CCBE); border-radius:8px; font-size:13px; background:var(--ck-surface); color:var(--ck-ink);}
+.ck-f input.is-err{border-color:var(--ck-red);}
+.ck-f-w{grid-column:1 / -1;}
+.ck-f[hidden]{display:none;}
+/* Récapitulatif */
+.ck-sum{padding:22px;}
+.ck-sum-t{margin:0 0 12px; font-size:18px; font-weight:700; color:var(--ck-navy);}
+.ck-rows{margin:0; display:flex; flex-direction:column; gap:9px;}
+.ck-rows div{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px;}
+.ck-rows dt{color:var(--ck-slate); display:flex; align-items:center; gap:6px;} .ck-rows dd{margin:0; font-weight:600; text-align:right;}
+.ck-rows small{color:var(--ck-slate); font-weight:500;}
+.ck-disc dd, .ck-disc dt{color:var(--ck-green) !important;}
+.ck-total{display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; padding-top:14px; border-top:1px solid var(--ck-line);}
+.ck-total span{font-weight:600; color:var(--ck-ink);}
+.ck-total b{font-size:26px; font-weight:700; color:var(--ck-navy); letter-spacing:-.01em;}
+.ck-fine{font-size:12px; color:var(--ck-slate); margin:6px 0 14px; line-height:1.45;}
+.ck-alert{display:flex; gap:10px; align-items:flex-start; border-radius:8px; padding:11px 13px; margin:0 0 12px; font-size:13px; line-height:1.45;}
+.ck-alert svg{flex:0 0 auto; margin-top:1px;}
+.ck-alert div{display:flex; flex-direction:column; gap:3px;}
+.ck-alert a{color:inherit; font-weight:600;}
+.ck-alert-warn{background:var(--ds-warning-soft,#F8F0DC); color:var(--ck-ocre);}
+.ck-alert-err{background:var(--ds-danger-soft,#F9E8E8); color:var(--ck-red);}
+.ck-alert-info{background:var(--ds-primary-soft,#E8EEF5); color:var(--ck-navy);}
+.ck-cta{width:100%; height:44px; border:0; border-radius:10px; background:var(--ck-terra); color:#fff; font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:9px; cursor:pointer; padding:0 20px; box-shadow:0 6px 16px -8px rgba(173,79,29,.7); transition:background .15s, transform .1s, box-shadow .15s;}
+.ck-cta:hover:not(:disabled){background:#963F12;}
+.ck-cta:active:not(:disabled){transform:translateY(1px); box-shadow:none;}
+.ck-cta:disabled{background:#C9BFB4; box-shadow:none; cursor:not-allowed;}
+.ck-cta2{width:100%; height:38px; margin-top:10px; border-radius:10px; border:1px solid var(--ck-line); background:var(--ck-surface); color:var(--ck-navy); font-weight:600; font-size:14px; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; padding:0 18px; transition:background .15s;}
+.ck-cta2:hover:not(:disabled){background:var(--ds-sunken,#F1EEE7);}
+.ck-cta2:disabled{opacity:.5; cursor:not-allowed;}
+.ck-trust{list-style:none; margin:16px 0 0; padding:14px 0 0; border-top:1px dashed var(--ck-line); display:flex; flex-direction:column; gap:8px;}
+.ck-trust li{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ck-slate);}
+.ck-trust svg{color:var(--ck-green); flex:0 0 auto;}
+/* Ajout de produits */
+.ck-search{position:relative; display:flex; align-items:center; min-width:240px; flex:0 1 300px; margin:0; color:var(--ck-slate);}
+.ck-search svg{position:absolute; left:12px;}
+.ck .ck-search input{height:38px; padding:0 12px 0 38px !important; border:1px solid var(--ds-border-strong,#D3CCBE); border-radius:8px; font-size:13px; background:var(--ck-surface); color:var(--ck-ink);}
+.ck-fam{margin-top:14px;} .ck-fam[hidden]{display:none;}
+.ck-fam-t{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ck-slate); margin-bottom:8px;}
+.ck-pills{display:flex; flex-wrap:wrap; gap:8px;}
+.ck-pill{display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:6px 8px 6px 13px; border-radius:8px; border:1px solid var(--ck-line); background:var(--ck-surface); color:var(--ck-ink); font-size:13px; font-weight:500; cursor:pointer; text-align:left; transition:border-color .15s, background .15s;}
+.ck-pill[hidden]{display:none;}
+.ck-pill b{font-weight:700; color:var(--ck-terra); white-space:nowrap; font-variant-numeric:tabular-nums;}
+.ck-pill i{font-style:normal; display:inline-flex; align-items:center; gap:3px; height:24px; min-width:24px; justify-content:center; padding:0 6px; border-radius:7px; background:var(--ds-sunken,#F1EEE7); color:var(--ck-navy); font-size:12px; font-weight:700;}
+.ck-pill:hover:not(:disabled){border-color:var(--ck-navy);}
+.ck-pill.in{border-color:var(--ck-navy); background:var(--ds-primary-soft,#E8EEF5);} .ck-pill.in i{background:var(--ck-navy); color:#fff;}
+.ck-pill.out{cursor:not-allowed; color:var(--ck-slate); background:var(--ck-soft);} .ck-pill.out b{color:var(--ck-slate);}
+.ck-pill em{font-style:normal; font-size:11.5px; font-weight:700; color:var(--ck-red);}
+.ck .pill{white-space:normal; max-width:100%; overflow-wrap:anywhere;}
+.ck-none{margin:14px 0 0; color:var(--ck-slate); font-size:13.5px;}
+.ck .sugg-box{margin:0; background:var(--ck-surface); border:1px solid var(--ck-line); border-radius:10px; padding:18px 22px;}
+/* Panier vide */
+.ck-empty{text-align:center; padding:44px 22px; margin-bottom:18px;}
+.ck-empty-ico{width:76px; height:76px; border-radius:50%; margin:0 auto 14px; background:var(--ds-accent-soft,#F7EBE3); color:var(--ck-terra); display:flex; align-items:center; justify-content:center;}
+.ck-empty h3{margin:0; font-size:18px; color:var(--ck-navy);}
+.ck-empty p{margin:8px auto 18px; max-width:440px; color:var(--ck-slate); font-size:14px;}
+.ck-empty-a{display:flex; justify-content:center; gap:10px; flex-wrap:wrap;} .ck-empty-a .ck-cta2{margin-top:0; height:44px;}
+/* Récapitulatif de confirmation */
+.ck-recap{display:flex; flex-direction:column; gap:7px; font-size:14px;}
+.ck-recap > div{display:flex; justify-content:space-between; gap:12px;}
+.ck-recap-t{border-top:1px solid var(--ds-border,#E6E1D7); padding-top:10px; margin-top:4px; font-weight:600;} .ck-recap-t b{color:var(--ds-primary,#0F2A4A); font-size:18px;}
+.ck-undo{margin-left:12px; background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:8px; padding:3px 10px; font-weight:700; cursor:pointer;}
+/* Barre fixe mobile / tablette */
+.ck-bar{display:none;}
+@media (max-width:1100px){ .ck-grid{grid-template-columns:minmax(0,1fr) 320px;} .ck-line{grid-template-columns:68px minmax(0,1fr) auto 112px 36px;} .ck-img{width:68px; height:68px;} }
+@media (max-width:900px){
+  .ck-grid{grid-template-columns:1fr;}
+  .ck-aside{position:static; order:-1;}
+  .ck-main{display:contents;}
+  .ck-items{order:-3;} .ck-deliv{order:-2;}
+  .ck-grid{display:flex; flex-direction:column; align-items:stretch; gap:18px;}
+  .ck-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:55; align-items:center; gap:14px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--ck-surface); border-top:1px solid var(--ck-line); box-shadow:0 -8px 24px -12px rgba(15,42,74,.25);}
+  .ck-bar-l{display:flex; flex-direction:column; min-width:0;} .ck-bar-l span{font-size:12px; color:var(--ck-slate);} .ck-bar-l em{font-style:normal; color:var(--ck-ocre); font-weight:600;}
+  .ck-bar-l b{font-size:19px; color:var(--ck-navy); white-space:nowrap;}
+  .ck-bar .ck-cta{flex:1; height:48px; max-width:320px; margin-left:auto;}
+  .ck[data-ck="full"]{padding-bottom:84px;}
+  .ck-sum .ck-cta, .ck-sum .ck-trust{display:none;}
+}
+@media (max-width:760px){ .ck-bar{bottom:calc(62px + env(safe-area-inset-bottom)); box-shadow:0 -2px 10px -6px rgba(15,42,74,.2);} }
+@media (max-width:600px){
+  .ck-title{font-size:24px;}
+  .ck-head-r{width:100%; justify-content:space-between; gap:10px;}
+  .ck-steps{gap:5px;} .ck-step{font-size:12px; gap:5px;} .ck-step-sep{width:10px;}
+  .ck-ghost{height:36px; padding:0 10px; font-size:13px;}
+  .ck-card{padding:16px; border-radius:12px;}
+  .ck-line{grid-template-columns:60px minmax(0,1fr) 32px; grid-template-areas:"img info del" "qty qty sub"; gap:10px 12px; padding:14px 0;}
+  .ck-line.is-block{margin:0 -16px; padding-left:16px; padding-right:16px;}
+  .ck-img{width:60px; height:60px; border-radius:10px; align-self:start;}
+  .ck-del{align-self:start; width:32px; height:32px;}
+  .ck-qty{justify-self:start;}
+  .ck-sub{align-self:center;}
+  .ck-fields{grid-template-columns:1fr;}
+  .ck-f input, .ck-f select, .ck .ck-search input{height:44px; font-size:16px;}
+  .ck-qty{height:44px;} .ck-qty button{width:44px; height:44px;} .ck-qty input{height:44px; font-size:16px;}
+  .ck-search{flex:1 1 100%; min-width:0;}
+  .ck-empty-a > *{flex:1 1 100%;}
+}
+html[data-theme="dark"] .ck-cta:disabled{background:#3A3F47; color:#9AA3AE;}
+html[data-theme="dark"] .ck-av-ok{color:#7CC08F;} html[data-theme="dark"] .ck-av-low, html[data-theme="dark"] .ck-av-short, html[data-theme="dark"] .ck-msg-warn, html[data-theme="dark"] .ck-alert-warn{color:#D9B25C;}
+html[data-theme="dark"] .ck-av-out, html[data-theme="dark"] .ck-msg-err, html[data-theme="dark"] .ck-alert-err, html[data-theme="dark"] .ck-pill em{color:#E79393;}
+html[data-theme="dark"] .ck-pu, html[data-theme="dark"] .ck-sub b, html[data-theme="dark"] .ck-total b, html[data-theme="dark"] .ck-title, html[data-theme="dark"] .ck-card-h h3, html[data-theme="dark"] .ck-sum-t, html[data-theme="dark"] .ck-bar-l b{color:#E7E9EC;}
+html[data-theme="dark"] .ck-disc dd, html[data-theme="dark"] .ck-disc dt, html[data-theme="dark"] .ck-trust svg{color:#7CC08F !important;}
+html[data-theme="dark"] .ck-pill b, html[data-theme="dark"] .ck-kicker{color:#E2AB8D;}
 /*DARK-END*/</style>
 </head>
 <body>
@@ -1442,14 +1629,14 @@ async function loadCatalog(force){
         if(pub.company){ COMPANY = Object.assign(COMPANY, pub.company); try{ localStorage.setItem("distrivia-portail-company", JSON.stringify(COMPANY)); }catch(e){} }
         if(Array.isArray(pub.products) && pub.products.length){ catalogProducts = pub.products; try{ localStorage.setItem("distrivia-portail-catalog", JSON.stringify(catalogProducts)); }catch(e){} }
         if(Array.isArray(pub.tiers) && pub.tiers.length){ catalogTiers = pub.tiers; try{ localStorage.setItem("distrivia-portail-tiers", JSON.stringify(catalogTiers)); }catch(e){} }
-        catalogLoaded = true;
+        catalogLoaded = true; catalogError = false;
         return; // catalogue public disponible : on ne lit PAS le blob complet
       }
     }catch(e){ console.warn("Catalogue public:", e); }
     // SÉCURITÉ : plus aucun repli sur la base complète de Gestion (distrivia/etat).
     // Si le catalogue public n'est pas encore publié, on garde le cache local de l'appareil.
-    catalogLoaded = true;
-  }catch(e){ console.warn("Catalogue:", e); }
+    catalogLoaded = true; catalogError = false;
+  }catch(e){ console.warn("Catalogue:", e); catalogError = true; }
 }
 async function loadAnnouncements(){
   // cache instantané
@@ -1856,6 +2043,7 @@ function reorderFrom(id){
     const name = prod ? prod.name : it.name;
     const ex=cart.find(l=>l.name===name); if(ex) ex.qty+=(+it.qty||1); else cart.push({name, family:(prod&&prod.family)||it.family||"", qty:+it.qty||1});
   });
+  cartSave();
   if(skipped) setTimeout(()=>toast(skipped+" article(s) n'est plus au catalogue"), 1200);
   acctTab="new"; if(view!=="client"){ go("client"); } else { render(); } toast(t("reorder_done"));
 }
@@ -1962,7 +2150,7 @@ function quickOrder(name){
   const prod = catalogProducts.find(p=>p.name===name);
   const family = prod?prod.family:"";
   const ex=cart.find(l=>l.name===name); if(ex) ex.qty++; else cart.push({name,family,qty:1});
-  toast(name+" ajouté au panier");
+  cartSave(); toast(name+" ajouté au panier");
   acctTab="new"; go("client");
 }
 window.quickOrder=quickOrder;
@@ -2129,7 +2317,7 @@ function vClientSpace(){
       <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       <div class="row" style="gap:8px">
         <button class="cs-bell ${acctTab==="notifs"?"on":""}" onclick="setTab('notifs')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bell-n" style="${_notifCount?"":"display:none"}">${_notifCount}</span></button>
-        ${cart.length?`<button class="btn" onclick="setTab('new')">Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>`:""}
+        <button class="btn" id="ck-hdr-btn" onclick="setTab('new')" ${(cartAdopt(),cart.length)?"":"hidden"}>Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>
       </div>
     </div>
     ${verifyBannerHTML()}
@@ -2592,7 +2780,7 @@ async function renderAcctBody(){
     if(acctTab==="notifs"){ body.innerHTML=await clientNotifsHTML(); bindNotifs(); return; }
     if(acctTab==="orders"){ body.innerHTML=await clientOrdersHTML(); bindOrderDetails(); return; }
     if(acctTab==="invoices"){ body.innerHTML=await clientFinanceHTML(); return; }
-    if(acctTab==="new"){ if(myAddresses===null) await loadAddresses(); if(!_csCache) await loadClientSnapshot().catch(()=>null); return body.innerHTML=clientNewOrderHTML(), bindCatalogPicker(); }
+    if(acctTab==="new"){ if(myAddresses===null) await loadAddresses(); if(!_csCache) await loadClientSnapshot().catch(()=>null); body.innerHTML=clientNewOrderHTML(); bindCatalogPicker(); ckRefreshCatalog(false).then(()=>{ if(acctTab==="new" && document.querySelector(".ck")) ckRefresh(); }); return; }
     if(acctTab==="devis") return body.innerHTML=await clientDevisHTML();
     if(acctTab==="prices") return body.innerHTML=negoFormHTML()+myPricesHTML();
     if(acctTab==="appointments") return body.innerHTML=await clientApptHTML(), bindAppt();
@@ -2750,12 +2938,6 @@ function confirmModal(o, cb){
   const b=document.getElementById("cm-ok");
   if(b) b.onclick=()=>{ closeModal(); cb(); };
 }
-function cartRecapHTML(){
-  const est=cartEstimate();
-  return `<table style="width:100%"><tr><th style="text-align:left">${t("recap_items")}</th><th class="num" style="text-align:right">Qté</th></tr>
-    ${cart.map(l=>`<tr><td>${esc(l.name)}</td><td class="num" style="text-align:right">${l.qty}</td></tr>`).join("")}</table>
-    ${(typeof est==="number"&&isFinite(est))?`<p style="margin-top:12px;text-align:right"><b>${t("recap_est")} : <span style="color:var(--terra)">${money(est)}</span></b></p>`:""}`;
-}
 
 /* ===== Bon de commande PDF téléchargeable (côté Portail) ===== */
 function downloadInvoicePDF(num){
@@ -2911,43 +3093,485 @@ function bindOrderDetails(){
   document.querySelectorAll("[data-reorder]").forEach(b=> b.onclick = ()=> reorderFrom(b.dataset.reorder));
 }
 
-/* ----- Client: new order (catalog picker + cart) ----- */
-function clientNewOrderHTML(){
-  const fams = catalogProducts.length
-    ? groupByFamily(catalogProducts)
-    : FAMILIES.map(f=>({name:f.name, emoji:f.emoji, items:f.items.map(([n])=>({name:n}))}));
-  return `<div class="grid g2">
-    <div>
-      ${quickPicksHTML()}
-      <div class="card">
-        <h3 style="color:var(--bleu); margin-bottom:6px">${t("choose_products")}</h3>
-        <p class="muted" style="margin-bottom:12px">${t("choose_hint")}</p>
-        ${fams.map(f=>`<div style="margin-bottom:14px"><div style="font-weight:700; color:var(--bleu); margin-bottom:6px">${f.emoji||"▸"} ${esc(f.name)}</div>
-          <div>${f.items.map(i=>{ const pr=catalogProducts.find(p=>p.name===i.name); const pu=unitPriceFor(pr); const inCart=cart.find(l=>l.name===i.name);
-            return `<span class="pill${inCart?" in-cart":""}" data-add="${esc(i.name)}|${esc(f.name)}">${esc(i.name)}${pu!=null?` <b style="color:var(--terra);font-weight:700">· ${money(pu)}</b>`:""}${inCart?` <b>×${inCart.qty}</b>`:" +"}</span>`; }).join("")}</div></div>`).join("")}
-      </div>
+/* ===================================================================================================
+   PANIER CLIENT — refonte du 20/12/2026
+   Règles inchangées : prix = unitPriceFor() (tarif client, prix négocié, promotion), total = cartEstimate(),
+   la commande web reste une DEMANDE (statut « new ») chiffrée et validée par DISTRIVIA dans Gestion.
+   Le panier n'est PAS une réservation de stock : le stock publié sert à prévenir, pas à réserver.
+   Ajouts : panier conservé par client sur l'appareil, contrôles de quantité et de disponibilité,
+   vérification du catalogue juste avant l'envoi, envoi idempotent (même identifiant en cas de nouvel essai).
+   =================================================================================================== */
+const CK_MAX = 99999;
+const CK_LOW = 10;                 // seuil d'affichage « plus que N en stock » (affichage seulement)
+let ckForm = {};                   // saisies de livraison conservées pendant les mises à jour du panier
+let ckMsg = {};                    // message ponctuel par ligne (quantité ajustée, saisie invalide…)
+let ckBusy = null;                 // "check" | "order" | "devis" pendant une opération
+let ckError = null;                // dernière erreur d'envoi {kind, msg}
+let catalogError = false;
+let _cartOwner = null;
+let _ckPending = null;             // {sig, row} : commande en cours d'envoi (même identifiant si l'on réessaie)
+let _ckCatAt = 0;
+
+const CK_ICO = {
+  cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  pkg:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  warn:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  xc:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  spin:'<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  wifi:'<path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
+  tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+  store:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20l-2-5H4z"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>'
+};
+function ckI(k, s){ return `<svg viewBox="0 0 24 24" width="${s||18}" height="${s||18}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CK_ICO[k]||""}</svg>`; }
+function ckMoney(n){ return `<span class="ck-num">${money(n)}</span>`; }
+
+/* ---------- Données du panier ---------- */
+function cartKey(id){ return "dv-cart-"+(id||"anon"); }
+function cartNormalize(){
+  const m = new Map();
+  (Array.isArray(cart)?cart:[]).forEach(l=>{
+    if(!l || !l.name) return;
+    const q = Math.max(1, Math.min(CK_MAX, Math.round(+l.qty||1)));
+    const ex = m.get(l.name);
+    if(ex) ex.qty = Math.min(CK_MAX, ex.qty+q); else m.set(l.name, { name:l.name, family:l.family||"", qty:q });
+  });
+  cart = [...m.values()];
+}
+function cartSave(){
+  cartNormalize();
+  try{ localStorage.setItem(cartKey(session&&session.id), JSON.stringify({ v:1, at:Date.now(), lines:cart })); }catch(e){}
+}
+window.cartSave = cartSave;
+/* Rattache le panier au client connecté : panier enregistré de CE client + articles ajoutés avant la connexion. */
+function cartAdopt(){
+  const id = session && session.id; if(!id || _cartOwner===id) return;
+  let saved = [];
+  try{ const o = JSON.parse(localStorage.getItem(cartKey(id))||"null"); if(o && Array.isArray(o.lines)) saved = o.lines; }catch(e){}
+  const anon = _cartOwner===null ? cart.slice() : [];
+  cart = saved.concat(anon); _cartOwner = id; cartNormalize(); cartSave();
+  try{ localStorage.removeItem(cartKey(null)); }catch(e){}
+}
+window.cartAdopt = cartAdopt;
+
+function ckProd(name){ return catalogProducts.find(p=>p.name===name) || null; }
+function ckStock(name){ const p=ckProd(name); return (p && typeof p.stock==="number") ? p.stock : null; }
+function ckRefPrice(p){ return (p && typeof p.price==="number" && p.price>0) ? p.price : null; }
+function ckCatalogState(){
+  if(catalogProducts.length) return "ok";
+  if(!CONFIGURED) return "offline-demo";
+  return catalogError ? "error" : "loading";
+}
+function ckLineState(l){
+  if(ckCatalogState()!=="ok") return { k:"unknown" };
+  const p = ckProd(l.name);
+  if(!p) return { k:"gone", block:true };
+  const st = (typeof p.stock==="number") ? p.stock : null;
+  if(st!=null && st<=0) return { k:"out", block:true, stock:0 };
+  if(st!=null && l.qty>st) return { k:"short", block:true, stock:st };
+  if(st!=null && st<=CK_LOW) return { k:"low", stock:st };
+  return { k:"ok", stock:st };
+}
+function ckTotals(){
+  let items=0, sub=0, total=0, priced=0, unpriced=0;
+  cart.forEach(l=>{
+    items += l.qty;
+    const p = ckProd(l.name), pu = unitPriceFor(p);
+    if(pu==null){ unpriced++; return; }
+    const ref = ckRefPrice(p);
+    total += pu*l.qty; sub += Math.max(ref!=null?ref:pu, pu)*l.qty; priced++;
+  });
+  const issues = cart.map((l,i)=>({ i, l, s:ckLineState(l) })).filter(x=>x.s.block);
+  return { items, refs:cart.length, sub, disc:sub-total, total, priced, unpriced, issues };
+}
+function ckDeliveryOk(){
+  const d = ckForm.delivery || "delivery";
+  return d==="pickup" || !!String(ckForm.zone||"").trim();
+}
+
+/* ---------- Rendu ---------- */
+function ckAvail(s){
+  const B=(cls,ico,txt)=>`<span class="ck-av ck-av-${cls}">${ckI(ico,13)}${txt}</span>`;
+  switch(s.k){
+    case "ok":    return B("ok","check","En stock");
+    case "low":   return B("low","warn","Plus que "+s.stock+" en stock");
+    case "short": return B("short","warn","Stock insuffisant : "+s.stock+" disponible"+(s.stock>1?"s":""));
+    case "out":   return B("out","xc","Indisponible actuellement");
+    case "gone":  return B("out","xc","Retiré du catalogue");
+    default:      return "";
+  }
+}
+function ckLineHTML(l, i){
+  const p = ckProd(l.name), pu = unitPriceFor(p), ref = ckRefPrice(p), s = ckLineState(l);
+  const st = s.stock;
+  const neg = p && isMyNegotiated(p), promo = p && p.promoPrice && pu===p.promoPrice && !neg, tier = !neg && !promo && myPricing && myDiscount() && ref!=null && pu!=null && pu<ref;
+  const tags = [neg?`<span class="ck-tag ck-tag-neg">${ckI("tag",12)}${t("negotiated")}</span>`:"", promo?`<span class="ck-tag ck-tag-promo">${ckI("tag",12)}Promotion</span>`:"", tier?`<span class="ck-tag">${ckI("tag",12)}−${myDiscount()} % tarif client</span>`:""].join("");
+  const loading = ckCatalogState()==="loading";
+  const priceHTML = pu!=null
+    ? `<span class="ck-pu">${ckMoney(pu)}</span>${ref!=null && ref>pu ? `<s class="ck-old">${ckMoney(ref)}</s>`:""}<span class="ck-unit">/ unité</span>`
+    : (loading ? `<span class="ck-skel" style="width:90px"></span>` : `<span class="ck-unit">Prix confirmé par votre conseiller</span>`);
+  const dis = s.k==="out" || s.k==="gone";
+  const atMax = st!=null && l.qty>=st;
+  const msg = ckMsg[l.name];
+  const fix = s.k==="short" ? `<button class="ck-link" data-ckfix="${i}">Ajuster à ${st}</button>` : (dis ? `<button class="ck-link" data-ckdel="${i}">Retirer l'article</button>` : "");
+  return `<article class="ck-line${s.block?" is-block":""}" data-ckline="${i}" aria-label="${esc(l.name)}">
+    <div class="ck-img">${p&&p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:ckI("pkg",26)}</div>
+    <div class="ck-info">
+      <h4 class="ck-name">${esc(l.name)}</h4>
+      <div class="ck-meta">${esc(l.family||(p&&p.family)||"")}${p&&(p.sku||p.id!=null)?`<span class="ck-dot"></span>Réf. ${esc(String(p.sku||p.id))}`:""}</div>
+      <div class="ck-price">${priceHTML}</div>
+      <div class="ck-badges">${ckAvail(s)}${tags}</div>
+      ${msg?`<div class="ck-msg ck-msg-${msg.t}" role="status">${ckI(msg.t==="err"?"xc":"warn",14)}${esc(msg.m)}</div>`:""}
+      ${fix?`<div class="ck-fix">${fix}</div>`:""}
     </div>
-    <div>
-      <div class="card">
-        <h3 style="color:var(--bleu); margin-bottom:10px">${t("cart_title")}</h3>
-        <div id="cart-body">${cartHTML()}</div>
-        ${cartSuggestionsHTML()}
-        ${cart.length?`
-        <label>${t("delivery_mode")}</label>
-        <select id="o-delivery"><option value="delivery">${t("delivery_home")}</option><option value="pickup">${t("delivery_pickup")}</option></select>
-        ${(myAddresses&&myAddresses.length)?`<label>Adresse enregistrée</label><select id="o-addr" onchange="(function(v){ const a=(myAddresses||[])[+v]; if(a){ document.getElementById('o-zone').value=[a.zone,a.details].filter(Boolean).join(', '); const ph=document.getElementById('o-phone'); if(ph&&a.phone) ph.value=a.phone; } })(this.value)"><option value="">— Choisir —</option>${myAddresses.map((a,i)=>`<option value="${i}">${esc(addrLabel(a))}</option>`).join("")}</select>`:""}
-        <label>${t("delivery_zone")}</label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc((myAddresses&&myAddresses[0]&&[myAddresses[0].zone,myAddresses[0].details].filter(Boolean).join(", "))||(session&&session.zone)||"")}">
-        <label>${t("phone_label")}</label><input id="o-phone" placeholder="+221 77 …" value="${esc((session&&session.phone)||"")}">
-        <label>${t("note_label")}</label><textarea id="o-note" placeholder="${t("note_ph")}"></textarea>
-        <button class="btn full" style="margin-top:14px" onclick="submitOrder()">${t("send_order")}</button>
-        <button class="btn outline full" style="margin-top:8px" onclick="submitDevis()">${t("devis_request")}</button>
-        <p class="muted" style="margin-top:8px">${t("order_confirm_note")}</p>
-        ${myPricing?`<p class="muted" style="margin-top:4px;font-size:12px">${t("est_note")}</p>`:``}
-        `:""}
-      </div>
+    <div class="ck-qty${dis?" is-dis":""}" role="group" aria-label="Quantité">
+      <button type="button" data-ckstep="${i}|-1" ${l.qty<=1||dis?"disabled":""} aria-label="Diminuer">${ckI("minus",16)}</button>
+      <input type="text" inputmode="numeric" pattern="[0-9]*" value="${l.qty}" data-ckqty="${i}" aria-label="Quantité pour ${esc(l.name)}" ${dis?"disabled":""}>
+      <button type="button" data-ckstep="${i}|1" ${atMax||dis||l.qty>=CK_MAX?"disabled":""} aria-label="Augmenter" ${atMax&&!dis?`title="Stock disponible atteint (${st})"`:""}>${ckI("plus",16)}</button>
     </div>
+    <div class="ck-sub">${pu!=null?`<b>${ckMoney(pu*l.qty)}</b><span>${l.qty} × ${money(pu)}</span>`:(loading?`<span class="ck-skel" style="width:80px;height:18px"></span>`:`<span class="ck-unit">—</span>`)}</div>
+    <button type="button" class="ck-del" data-ckdel="${i}" aria-label="Supprimer ${esc(l.name)}" title="Supprimer">${ckI("trash",17)}</button>
+  </article>`;
+}
+function ckStepsHTML(T){
+  const s1 = cart.length>0 && !T.issues.length, s2 = ckDeliveryOk();
+  const st = [["Panier", s1?"done":"cur"], ["Livraison", s2&&s1?"done":(s1?"cur":"todo")], ["Validation", s1&&s2?"cur":"todo"]];
+  return st.map(([l,c],k)=>`<li class="ck-step ck-step-${c}"><span>${c==="done"?ckI("check",13):(k+1)}</span>${l}</li>`).join(`<li class="ck-step-sep" aria-hidden="true"></li>`);
+}
+function ckSummaryHTML(T){
+  const cat = ckCatalogState();
+  const busy = ckBusy, issues = T.issues.length;
+  const off = (typeof navigator!=="undefined" && navigator.onLine===false);
+  let alert = "";
+  if(cat==="loading") alert = `<div class="ck-alert ck-alert-info">${ckI("spin",16)}<div><b>Chargement des prix et disponibilités…</b></div></div>`;
+  else if(cat==="error") alert = `<div class="ck-alert ck-alert-err">${ckI("wifi",16)}<div><b>Synchronisation impossible</b><span>Les prix et les stocks n'ont pas pu être chargés.</span><button class="ck-link" data-ckretry="1">${ckI("refresh",14)}Réessayer</button></div></div>`;
+  else if(issues) alert = `<div class="ck-alert ck-alert-warn">${ckI("warn",16)}<div><b>${issues} article${issues>1?"s":""} à corriger avant validation</b><span>${T.issues.map(x=>`<a href="#" data-ckgo="${x.i}">${esc(x.l.name)}</a>`).join(", ")}</span><span>Besoin de plus que le stock disponible ? Demandez un devis.</span></div></div>`;
+  if(ckError) alert += `<div class="ck-alert ck-alert-err" role="alert">${ckI(off?"wifi":"xc",16)}<div><b>${ckError.kind==="devis"?"La demande de devis":"La commande"} n'a pas pu être envoyée</b><span>${esc(ckError.msg)}</span><span>Votre panier est conservé.</span></div></div>`;
+  else if(off) alert += `<div class="ck-alert ck-alert-warn">${ckI("wifi",16)}<div><b>Vous êtes hors connexion</b><span>Votre panier est conservé sur cet appareil.</span></div></div>`;
+  const canOrder = cart.length && !issues && !busy && cat!=="loading" && cat!=="error";
+  const btnLab = busy==="check" ? `${ckI("spin",18)}Vérification des disponibilités…` : busy==="order" ? `${ckI("spin",18)}Envoi de la commande…` : `${ckI("shield",18)}Valider ma commande`;
+  return `<h3 class="ck-sum-t">Récapitulatif</h3>
+    <dl class="ck-rows">
+      <div><dt>Articles</dt><dd><span class="ck-num">${T.items}</span> <small>(${T.refs} référence${T.refs>1?"s":""})</small></dd></div>
+      ${T.priced?`<div><dt>Sous-total</dt><dd>${ckMoney(T.sub)}</dd></div>`:""}
+      ${T.disc>0?`<div class="ck-disc"><dt>${ckI("tag",14)}Remises appliquées</dt><dd>−${ckMoney(T.disc)}</dd></div>`:""}
+      ${T.unpriced&&T.priced?`<div><dt>Sans prix affiché</dt><dd><small>${T.unpriced} article${T.unpriced>1?"s":""} chiffré${T.unpriced>1?"s":""} par votre conseiller</small></dd></div>`:""}
+    </dl>
+    <div class="ck-total"><span>Total estimé</span><b>${T.priced?ckMoney(T.total):(cat==="loading"?`<span class="ck-skel" style="width:120px;height:26px"></span>`:"—")}</b></div>
+    <p class="ck-fine">${myPricing?t("est_note"):"Prix publics estimés."} Livraison et prix définitifs confirmés par votre conseiller, sous 24 h.</p>
+    ${alert}
+    <button class="ck-cta" id="ck-order" ${canOrder?"":"disabled"} aria-busy="${busy==="order"||busy==="check"}">${btnLab}</button>
+    <button class="ck-cta2" id="ck-devis" ${cart.length&&!busy?"":"disabled"}>${busy==="devis"?ckI("spin",16)+"Envoi…":ckI("file",16)+t("devis_request")}</button>
+    <ul class="ck-trust"><li>${ckI("shield",15)}Aucun paiement en ligne : vous réglez auprès de DISTRIVIA</li><li>${ckI("truck",15)}Livraison 48 h sur Dakar ou retrait en agence</li></ul>`;
+}
+function ckBarHTML(T){
+  const issues = T.issues.length, cat = ckCatalogState();
+  const can = cart.length && !issues && !ckBusy && cat!=="loading" && cat!=="error";
+  return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total):"—"}</b></div>
+    <button class="ck-cta" data-ckorder="1" ${can?"":"disabled"}>${ckBusy==="order"||ckBusy==="check"?ckI("spin",18)+"Envoi…":"Valider ma commande"}</button>`;
+}
+function ckShopHTML(fams){
+  return `<div class="ck-card ck-shop" id="ck-shop">
+    <div class="ck-card-h"><div><h3>${cart.length?"Ajouter des produits":t("choose_products")}</h3><p>${t("choose_hint")}</p></div>
+      <label class="ck-search">${ckI("search",16)}<input id="ck-q" type="search" placeholder="Rechercher un produit…" autocomplete="off" aria-label="Rechercher un produit"></label></div>
+    ${quickPicksHTML()}
+    <div id="ck-pills">${ckPillsHTML(fams)}</div>
+    <p class="ck-none" id="ck-q-none" hidden>Aucun produit ne correspond à cette recherche.</p>
   </div>`;
 }
+function ckPillsHTML(fams){
+  return fams.map(f=>`<div class="ck-fam" data-ckfam><div class="ck-fam-t">${esc(f.name)}</div><div class="ck-pills">${f.items.map(i=>{
+    const pr = ckProd(i.name), pu = unitPriceFor(pr), inCart = cart.find(l=>l.name===i.name);
+    const out = pr && typeof pr.stock==="number" && pr.stock<=0;
+    return `<button type="button" class="ck-pill${inCart?" in":""}${out?" out":""}" data-name="${esc(i.name.toLowerCase())}" ${out?`disabled title="Rupture de stock"`:`data-add="${esc(i.name)}|${esc(f.name)}"`}>
+      <span>${esc(i.name)}</span>${pu!=null?`<b>${money(pu)}</b>`:""}${out?`<em>Rupture</em>`:(inCart?`<i>${ckI("check",13)}${inCart.qty}</i>`:`<i>${ckI("plus",13)}</i>`)}</button>`; }).join("")}</div></div>`).join("");
+}
+function ckFams(){
+  return catalogProducts.length ? groupByFamily(catalogProducts)
+    : FAMILIES.map(f=>({ name:f.name, emoji:f.emoji, items:f.items.map(([n])=>({name:n})) }));
+}
+
+/* ----- Client: nouvelle commande = panier ----- */
+function clientNewOrderHTML(){
+  cartAdopt();
+  const T = ckTotals(), fams = ckFams();
+  const F = k => ckForm[k];
+  const defZone = (myAddresses&&myAddresses[0]&&[myAddresses[0].zone,myAddresses[0].details].filter(Boolean).join(", "))||(session&&session.zone)||"";
+  if(F("zone")===undefined) ckForm.zone = defZone;
+  if(F("phone")===undefined) ckForm.phone = (session&&session.phone)||"";
+  if(F("delivery")===undefined) ckForm.delivery = "delivery";
+  const head = `<div class="ck-head" role="group" aria-label="${t("cart_title")}">
+      <div class="ck-head-l">
+        <div class="ck-kicker">${ckI("cart",15)}${t("tab_new")}</div>
+        <h2 class="ck-title">${t("cart_title")} <span class="ck-count" id="ck-count">${T.items} article${T.items>1?"s":""}</span></h2>
+      </div>
+      <div class="ck-head-r">
+        <ol class="ck-steps" id="ck-steps" aria-label="Progression de la commande">${ckStepsHTML(T)}</ol>
+        <button class="ck-ghost" data-ckshop="1">${ckI("back",16)}Poursuivre mes achats</button>
+      </div>
+    </div>`;
+  if(!cart.length){
+    return `<div class="ck" data-ck="empty">${head}
+      <div class="ck-card ck-empty">
+        <div class="ck-empty-ico">${ckI("cart",34)}</div>
+        <h3>Votre panier est vide</h3>
+        <p>Ajoutez des produits ci-dessous ou reprenez une commande passée depuis « ${t("tab_orders")} ».</p>
+        <div class="ck-empty-a"><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
+      </div>
+      ${ckShopHTML(fams)}
+    </div>`;
+  }
+  const lines = cart.map((l,i)=>ckLineHTML(l,i)).join("");
+  return `<div class="ck" data-ck="full">${head}
+    <div class="ck-grid">
+      <div class="ck-main">
+        <div class="ck-card ck-items">
+          <div class="ck-card-h"><h3>Articles <span class="ck-muted" id="ck-refs">(${T.refs})</span></h3><button class="ck-link ck-link-danger" data-ckclear="1">${ckI("trash",14)}Vider le panier</button></div>
+          <div class="ck-lines" id="ck-lines">${lines}</div>
+        </div>
+        <div class="ck-card ck-deliv">
+          <div class="ck-card-h"><h3>${ckI("truck",18)}Livraison</h3></div>
+          <div class="ck-seg" role="radiogroup" aria-label="${t("delivery_mode")}">
+            <label class="${F("delivery")!=="pickup"?"on":""}"><input type="radio" name="ck-del" value="delivery" ${F("delivery")!=="pickup"?"checked":""}>${ckI("truck",16)}<span>${t("delivery_home")}</span></label>
+            <label class="${F("delivery")==="pickup"?"on":""}"><input type="radio" name="ck-del" value="pickup" ${F("delivery")==="pickup"?"checked":""}>${ckI("store",16)}<span>${t("delivery_pickup")}</span></label>
+          </div>
+          <select id="o-delivery" hidden aria-hidden="true"><option value="delivery" ${F("delivery")!=="pickup"?"selected":""}>${t("delivery_home")}</option><option value="pickup" ${F("delivery")==="pickup"?"selected":""}>${t("delivery_pickup")}</option></select>
+          <div class="ck-fields">
+            ${(myAddresses&&myAddresses.length)?`<div class="ck-f ck-f-w"><label for="o-addr">Adresse enregistrée</label><select id="o-addr"><option value="">— Choisir —</option>${myAddresses.map((a,k)=>`<option value="${k}">${esc(addrLabel(a))}</option>`).join("")}</select></div>`:""}
+            <div class="ck-f ck-f-w" ${F("delivery")==="pickup"?"hidden":""} id="ck-zone-f"><label for="o-zone">${t("delivery_zone")} <em>obligatoire</em></label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc(F("zone")||"")}" autocomplete="street-address"></div>
+            <div class="ck-f"><label for="o-phone">${t("phone_label")}</label><input id="o-phone" type="tel" placeholder="+221 77 …" value="${esc(F("phone")||"")}" autocomplete="tel"></div>
+            <div class="ck-f"><label for="o-note">${t("note_label")}</label><input id="o-note" placeholder="${t("note_ph")}" value="${esc(F("note")||"")}"></div>
+          </div>
+        </div>
+        ${cartSuggestionsHTML()}
+        ${ckShopHTML(fams)}
+      </div>
+      <aside class="ck-aside"><div class="ck-card ck-sum" id="ck-sum" aria-live="polite">${ckSummaryHTML(T)}</div></aside>
+    </div>
+    <div class="ck-bar" id="ck-bar">${ckBarHTML(T)}</div>
+  </div>`;
+}
+
+/* Mise à jour ciblée (pas de re-rendu complet : la saisie et le défilement sont conservés). */
+function ckRefresh(){
+  const root = document.querySelector(".ck");
+  const want = cart.length ? "full" : "empty";
+  if(!root || root.dataset.ck!==want){ renderAcctBody(); ckHeaderCount(); return; }
+  const T = ckTotals(), $ = id=>document.getElementById(id);
+  if($("ck-count")) $("ck-count").textContent = T.items+" article"+(T.items>1?"s":"");
+  if($("ck-steps")) $("ck-steps").innerHTML = ckStepsHTML(T);
+  if($("ck-refs")) $("ck-refs").textContent = "("+T.refs+")";
+  if($("ck-lines")){
+    const a = document.activeElement, f = a && a.dataset && a.dataset.ckqty;
+    $("ck-lines").innerHTML = cart.map((l,i)=>ckLineHTML(l,i)).join("");
+    if(f!=null){ const n=document.querySelector(`[data-ckqty="${f}"]`); if(n){ n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} } }
+  }
+  if($("ck-sum")) $("ck-sum").innerHTML = ckSummaryHTML(T);
+  if($("ck-bar")) $("ck-bar").innerHTML = ckBarHTML(T);
+  if($("ck-pills")) $("ck-pills").innerHTML = ckPillsHTML(ckFams());
+  ckFilter(); bindCatalogPicker(); ckHeaderCount();
+}
+function ckHeaderCount(){
+  const b = document.getElementById("ck-hdr-btn"); const n = cart.reduce((a,l)=>a+l.qty,0);
+  if(b){ b.textContent = "Panier ("+n+")"; b.hidden = !n; }
+}
+function ckFilter(){
+  const q = el("ck-q") ? el("ck-q").value.trim().toLowerCase() : "";
+  let shown = 0;
+  document.querySelectorAll("#ck-pills .ck-fam").forEach(f=>{
+    let k=0; f.querySelectorAll(".ck-pill").forEach(p=>{ const ok=!q||p.dataset.name.includes(q); p.hidden=!ok; if(ok) k++; });
+    f.hidden = !k; shown += k;
+  });
+  if(el("ck-q-none")) el("ck-q-none").hidden = !!shown;
+}
+function ckAdd(name, family){
+  const st = ckStock(name);
+  if(st!=null && st<=0){ toast(name+" : indisponible actuellement"); return; }
+  const ex = cart.find(l=>l.name===name);
+  if(ex){
+    if(st!=null && ex.qty>=st){ ckMsg[name]={t:"warn",m:"Stock disponible atteint ("+st+")."}; toast("Stock disponible atteint pour "+name); ckRefresh(); return; }
+    ex.qty++;
+  } else cart.push({ name, family:family||"", qty:1 });
+  ckError = null; cartSave(); ckRefresh(); toast(name+" ajouté au panier");
+}
+function ckSetQty(i, raw){
+  const l = cart[i]; if(!l) return;
+  const s = String(raw).trim();
+  if(!/^\d+$/.test(s) || +s<1){ ckMsg[l.name] = { t:"err", m:"Quantité invalide : saisissez un nombre entier, au minimum 1." }; ckRefresh(); return; }
+  let n = Math.min(CK_MAX, +s);
+  const st = ckStock(l.name);
+  if(st!=null && st>0 && n>st){ n = st; ckMsg[l.name] = { t:"warn", m:"Quantité ajustée au stock disponible ("+st+"). Pour davantage, demandez un devis." }; }
+  else delete ckMsg[l.name];
+  l.qty = n; ckError = null; cartSave(); ckRefresh();
+}
+function ckStep(i, d){ const l = cart[i]; if(!l) return; ckSetQty(i, String(Math.max(1, l.qty + d))); }
+function ckRemove(i){
+  const l = cart[i]; if(!l) return;
+  cart.splice(i,1); delete ckMsg[l.name]; cartSave(); ckRefresh();
+  ckUndo(l, i);
+}
+function ckUndo(l, i){
+  const t0 = el("toast"); if(!t0) return;
+  t0.innerHTML = ""; t0.append(document.createTextNode(l.name+" retiré du panier "));
+  const u = document.createElement("button"); u.textContent = "Annuler"; u.className = "ck-undo";
+  u.onclick = ()=>{ if(!cart.find(x=>x.name===l.name)){ cart.splice(Math.min(i,cart.length),0,l); cartSave(); ckRefresh(); } t0.style.display="none"; };
+  t0.append(u); t0.style.display = "block"; clearTimeout(window.__ckUndoT); window.__ckUndoT = setTimeout(()=>{ t0.style.display="none"; }, 5000);
+}
+function ckRefreshCatalog(force){
+  if(!CONFIGURED) return Promise.resolve();
+  if(!force && Date.now()-_ckCatAt < 60000) return Promise.resolve();
+  _ckCatAt = Date.now();
+  return Promise.race([ loadCatalog(true), new Promise(r=>setTimeout(r, 8000)) ]).catch(()=>{});
+}
+function bindCatalogPicker(){
+  document.querySelectorAll("[data-add]").forEach(p=> p.onclick = ()=>{ const [name,family] = p.dataset.add.split("|"); ckAdd(name, family); });
+  const root = document.querySelector(".ck"); if(!root || root.__ckBound) return;
+  root.__ckBound = true;
+  root.addEventListener("click", e=>{
+    const b = e.target.closest("[data-ckstep],[data-ckdel],[data-ckfix],[data-ckclear],[data-ckshop],[data-ckgo],[data-ckretry],[data-ckorder],#ck-order,#ck-devis");
+    if(!b || b.disabled) return;
+    if(b.dataset.ckstep){ const [i,d] = b.dataset.ckstep.split("|"); return ckStep(+i, +d); }
+    if(b.dataset.ckdel) return ckRemove(+b.dataset.ckdel);
+    if(b.dataset.ckfix){ const i=+b.dataset.ckfix, st=ckStock(cart[i]&&cart[i].name); if(st>0){ delete ckMsg[cart[i].name]; cart[i].qty=st; cartSave(); ckRefresh(); } return; }
+    if(b.dataset.ckclear){ confirmModal({ title:"Vider le panier ?", body:`<p class="muted">Les ${cart.length} référence(s) seront retirées. Cette action ne touche à aucune commande déjà envoyée.</p>`, okLabel:"Vider" }, ()=>{ cart=[]; ckMsg={}; cartSave(); ckRefresh(); }); return; }
+    if(b.dataset.ckshop){ const s=el("ck-shop"); if(s){ s.scrollIntoView({behavior:"smooth", block:"start"}); setTimeout(()=>{ const q=el("ck-q"); if(q) q.focus({preventScroll:true}); }, 350); } return; }
+    if(b.dataset.ckgo){ e.preventDefault(); const n=document.querySelector(`[data-ckline="${b.dataset.ckgo}"]`); if(n){ n.scrollIntoView({behavior:"smooth", block:"center"}); n.classList.add("ck-flash"); setTimeout(()=>n.classList.remove("ck-flash"),1200); } return; }
+    if(b.dataset.ckretry){ catalogError=false; ckRefresh(); ckRefreshCatalog(true).then(ckRefresh); return; }
+    if(b.dataset.ckorder || b.id==="ck-order") return submitOrder();
+    if(b.id==="ck-devis") return submitDevis();
+  });
+  root.addEventListener("change", e=>{
+    const q = e.target.dataset && e.target.dataset.ckqty; if(q!=null) return ckSetQty(+q, e.target.value);
+    if(e.target.name==="ck-del"){ ckForm.delivery = e.target.value; const s=el("o-delivery"); if(s) s.value=e.target.value;
+      root.querySelectorAll(".ck-seg label").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked));
+      const z=el("ck-zone-f"); if(z) z.hidden = e.target.value==="pickup"; ckRefreshLight(); }
+    if(e.target.id==="o-addr"){ const a=(myAddresses||[])[+e.target.value]; if(a){ ckForm.zone=[a.zone,a.details].filter(Boolean).join(", "); if(el("o-zone")) el("o-zone").value=ckForm.zone; if(a.phone){ ckForm.phone=a.phone; if(el("o-phone")) el("o-phone").value=a.phone; } ckRefreshLight(); } }
+  });
+  root.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.dataset && e.target.dataset.ckqty!=null){ e.preventDefault(); e.target.blur(); } });
+  root.addEventListener("input", e=>{
+    const id = e.target.id;
+    if(id==="ck-q") return ckFilter();
+    if(id==="o-zone"){ ckForm.zone=e.target.value; ckRefreshLight(); }
+    if(id==="o-phone") ckForm.phone=e.target.value;
+    if(id==="o-note") ckForm.note=e.target.value;
+    const q = e.target.dataset && e.target.dataset.ckqty;
+    if(q!=null){ const ok=/^\d+$/.test(e.target.value.trim()) && +e.target.value>=1; e.target.classList.toggle("is-err", !ok); }
+  });
+}
+function ckRefreshLight(){ const T=ckTotals(); if(el("ck-steps")) el("ck-steps").innerHTML=ckStepsHTML(T); }
+function refreshCartArea(){ ckRefresh(); }
+/* Compatibilité : anciennes fonctions appelées depuis d'autres écrans */
+function cartQty(i,d){ ckStep(i,d); }
+function cartSetQty(i,v){ ckSetQty(i,v); }
+window.cartSetQty=cartSetQty;
+function cartRemove(i){ ckRemove(i); }
+function cartRecapHTML(){
+  const T = ckTotals();
+  return `<div class="ck-recap">${cart.map(l=>{ const pu=unitPriceFor(ckProd(l.name)); return `<div><span>${esc(l.name)}</span><span class="ck-num">${l.qty}${pu!=null?` × ${money(pu)}`:""}</span></div>`; }).join("")}
+    <div class="ck-recap-t"><span>Total estimé</span><b>${T.priced?ckMoney(T.total):"—"}</b></div>
+    <p class="muted" style="font-size:12.5px;margin-top:8px">${(ckForm.delivery||"delivery")==="pickup"?t("delivery_pickup"):(t("delivery_home")+" — "+esc(ckForm.zone||""))}</p></div>`;
+}
+
+/* ---------- Envoi ---------- */
+let _orderSubmitting=false;
+async function submitOrder(){
+  if(!cart.length || _orderSubmitting || ckBusy) return;
+  if(!requireVerified()) return;
+  if(!ckDeliveryOk()){ toast("Indiquez l'adresse de livraison ou choisissez le retrait en agence."); const z=el("o-zone"); if(z){ z.focus(); z.classList.add("is-err"); } return; }
+  ckBusy = "check"; ckError = null; ckRefresh();
+  await ckRefreshCatalog(true);              // prix et stocks les plus récents juste avant l'envoi
+  ckBusy = null; ckRefresh();
+  const T = ckTotals();
+  if(T.issues.length){ toast("Le stock a changé : vérifiez les articles signalés."); const n=document.querySelector(".ck-line.is-block"); if(n) n.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  if(ckCatalogState()==="error" || ckCatalogState()==="loading"){ toast("Prix et disponibilités indisponibles : réessayez dans un instant."); return; }
+  confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
+}
+window.submitOrder=submitOrder;
+function ckSig(){ return JSON.stringify([cart.map(l=>[l.name,l.qty]), ckForm.delivery||"delivery", (ckForm.zone||"").trim(), (ckForm.phone||"").trim(), (ckForm.note||"").trim()]); }
+async function ckInsertOnce(table, row){
+  try{ await dbInsert(table, row); return true; }
+  catch(e){
+    // Nouvel essai après une coupure : si le document existe déjà (même identifiant), l'envoi précédent a abouti.
+    if(CONFIGURED){ try{ await fbReady(); const d = await fdb.collection(table).doc(row.id).get(); if(d.exists && (d.data()||{}).client_id===row.client_id) return true; }catch(x){} }
+    throw e;
+  }
+}
+async function _doSubmitOrder(){
+  if(!cart.length || _orderSubmitting) return;
+  _orderSubmitting=true; ckBusy="order"; ckError=null; ckRefresh();
+  try{
+    const sig = ckSig();
+    if(!_ckPending || _ckPending.sig!==sig || _ckPending.kind!=="order"){
+      const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+      const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
+        client_phone:(ckForm.phone||"").trim()||((session&&session.phone)||""),
+        items:cart.map(l=>{ const prod=ckProd(l.name);
+          return {name:l.name||"",family:l.family||"",qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:unitPriceFor(prod)}; }),
+        note:(ckForm.note||"").trim(),
+        delivery:ckForm.delivery||"delivery", zone:(ckForm.delivery==="pickup"?"":(ckForm.zone||"").trim()),
+        estTotal:(()=>{ const e=cartEstimate(); return (typeof e==="number"&&isFinite(e))?e:null; })(),
+        status:"new", created:nowISO() };
+      _ckPending = { sig, kind:"order", row };
+    }
+    const row = _ckPending.row;
+    await ckInsertOnce("portal_orders", row);
+    _ckPending = null;
+    if(row.delivery!=="pickup" && row.zone){ rememberAddress(row.zone, row.client_phone).catch(()=>{}); }
+    cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; acctTab="orders"; render();
+    openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(row.ref)}</p><p class="muted">${t("ord_sent_body")}</p>
+      <button class="btn full" style="margin-top:16px" onclick="closeModal()">OK</button></div>`);
+  }catch(e){
+    ckError = { kind:"order", msg: (navigator.onLine===false) ? "Vous êtes hors connexion. Réessayez dès le retour du réseau : la même commande sera envoyée, sans doublon." : ("Erreur : "+((e&&e.message)||"envoi impossible")+". Vous pouvez réessayer sans risque de doublon.") };
+    toast("La commande n'a pas pu être envoyée");
+  }finally{ _orderSubmitting=false; if(ckBusy==="order") ckBusy=null; if(acctTab==="new") ckRefresh(); }
+}
+
+/* ----- Client: demande de devis ----- */
+let _devisSubmitting=false;
+function submitDevis(){
+  if(!cart.length || _devisSubmitting || ckBusy) return;
+  if(!requireVerified()) return;
+  confirmModal({ title:t("devis_send_q"), body:cartRecapHTML(), okLabel:t("devis_request") }, ()=>_doSubmitDevis());
+}
+async function _doSubmitDevis(){
+  if(!cart.length || _devisSubmitting) return;
+  _devisSubmitting=true; ckBusy="devis"; ckError=null; ckRefresh();
+  try{
+    const sig = ckSig();
+    if(!_ckPending || _ckPending.sig!==sig || _ckPending.kind!=="devis"){
+      const ref="DEV-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+      const est=cartEstimate();
+      const row={ id:uid(), ref, kind:"devis",
+        client_id: session.id||"", client_name: session.name||"", client_email: session.email||"",
+        client_phone:(ckForm.phone||"").trim()||((session&&session.phone)||""),
+        items:cart.map(l=>({name:l.name||"", family:l.family||"", qty:+l.qty||1})),
+        note:(ckForm.note||"").trim(),
+        delivery:ckForm.delivery||"delivery",
+        zone:(ckForm.delivery==="pickup"?"":(ckForm.zone||"").trim()),
+        estTotal:(typeof est==="number"&&isFinite(est))?est:null, status:"new", created:nowISO() };
+      _ckPending = { sig, kind:"devis", row };
+    }
+    const row = _ckPending.row;
+    await ckInsertOnce("portal_devis", row);
+    _ckPending = null;
+    cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; acctTab="devis"; render();
+    toast(t("devis_sent")+" — "+row.ref+" ✓");
+  }catch(e){
+    ckError = { kind:"devis", msg: (navigator.onLine===false) ? "Vous êtes hors connexion." : ("Erreur : "+((e&&e.message)||"envoi impossible")+". Vous pouvez réessayer sans risque de doublon.") };
+    toast("La demande de devis n'a pas pu être envoyée");
+  }finally{ _devisSubmitting=false; if(ckBusy==="devis") ckBusy=null; if(acctTab==="new") ckRefresh(); }
+}
+window.submitDevis=submitDevis;
+
 /* ===== Suggestions « souvent achetés ensemble » (familles du panier) ===== */
 function cartSuggestionsHTML(){
   if(!cart.length || !catalogProducts.length) return "";
@@ -2974,98 +3598,6 @@ function groupByFamily(prods){
   const m={}; prods.forEach(p=>{ const f=p.family||"Autres"; (m[f]=m[f]||{name:f,emoji:"▸",items:[]}).items.push({name:p.name}); });
   return Object.values(m);
 }
-function cartHTML(){
-  if(!cart.length) return `<p class="muted">${t("cart_empty")}</p>`;
-  const lines = cart.map((l,i)=>{
-    const prod = catalogProducts.find(p=>p.name===l.name);
-    const pu = unitPriceFor(prod);
-    const lineTot = pu!=null ? pu*l.qty : null;
-    return `<div class="cartline">
-    <div><div style="font-weight:600">${esc(l.name)}</div><div class="muted">${esc(l.family)}${pu!=null?` · ${money(pu)}${isMyNegotiated(prod)?` <span class="myprice-tag neg">${t("negotiated")}</span>`:""}`:""}</div></div>
-    <div class="qty"><button onclick="cartQty(${i},-1)">−</button><input type="number" min="1" value="${l.qty}" onchange="cartSetQty(${i},this.value)" style="width:48px;text-align:center;border:1px solid #ddd;border-radius:6px;padding:4px;font-weight:700"><button onclick="cartQty(${i},1)">+</button></div>
-    <div class="cartline-tot">${lineTot!=null?money(lineTot):""}</div><button class="x" style="float:none" onclick="cartRemove(${i})">×</button>
-  </div>`;
-  }).join("");
-  const est = cartEstimate();
-  const totalRow = est!=null ? `<div class="cart-total"><span>${t("cart_estimate")}</span><b>${money(est)}</b></div>` : "";
-  return lines + totalRow;
-}
-function bindCatalogPicker(){
-  document.querySelectorAll("[data-add]").forEach(p=> p.onclick=()=>{
-    const [name,family]=p.dataset.add.split("|");
-    const ex=cart.find(l=>l.name===name); if(ex) ex.qty++; else cart.push({name,family,qty:1});
-    const cb=el("cart-body"); refreshCartArea();
-    toast(name+" ajouté");
-  });
-}
-function refreshCartArea(){
-  // re-render the whole new-order body to update both cart + show checkout
-  renderAcctBody();
-}
-function cartQty(i,d){ cart[i].qty=Math.max(1,cart[i].qty+d); refreshCartArea(); }
-function cartSetQty(i,v){ const n=Math.max(1,Math.round(+v||1)); cart[i].qty=n; refreshCartArea(); }
-window.cartSetQty=cartSetQty;
-function cartRemove(i){ cart.splice(i,1); refreshCartArea(); }
-let _orderSubmitting=false;
-function submitOrder(){
-  if(!cart.length || _orderSubmitting) return;
-  if(!requireVerified()) return;
-  confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
-}
-window.submitOrder=submitOrder;
-async function _doSubmitOrder(){
-  if(!cart.length || _orderSubmitting) return;
-  _orderSubmitting=true;
-  try{
-  const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
-  const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
-    client_phone:(el("o-phone")?el("o-phone").value.trim():((session&&session.phone)||""))||"",
-    items:cart.map(l=>{ const prod=catalogProducts.find(p=>p.name===l.name);
-      return {name:l.name||"",family:l.family||"",qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:unitPriceFor(prod)}; }),
-    note:(el("o-note")?el("o-note").value.trim():"")||"",
-    delivery:(el("o-delivery")?el("o-delivery").value:"delivery")||"delivery", zone:(el("o-zone")?el("o-zone").value.trim():"")||"",
-    estTotal:(()=>{ const e=cartEstimate(); return (typeof e==="number"&&isFinite(e))?e:null; })(),
-    status:"new", created:nowISO() };
-  try{
-    await dbInsert("portal_orders", row);
-    if(row.delivery!=="pickup" && row.zone){ rememberAddress(row.zone, row.client_phone).catch(()=>{}); }
-    cart=[]; acctTab="orders"; render();
-    openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-      <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(ref)}</p><p class="muted">${t("ord_sent_body")}</p>
-      <button class="btn full" style="margin-top:16px" onclick="closeModal()">OK</button></div>`);
-  }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
-  }finally{ _orderSubmitting=false; }
-}
-
-/* ----- Client: demande de devis ----- */
-let _devisSubmitting=false;
-function submitDevis(){
-  if(!cart.length || _devisSubmitting) return;
-  if(!requireVerified()) return;
-  confirmModal({ title:t("devis_send_q"), body:cartRecapHTML(), okLabel:t("devis_request") }, ()=>_doSubmitDevis());
-}
-async function _doSubmitDevis(){
-  if(!cart.length || _devisSubmitting) return;
-  _devisSubmitting=true;
-  try{
-  const ref="DEV-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
-  const est=cartEstimate();
-  const row={ id:uid(), ref, kind:"devis",
-    client_id: session.id||"", client_name: session.name||"", client_email: session.email||"",
-    client_phone:(el("o-phone")?el("o-phone").value.trim():((session&&session.phone)||""))||"",
-    items:cart.map(l=>({name:l.name||"", family:l.family||"", qty:+l.qty||1})),
-    note:(el("o-note")?el("o-note").value.trim():"")||"",
-    delivery:(el("o-delivery")?el("o-delivery").value:"delivery")||"delivery",
-    zone:(el("o-zone")?el("o-zone").value.trim():"")||"",
-    estTotal:(typeof est==="number"&&isFinite(est))?est:null, status:"new", created:nowISO() };
-  try{
-    await dbInsert("portal_devis", row);
-    cart=[]; acctTab="devis"; render();
-    toast(t("devis_sent")+" — "+ref+" ✓");
-  }catch(e){ toast("Erreur : "+(e.message||"envoi impossible")); }
-  }finally{ _devisSubmitting=false; }
-}
-window.submitDevis=submitDevis;
 
 /* ===== PDF devis (côté Portail, généré depuis les données rétro-écrites par Gestion) ===== */
 function pdfDevisPortail(d){
@@ -3541,7 +4073,7 @@ function closeModal(){ el("modal").innerHTML=""; }
 function go(v){ view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
 function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier") renderAcctBody(); if(view==="catalog") bindCatalog(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
