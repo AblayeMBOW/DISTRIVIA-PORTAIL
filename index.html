@@ -196,6 +196,7 @@
   .ocard-f{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #E8E2D4;}
   .ocard-tot{font-weight:800;color:var(--bleu);} .ocard-tot small{font-weight:600;color:var(--terra);margin-left:6px;}
   .ostep{display:flex;align-items:flex-start;margin:14px 0 4px;}
+  .dlvnote{margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--terra,#C4622D);background:#FFF6EE;border-radius:4px;font-size:13px;font-weight:600;color:#7A3B14;}
   .ostep .st{display:flex;flex-direction:column;align-items:center;min-width:58px;}
   .ostep .dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#E4DECF;color:var(--gris);}
   .ostep .st.done .dot{background:var(--vert);color:#fff;} .ostep .st.cur .dot{box-shadow:0 0 0 4px rgba(46,107,62,.18);}
@@ -1794,7 +1795,7 @@ function vTrack(){
         <div style="text-align:right"><div style="font-size:11px;color:#6B6B64;text-transform:uppercase;letter-spacing:1px">${t("inv_col_date")}</div>
           <div style="font-weight:700">${esc((o.date||o.created||"").slice(0,10))}</div></div>
       </div>
-      ${o.stage?stepperHTML({stage:o.stage, channel:"web", date:o.date}):""}
+      ${o.stage?stepperHTML({stage:o.stage, channel:"web", date:o.date}):""}${o.deliveryNote?`<div class="dlvnote">${esc(o.deliveryNote)}</div>`:""}
       ${o.clientName||o.client_name?`<p style="margin-bottom:10px"><b>${t("inv_billed")||"Client"} :</b> ${esc(o.clientName||o.client_name)}${o.matricule?" ("+esc(o.matricule)+")":""}</p>`:""}
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         <tr style="background:var(--bleu);color:#fff"><th style="padding:8px 10px;text-align:left">${t("ord_col_articles")}</th><th style="padding:8px 10px;text-align:right">${t("appt_subject")==="Objet"?"Qté":"Qty"}</th></tr>
@@ -1816,7 +1817,7 @@ async function loadTrackOrder(num){
     const snap = k ? await fdb.collection("portal_track").doc(k).get() : null;
     if(snap && snap.exists){
       const d = snap.data()||{};
-      if(d.num===num || d.webRef===num || d.lookup===num) trackOrder = { num:d.num, webRef:d.webRef||"", stage:d.stage||"", status:d.status, date:d.date, delivered:d.delivered, clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
+      if(d.num===num || d.webRef===num || d.lookup===num) trackOrder = { num:d.num, webRef:d.webRef||"", stage:d.stage||"", status:d.status, date:d.date, delivered:d.delivered, deliveryNote:d.deliveryNote||"", clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
     }
   }catch(e){ console.warn("track:", e); }
   trackLoading = false;
@@ -2812,13 +2813,14 @@ function buildMyOrders(web, data){
       date:(w.created||"").slice(0,10), confirmedAt:w.confirmedAt||(go?go.date:""), deliveredAt:(go&&go.deliveredDate)||w.deliveredAt||"",
       items: go ? go.lines : (w.items||[]).map(i=>({ name:i.name, qty:i.qty, price:i.estPrice })),
       total: go ? go.total : (w.estTotal||null), estimated: !go, paid: go?go.paid:0, due: go?go.due:null,
-      invoiceNum: go?go.invoiceNum:"", blNum: go?go.blNum:"", delivery:w.delivery, zone:w.zone, note:w.note, raw:w });
+      invoiceNum: go?go.invoiceNum:"", blNum: go?go.blNum:"", delivery:w.delivery, zone:w.zone, note:w.note, raw:w,
+      deliveryNote: go ? (go.deliveryNote||"") : (w.deliveryNote||"") });
   });
   g.forEach(o=>{
     if(o.webRef && webRefs.has(o.webRef)) return;
     out.push({ key:"g:"+o.num, ref:o.num, webRef:o.webRef||"", channel:o.channel||"staff", stage:o.stage, date:o.date||"",
       confirmedAt:o.date||"", deliveredAt:o.deliveredDate||"", items:o.lines||[], total:o.total, estimated:false, paid:o.paid, due:o.due,
-      invoiceNum:o.invoiceNum||"", blNum:o.blNum||"", delivery:o.deliveryMode==="pickup"?"pickup":"delivery", zone:"", note:"" });
+      invoiceNum:o.invoiceNum||"", blNum:o.blNum||"", delivery:o.deliveryMode==="pickup"?"pickup":"delivery", zone:"", note:"", deliveryNote:o.deliveryNote||"" });
   });
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || String(b.ref).localeCompare(String(a.ref)));
 }
@@ -2861,7 +2863,7 @@ async function clientOrdersHTML(){
         <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span>
       </div>
       ${o.stage==="new"?`<div class="muted" style="font-size:12.5px;margin-top:8px">${t("ost_waiting")}</div>`:""}
-      ${stepperHTML(o)}
+      ${stepperHTML(o)}${o.deliveryNote?`<div class="dlvnote">${esc(o.deliveryNote)}</div>`:""}
       <div class="ocard-items">${(o.items||[]).map(i=>`${+i.qty||0}× ${esc(i.name||"")}`).join(" · ")}</div>
       <div class="ocard-f">
         <div class="ocard-tot">${o.total!=null&&o.total!==""?`${o.estimated?t("ord_est"):t("ord_total")} : ${money(o.total)}${(!o.estimated&&o.due>0&&o.paid>0)?`<small>${money(o.due)} ${t("ord_due")}</small>`:""}`:""}</div>
@@ -3074,7 +3076,7 @@ function showOrder(id){
   openModal(`<button class="x" onclick="closeModal()">×</button>
     <h3 style="color:var(--bleu)">${esc(o.ref)}</h3>
     <p class="muted">${o.date?esc(o.date.split("-").reverse().join("/")):""} · ${o.channel==="web"?t("ord_ch_web"):t("ord_ch_staff")}${o.webRef&&o.webRef!==o.ref?" · "+esc(o.webRef):""} · <span class="badge ${stageBadge(o.stage)}">${stageLabel(o.stage,o.channel)}</span></p>
-    ${stepperHTML(o)}
+    ${stepperHTML(o)}${o.deliveryNote?`<div class="dlvnote">${esc(o.deliveryNote)}</div>`:""}
     <div class="tablewrap"><table style="margin-top:6px"><tr><th>${t("ord_col_articles")}</th><th class="num">Qté</th>${hasPrices?`<th class="num">PU</th><th class="num">${t("ord_total")}</th>`:""}</tr>
     ${(o.items||[]).map(i=>`<tr><td>${esc(i.name||"")}</td><td class="num">${+i.qty||0}</td>${hasPrices?`<td class="num">${i.price!=null?money(i.price):"—"}</td><td class="num">${i.price!=null?money(i.price*(+i.qty||0)):"—"}</td>`:""}</tr>`).join("")}
     ${o.total!=null&&o.total!==""?`<tr><td colspan="${hasPrices?3:1}" style="text-align:right"><b>${o.estimated?t("ord_est"):t("ord_total")}</b></td><td class="num"><b>${money(o.total)}</b></td></tr>`:""}
