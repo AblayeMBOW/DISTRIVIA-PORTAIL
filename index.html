@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2A4A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3Crect x='20' y='48' width='24' height='4' fill='%23C85E2D'/%3E%3C/svg%3E">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{ --jaune:#C9962B;
     --bleu:#0F2A4A; --bleu2:#1B3D63; --terra:#AD4F1D; --terra2:#E0764A; --creme:#F5F1E8;
@@ -379,7 +379,7 @@ table tbody tr:hover, table tr:hover td { background: rgba(245,241,232,.55); }
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* Montserrat : logotype ; interface : --ds-font-ui */
   h1,h2,h3,.title,.btn,button,.eyebrow{font-family:var(--ds-font-ui);} .wordmark,.logo{font-family:'Montserrat','Inter',system-ui,sans-serif;}
@@ -1333,6 +1333,37 @@ footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{colo
 </head>
 <body>
 <div id="app"></div>
+<script>
+/* Ouverture : jamais d'attente muette (même principe que Gestion). Tant que la carte « data-attente » est affichée, on dit
+   ce qui se passe (8 s : c'est lent ; 20 s : bouton Réessayer). Placé avant toute bibliothèque pour agir même si l'une
+   ne répond pas. Rien n'est effacé : Réessayer recharge la page. */
+(function(){
+  var T={
+    fr:{charge:"Chargement…",lent:"La connexion est lente, encore un instant…",echec:"DISTRIVIA ne répond pas encore. Vérifiez votre connexion internet, puis réessayez. Votre panier est conservé.",go:"Réessayer"},
+    en:{charge:"Loading…",lent:"The connection is slow, one more moment…",echec:"DISTRIVIA is not responding yet. Check your internet connection, then try again. Your cart is saved.",go:"Try again"},
+    zh:{charge:"加载中…",lent:"网络较慢，请稍候…",echec:"DISTRIVIA 暂时没有响应。请检查网络连接后重试。您的购物车已保留。",go:"重试"},
+    es:{charge:"Cargando…",lent:"La conexión es lenta, un momento más…",echec:"DISTRIVIA aún no responde. Compruebe su conexión a internet e inténtelo de nuevo. Su carrito se conserva.",go:"Reintentar"}
+  }; try{ T=T[localStorage.getItem("distrivia-lang")]||T.fr; }catch(e){ T=T.fr; }
+  var carte=null, t1=0, t2=0;
+  window.attenteOuverture = function(texte){
+    var r=document.getElementById("app");
+    r.innerHTML='<div data-attente style="min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box"><div style="width:100%;max-width:360px;text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;letter-spacing:6px;color:var(--ds-text)">DISTRIVIA</div><div style="width:62px;height:3px;margin:10px auto 0;background:#AD4F1D"></div><p role="status" style="margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--ds-text-2,var(--ds-text))"></p></div></div>';
+    clearTimeout(t1); clearTimeout(t2); carte=r.querySelector("[data-attente]"); dire(texte||T.charge);
+    t1=setTimeout(function(){ dire(T.lent); }, 8000);
+    t2=setTimeout(function(){ window.ouvertureImpossible(); }, 20000);
+  };
+  function dire(m){ if(!carte || !carte.isConnected) return false; carte.querySelector("[role=status]").textContent=m; return true; }
+  /* sans effet si l'application s'est ouverte entre-temps ; si la réponse finit par arriver, l'ouverture continue */
+  window.ouvertureImpossible = function(m){
+    clearTimeout(t1); clearTimeout(t2);
+    if(!dire(m||T.echec) || carte.querySelector("button")) return;
+    var b=document.createElement("button"); b.className="btn b"; b.id="ouv-go"; b.style.cssText="width:100%;margin-top:16px"; b.textContent=T.go;
+    b.onclick=function(){ location.reload(); }; carte.firstChild.appendChild(b);
+  };
+  window.addEventListener("online", function(){ if(carte && carte.isConnected && carte.querySelector("button")) location.reload(); });
+  window.attenteOuverture();
+})();
+</script>
 <div id="modal"></div>
 <div id="toast"></div>
 
@@ -1790,6 +1821,8 @@ const I18N = {
   ost_pending:{fr:"En attente",en:"Pending",zh:"待处理",es:"Pendiente"},
   ost_resolved:{fr:"Résolue",en:"Resolved",zh:"已解决",es:"Resuelta"},
   track_eyebrow:{fr:"Suivi de commande",en:"Order tracking",zh:"订单跟踪",es:"Seguimiento de pedido"},
+  track_erreur:{fr:"Le suivi ne répond pas pour le moment. Vérifiez votre connexion internet, puis réessayez.",en:"Tracking is not responding right now. Check your internet connection, then try again.",zh:"暂时无法查询订单。请检查网络连接后重试。",es:"El seguimiento no responde por ahora. Compruebe su conexión a internet e inténtelo de nuevo."},
+  reessayer:{fr:"Réessayer",en:"Try again",zh:"重试",es:"Reintentar"},
   track_loading:{fr:"Chargement de la commande…",en:"Loading order…",zh:"正在加载订单…",es:"Cargando pedido…"},
   track_notfound:{fr:"Commande introuvable",en:"Order not found",zh:"未找到订单",es:"Pedido no encontrado"},
   track_notfound2:{fr:"Cette commande n'a pas été trouvée. Vérifiez le QR code ou contactez DISTRIVIA.",en:"This order was not found. Check the QR code or contact DISTRIVIA.",zh:"未找到此订单。请检查二维码或联系 DISTRIVIA。",es:"No se encontró este pedido. Verifique el código QR o contacte a DISTRIVIA."},
@@ -1894,12 +1927,14 @@ async function sha256(str){
    Collections : portal_clients, portal_suppliers, portal_orders,
    portal_appointments, portal_claims, portal_quotes, distrivia/etat (catalogue)
    ============================================================ */
-let _authKnown = null;
+/* Une lecture du serveur ne doit jamais bloquer l'ouverture sans fin */
+function delaiMax(p, ms){ let t; return Promise.race([p, new Promise((_, non)=>{ t=setTimeout(()=>non({ code:"timeout" }), ms||12000); })]).finally(()=>clearTimeout(t)); }
+let _authKnown = null, _authSure = false;   // _authSure : Firebase a répondu (sinon : simple délai dépassé)
 async function fbReady(){
   if(!CONFIGURED || !firebase.auth) return;
-  if(fbApp.auth().currentUser) return;
+  if(fbApp.auth().currentUser){ _authSure=true; return; }
   if(!_authKnown) _authKnown = new Promise(res=>{ const to=setTimeout(res,2500);
-    const u=fbApp.auth().onAuthStateChanged(()=>{ clearTimeout(to); u(); res(); }); });
+    const u=fbApp.auth().onAuthStateChanged(()=>{ _authSure=true; clearTimeout(to); u(); res(); }); });
   await _authKnown;
 }
 /* ===== Phase 1 — comptes Firebase pour clients et fournisseurs ===== */
@@ -2044,7 +2079,7 @@ async function loadCatalog(force){
     await fbReady();
     // SÉCURITÉ : on lit d'abord le catalogue public assaini (aucune donnée sensible exposée).
     try{
-      const ps = await fdb.collection("portal_public").doc("catalog").get();
+      const ps = await delaiMax(fdb.collection("portal_public").doc("catalog").get());
       if(ps.exists){
         const pub = ps.data()||{};
         if(pub.company){ COMPANY = Object.assign(COMPANY, pub.company); try{ localStorage.setItem("distrivia-portail-company", JSON.stringify(COMPANY)); }catch(e){} }
@@ -2053,7 +2088,7 @@ async function loadCatalog(force){
         catalogLoaded = true; catalogError = false;
         return; // catalogue public disponible : on ne lit PAS le blob complet
       }
-    }catch(e){ console.warn("Catalogue public:", e); }
+    }catch(e){ console.warn("Catalogue public:", e); if(!catalogProducts.length) throw e; }   // rien à montrer : écran « réessayer », pas un catalogue vide
     // SÉCURITÉ : plus aucun repli sur la base complète de Gestion (distrivia/etat).
     // Si le catalogue public n'est pas encore publié, on garde le cache local de l'appareil.
     catalogLoaded = true; catalogError = false;
@@ -2192,12 +2227,13 @@ function mobileTabBar(){
   return `<nav class="m-tabbar">${tabs.map(x=>`<button class="${x[3]?'active':''}" onclick="${x[0]}">${ic(x[2])}${x[4]||""}<i>${x[1]}</i></button>`).join("")}</nav>`;
 }
 let trackOrder = null;     // commande chargée via QR (?cmd=)
-let trackLoading = false;
+let trackLoading = false, trackErreur = false;   // trackErreur : serveur muet, à ne pas confondre avec « commande introuvable »
 function vTrack(){
   if(trackLoading) return `<section><div class="wrap"><div class="card" style="text-align:center;padding:40px"><p class="muted">${t("track_loading")}</p></div></div></section>`;
   if(!trackOrder && !new URLSearchParams(location.search).get("cmd")) return `<section><div class="wrap"><div class="card empty">
     <h2 class="title">${t("track_open")}</h2><p>${t("track_open2")}</p>
     <div class="row" style="justify-content:center"><button class="btn" onclick="${session&&session.kind==="client"?"acctTab='orders';go('client')":"go('client-auth')"}">${session?t("tab_orders"):t("nav_client")}</button></div></div></div></section>`;
+  if(!trackOrder && trackErreur) return `<section><div class="wrap"><div class="card" style="text-align:center;padding:40px"><p>${t("track_erreur")}</p><button class="btn" id="trk-go" style="margin-top:14px" onclick="location.reload()">${t("reessayer")}</button></div></div></section>`;
   if(!trackOrder) return `<section><div class="wrap"><div class="card" style="text-align:center;padding:40px">
     <h2 style="color:var(--bleu)">${t("track_notfound")}</h2>
     <p class="muted">${t("track_notfound2")}</p>
@@ -2229,17 +2265,17 @@ function vTrack(){
 }
 function prodN(id){ const p=catalogProducts.find(p=>p.name===id||p.id===id); return p?p.name:""; }
 async function loadTrackOrder(num){
-  trackLoading = true;
+  trackLoading = true; trackErreur = false;
   try{
     await fbReady();
     // SÉCURITÉ : document minimal publié par Gestion pour ce seul numéro (plus de lecture de la base complète)
     const k = await invoiceKey("t", num);
-    const snap = k ? await fdb.collection("portal_track").doc(k).get() : null;
+    const snap = k ? await delaiMax(fdb.collection("portal_track").doc(k).get()) : null;
     if(snap && snap.exists){
       const d = snap.data()||{};
       if(d.num===num || d.webRef===num || d.lookup===num) trackOrder = { num:d.num, webRef:d.webRef||"", stage:d.stage||"", status:d.status, date:d.date, delivered:d.delivered, deliveryNote:d.deliveryNote||"", clientName:d.clientName, matricule:"", items:d.items||[], total:d.total||0 };
     }
-  }catch(e){ console.warn("track:", e); }
+  }catch(e){ console.warn("track:", e); trackErreur = true; }
   trackLoading = false;
   if(view==="track") render();
 }
@@ -4105,6 +4141,7 @@ function confirmModal(o, cb){
 function downloadInvoicePDF(num){
   const o=_invoiceCache[num]; if(!o) return;
   const co=_invoiceCompany||{};
+  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
   const { jsPDF } = window.jspdf;
   const doc=new jsPDF({unit:"mm",format:"a4"});
   const W=doc.internal.pageSize.getWidth();
@@ -4797,6 +4834,7 @@ function groupByFamily(prods){
 
 /* ===== PDF devis (côté Portail, généré depuis les données rétro-écrites par Gestion) ===== */
 function pdfDevisPortail(d){
+  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:"mm", format:"a4"});
   const W = doc.internal.pageSize.getWidth();
@@ -5301,6 +5339,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
   if(cmdParam){ view="track"; }
   else if(prodParam){ pdSet(prodParam); if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
   else if(session){ view=session.kind; acctTab = session.kind==="client"?"orders":"quotes"; }
+  if(CONFIGURED && !fbApp) return ouvertureImpossible();        // bibliothèque Firebase absente : Réessayer, jamais une page vide
   render();
   if(CONFIGURED){
     try{
@@ -5308,9 +5347,14 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
       // Phase 1 : la session mémorisée n'est valable que si le compte Firebase connecté est le même
       await fbReady();
       const fu = fbUser();
-      if(session && (!fu || fu.isAnonymous || fu.uid!==session.id)){
+      const verifier = u=>{
+        if(!session || (u && !u.isAnonymous && u.uid===session.id)) return;
         session=null; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){}
         if(view==="client"||view==="supplier"){ view="home"; render(); }
+      };
+      if(_authSure) verifier(fu);
+      else {   // Firebase n'a pas encore répondu : le client n'est pas déconnecté pour une lenteur, on vérifie dès la réponse
+        const stop = fbApp.auth().onAuthStateChanged(u=>{ stop(); _authSure=true; const avant=session; verifier(u); if(avant && session && (view==="client"||view==="supplier")) renderAcctBody(); });
       }
       if(fu && fu.isAnonymous){ try{ await fbApp.auth().signOut(); }catch(e){} }
       await loadCatalog(); loadAnnouncements();
@@ -5319,7 +5363,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
       if(view==="product") pdSync();
     }catch(e){ console.warn("Firebase init:",e); }
   }
-})();
+})().catch(e=>{ console.error("ouverture:", e); ouvertureImpossible(); });
 if("serviceWorker" in navigator){
   // Enregistrement + mise à jour forcée : évite qu'une PWA installée reste figée sur une ancienne version en cache
   navigator.serviceWorker.register("sw.js").then(reg=>{ try{ const u=reg.update(); if(u&&u.catch) u.catch(()=>{}); }catch(e){} }).catch(()=>{});
