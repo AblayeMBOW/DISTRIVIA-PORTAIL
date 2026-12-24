@@ -3995,7 +3995,7 @@ function ckLineHTML(l, i){
   const tags = [neg?`<span class="ck-tag ck-tag-neg">${ckI("tag",12)}${t("negotiated")}</span>`:"", promo?`<span class="ck-tag ck-tag-promo">${ckI("tag",12)}Promotion</span>`:"", tier?`<span class="ck-tag">${ckI("tag",12)}−${myDiscount()} % tarif client</span>`:""].join("");
   const loading = ckCatalogState()==="loading";
   const priceHTML = pu!=null
-    ? `<span class="ck-pu">${ckMoney(pu)}</span>${ref!=null && ref>pu ? `<s class="ck-old">${ckMoney(ref)}</s>`:""}<span class="ck-unit">${perUnit(p||l).trim()||"/ unité"}</span>`
+    ? `<span class="ck-pu">${ckMoney(pu)}</span>${ref!=null && ref>pu ? `<s class="ck-old">${ckMoney(ref)}</s>`:""}<span class="ck-unit">${perUnit(p||l).trim()}</span>`
     : (loading ? `<span class="ck-skel" style="width:90px"></span>` : `<span class="ck-unit">Prix confirmé par votre conseiller</span>`);
   const dis = s.k==="out" || s.k==="gone";
   const atMax = st!=null && l.qty>=st;
