@@ -379,11 +379,10 @@ table tbody tr:hover, table tr:hover td { background: rgba(245,241,232,.55); }
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Phase 2 — charte graphique : Montserrat (titres, boutons) + Inter (texte) */
-  body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;}
-  h1,h2,h3,.title,.btn,button,.eyebrow{font-family:'Inter','Segoe UI',system-ui,sans-serif;} .wordmark,.logo{font-family:'Montserrat','Inter',system-ui,sans-serif;}
+  /* Montserrat : logotype ; interface : --ds-font-ui */
+  h1,h2,h3,.title,.btn,button,.eyebrow{font-family:var(--ds-font-ui);} .wordmark,.logo{font-family:'Montserrat','Inter',system-ui,sans-serif;}
   @media(min-width:761px){ .navlinks{flex-wrap:nowrap; align-items:center;} .navlinks .langsel{width:auto; margin:0 0 0 6px;} }
   /* Accessibilité (A-18) : focus clavier visible */
   :focus-visible{outline:3px solid #AD4F1D; outline-offset:2px; border-radius:6px;}
@@ -881,7 +880,7 @@ html[data-theme="dark"] [style*="color:var(--vert)"]{color:#9BD4AA!important}
 /* ===== PANIER CLIENT (refonte 20/12/2026) — jetons --ds-*, palette DISTRIVIA ===== */
 .ck{--ck-navy:var(--ds-primary,#0F2A4A); --ck-ink:var(--ds-text,#17202B); --ck-slate:var(--ds-text-2,#4F5B69); --ck-line:var(--ds-border,#E6E1D7);
   --ck-surface:var(--ds-surface,#fff); --ck-soft:var(--ds-surface-2,#FAF9F6); --ck-terra:#AD4F1D; --ck-green:var(--ds-success,#2E6B3E); --ck-red:var(--ds-danger,#A33B3B); --ck-ocre:var(--ds-warning,#7F5F18);
-  font-family:Inter, 'Segoe UI', system-ui, sans-serif; color:var(--ck-ink);}
+  font-family:var(--ds-font-ui); color:var(--ck-ink);}
 .ck-num, .ck b, .ck-qty input{font-variant-numeric:tabular-nums;}
 .ck-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 24px; margin:4px 0 18px;}
 .ck-kicker{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ck-terra);}
@@ -1136,6 +1135,163 @@ section.pd{padding-top:28px;}
   .pd-bar div{display:flex; flex-direction:column; min-width:0; font-variant-numeric:tabular-nums;} .pd-bar span{font-size:var(--ds-fs-meta); color:var(--ds-text-2);} .pd-bar b{font-size:18px; white-space:nowrap;} .pd-bar .pd-btn{flex:0 1 auto; padding:0 16px;}
 }
 </style>
+<style id="portail">
+/* ==========================================================================
+   Portail — habillage (24/12/2026), chargé en dernier.
+   Figtree, tailles et graisses de Gestion. Bleu nuit et crème dominent ; le
+   terracotta est gardé pour le panier, la barre de marque et l'action principale.
+   La police n'est chargée que de 400 à 600.
+   ========================================================================== */
+:root{
+  --ds-font-ui:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --ds-fs-page:22px; --ds-fw-page:600; --ds-fs-section:16px; --ds-fw-section:600; --ds-fs-subtitle:14px; --ds-fw-subtitle:600;
+  --ds-fs-2xl:20px; --ds-fs-xl:17px; --ds-fs-lg:14.5px; --ds-fs-cell:13.5px; --ds-fs-th:12px; --ds-fw-th:500;
+  --ds-fs-badge:11.5px; --ds-fw-badge:500; --ds-fs-2xs:11.5px; --ds-nav-fs:13.5px; --ds-input-fs:13.5px;
+  --ta:#F2E7DA; --tb:#E1EAF2; --tc:#DFEBEA; --td:#F3E1D8; --te:#E5EBD9; --tf:#E3E6EE; --tg:#EAE5DC;
+}
+html[data-theme="dark"]{--ta:#4A3E32; --tb:#3B4D60; --tc:#365150; --td:#503A32; --te:#414C39; --tf:#444E63; --tg:#4A463D;}
+.tint-a{--t:var(--ta)} .tint-b{--t:var(--tb)} .tint-c{--t:var(--tc)} .tint-d{--t:var(--td)} .tint-e{--t:var(--te)} .tint-f{--t:var(--tf)} .tint-g{--t:var(--tg)}
+[class*="tint-"]{background:var(--t);}
+.art{display:block; width:100%; height:100%;}
+.eyebrow{display:none;}
+.btn,.pd-btn,.prod-add,.ck-cta,.ck-cta2{font-weight:500!important;}
+.wrap,header .topbar{max-width:1240px;}
+section{padding:36px 0;}
+h2.title{margin-bottom:4px;}
+.lead{margin-bottom:20px;}
+.panel{max-width:none; margin:0;}
+.more{border:0; background:none; padding:0; min-height:32px; color:var(--ds-accent-text); font:500 14px var(--ds-font-ui); cursor:pointer; text-align:left;}
+.more:hover{text-decoration:underline;}
+.empty{text-align:center; padding:40px 20px;} .empty p{margin:0 auto 16px; max-width:52ch;}
+
+/* En-tête */
+.navlinks button{font-weight:400;} .navlinks button.active{font-weight:500; background:none; box-shadow:inset 0 -2px 0 var(--ds-accent); border-radius:0;}
+.navlinks .cta{display:inline-flex; align-items:center; gap:6px; font-weight:500; margin-left:6px;} .navlinks .cta[hidden]{display:none;}
+.nav-sep{width:1px; height:20px; margin:0 8px; background:rgba(255,255,255,.2);}
+.navlinks button{font-size:14px;} .navlinks .langsel{font-size:13.5px; background:none; border-color:transparent;} .navlinks .themebtn{display:inline-flex; align-items:center;}
+
+/* Bandeau */
+.hero{background:#0F2A4A; padding:0;} .hero::after{display:none;}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .mp-hero{background:#13263D;}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:48px; align-items:end; position:static;}
+.hero{position:relative; overflow:visible; z-index:2;}
+.hero::before{content:""; position:absolute; left:0; right:0; bottom:0; height:44px; background:#0A2039; border-top:4px solid #AD4F1D;}
+.hero-t{position:relative; z-index:2; padding:52px 0 84px; align-self:center;}
+.hero h1{font-size:clamp(27px,2.7vw,36px); font-weight:600; line-height:1.14; margin-bottom:12px; text-wrap:balance;}
+.hero p{font-size:15.5px; line-height:1.55; color:#CBD7E5; margin-bottom:22px; max-width:46ch;}
+.hero .sr-box{margin-bottom:14px; max-width:none;} .hero .cat-search{min-height:46px; font-size:15px; border-color:transparent;}
+.hero .btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.38);} .hero .btn.ghost:hover{background:rgba(255,255,255,.1);}
+.hero-n{margin-top:18px; font-size:13px; color:#AFC0D4;}
+.scene{position:relative; z-index:1; display:block; width:100%; height:auto; margin-bottom:-2px;}
+
+/* Accueil */
+.hrow-h{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:14px;} .hrow-h h2.title{margin:0;}
+.hfam{padding-top:40px;} .hrow{padding:12px 0 24px;} .anns{padding:32px 0 0;} .anns .grid{margin-top:12px;}
+.ann{border-radius:var(--ds-card-r); overflow:hidden; background:var(--ds-surface); border:1px solid var(--ds-border);}
+.fams{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;}
+button.fam{display:grid; grid-template-columns:minmax(0,1fr) 92px; align-items:center; min-height:112px; padding:8px 8px 8px 18px; border:0; border-radius:var(--ds-card-r); background:var(--t); box-shadow:none; color:var(--ds-text); font-family:var(--ds-font-ui); text-align:left; cursor:pointer; transition:filter var(--ds-dur);}
+html[data-theme="dark"] button.fam{background:var(--t);} html[data-theme="dark"] .fam small{color:#D3DAE2;} button.fam:hover{filter:brightness(.965);} html[data-theme="dark"] button.fam:hover{filter:brightness(1.12);}
+.fam b{display:block; font-size:15px; font-weight:600; line-height:1.25;} .fam small{display:block; margin-top:4px; font-size:13px; color:var(--ds-text-2);} .fam .art{height:92px;}
+.why{border-top:1px solid var(--ds-border); margin-top:12px;}
+.why-g{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; margin-top:18px;}
+.why .ico{display:block; font-size:24px; line-height:1; color:var(--ds-accent-text); margin-bottom:10px;} .why h3{font-size:14px; margin-bottom:4px;} .why p{font-size:13.5px; color:var(--ds-text-2);}
+.sup{padding:0 0 12px;} .sup .wrap>div{min-width:0;} .sup .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px;} .sup p{color:var(--ds-text-2);}
+.sup .wrap::before{content:none;}
+
+/* Catalogue */
+section.cat{padding-top:28px;}
+.cat-toolbar{margin-bottom:20px;}
+.cat-lay{display:grid; grid-template-columns:212px minmax(0,1fr); gap:32px; align-items:start;}
+.cat-filters{display:flex; flex-direction:column; flex-wrap:nowrap; gap:2px; margin:0; position:sticky; top:80px;}
+.cat-chip{justify-content:flex-start; text-align:left; min-height:38px; padding:0 12px; border:0; border-radius:var(--ds-r-sm); background:none; font-size:13.5px; font-weight:400; color:var(--ds-text-2);}
+.cat-chip:hover{background:var(--ds-sunken);} .cat-chip.on{background:var(--ds-primary); color:var(--ds-on-primary); font-weight:500;}
+.cat-group-head{border:0; padding:0; margin-bottom:12px; justify-content:flex-start;} .cat-count{margin-left:0; background:none; padding:0; font-size:13px; font-weight:400; color:var(--ds-text-3);}
+.cat-group{margin-bottom:32px;}
+.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;}
+.prod-card{padding:0; overflow:hidden; box-shadow:none;} .prod-card:hover{transform:none; box-shadow:var(--ds-sh-2);}
+.prod-photo{aspect-ratio:5/4; border-radius:0; margin:0;} .prod-photo:not([class*="tint-"]){background:#fff;} .prod-photo .art{padding:6% 12%; transition:transform .35s var(--ds-ease);} .prod-card:hover .art{transform:translateY(-3px);}
+.prod-photo[class*="tint-"]{background:var(--t);}
+.is-out .art,.is-out .prod-photo img{opacity:.5;}
+.prod-fav{top:8px; right:8px; bottom:auto; background:none; box-shadow:none; color:var(--ds-text-2); font-size:18px;} html[data-theme="dark"] .prod-fav{background:none;}
+.prod-photo .prod-promo-badge{left:10px; right:auto; top:10px;} .prod-promo-badge{font-size:12px; font-weight:600; padding:3px 7px; box-shadow:none;} .prod-rupture{left:10px; top:10px; font-size:12px; font-weight:500;}
+.prod-b{display:flex; flex-direction:column; flex:1; padding:12px 14px 14px;}
+.prod-nm{font-size:14px; font-weight:500; margin:0;} .prod-pack{font-size:13px; color:var(--ds-text-3); margin-top:2px;}
+.prod-price{font-size:17px; margin:8px 0 0;} .prod-unit{font-size:13px;} .prod-old{font-size:13px; font-weight:400; margin:0 0 0 4px; white-space:nowrap; display:inline-block;} .prod-price .prod-ds{font-size:13.5px; font-weight:400;}
+.prod-tier{font-size:12.5px; color:var(--ds-text-3); margin-top:1px;} .prod-tier.on{color:var(--ds-accent-text);}
+.pc-buy{margin-top:auto; padding-top:12px;}
+.prod-add{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:0 12px; background:var(--ds-primary-soft); color:var(--ds-info);} .prod-add:hover:not(:disabled){background:var(--ds-primary); color:var(--ds-on-primary);}
+.prod-add:disabled{background:var(--ds-sunken); color:var(--ds-text-3); opacity:1; cursor:not-allowed;}
+.pc-step{display:grid; grid-template-columns:40px 1fr 40px; align-items:center; height:38px; border-radius:var(--ds-btn-r-md); background:var(--ds-primary); color:var(--ds-on-primary); text-align:center;}
+.pc-step b{font-weight:600; font-variant-numeric:tabular-nums;} .pc-step button{height:38px; border:0; background:none; color:inherit; display:flex; align-items:center; justify-content:center; cursor:pointer;} .pc-step button:disabled{opacity:.4; cursor:not-allowed;}
+.tiergros{margin-top:12px; padding:20px;} .tier-chip{text-align:left; border:0;} .tier-chip .tn{font-weight:400;} .tier-chip .td{font-size:17px; font-weight:600; color:var(--ds-text);}
+.sr-img{background:var(--t,var(--ds-sunken));} .sr-tx mark{font-weight:600;}
+
+/* Fiche */
+section.pd{padding-top:24px;} .pd-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:44px;}
+.pd-media{aspect-ratio:5/4; max-height:none; border:0;} .pd-media>.art{padding:7% 14% 9%;} .pd-media:not([class*="tint-"]){background:#fff; border:1px solid var(--ds-border);} .pd-media[class*="tint-"]{background:var(--t);}
+.pd-note{position:absolute; left:16px; right:16px; bottom:12px; font-size:13px; color:var(--ds-text-2);}
+.pd-media .prod-fav{font-size:22px;} .pd-price b{font-size:24px; font-weight:600;} .pd-av{font-weight:500;} .pd-spec dd{font-weight:500;} .pd-ref{font-size:14px; color:var(--ds-text-2);}
+.pd-cols h2,.pd-rel h2{font-size:16px;}
+
+/* Panier */
+.ck-kicker{display:none;} .ck-title{font-size:20px; font-weight:600;}
+.ck-img{background:var(--t); border:0;} .sugg-box{background:var(--ds-surface);} .sugg-box h4{letter-spacing:0; font-size:14px;} .sugg-item{background:none; padding-inline:0;} .si-nm,.sugg-item .si-pr{font-weight:500;} .sugg-box{border-style:solid;} .sugg-item{box-shadow:none;} .sugg-item .si-img{background:var(--t); opacity:1;}
+.ck-pills{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:0 20px;}
+.ck-pill{display:grid; grid-template-columns:40px minmax(0,1fr) auto auto; gap:10px; width:100%; min-height:56px; padding:6px 0; border:0; border-bottom:1px solid var(--ds-border); border-radius:0; background:none; line-height:1.3;}
+.ck-pill:hover:not(:disabled){background:var(--ds-sunken);} .ck-pill.in,.ck-pill.out{background:none;} .ck-pill b{font-weight:500; color:var(--ds-text);} html[data-theme="dark"] .ck-pill b{color:var(--ds-text);}
+.ck-pill i{height:30px; min-width:30px;}
+.ck-th{display:block; width:40px; height:40px; border-radius:var(--ds-r-sm); background:var(--t); overflow:hidden; text-decoration:none;} .ck-th img{width:100%; height:100%; object-fit:cover;}
+
+/* Connexion, contact, services */
+.au-g,.ct-g{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:56px; align-items:start; max-width:980px; margin:0 auto;} .ct-g{margin:16px 0 0; max-width:none; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+.au-s{padding-top:26px;} .au-s p{color:var(--ds-text-2); margin:10px 0 0;} .au-s h3{margin:14px 0 6px; font-size:16px;} .au-s .more{margin-top:20px;}
+.au-b,.au-cart{list-style:none; margin:16px 0 0;} .au-b li{display:flex; gap:10px; padding:7px 0;} .au-b svg{flex:none; margin-top:2px; color:var(--ds-success);}
+.au-cart li{display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:12px; align-items:center; padding:7px 0;} .au-cart b{font-weight:500;}
+.au-tot{display:flex; justify-content:space-between; margin-top:8px; padding-top:12px; border-top:1px solid var(--ds-border);} .au-tot b{font-weight:600; font-size:16px;}
+.ct .panel h3{margin-bottom:6px;} .ct .panel .row{margin-top:16px;} .ct textarea{min-height:140px;}
+.ct-l{margin:0;} .ct-l div{display:grid; grid-template-columns:28px minmax(0,1fr); gap:2px 8px; padding:16px 0; border-bottom:1px solid var(--ds-border);} .ct-l div:first-child{padding-top:4px;}
+.ct-l svg{grid-row:span 2; margin-top:2px; color:var(--ds-accent-text);} .ct-l dt{font-size:13px; color:var(--ds-text-3);} .ct-l dd{margin:0; font-size:15px;} html body .ct-l a{color:var(--ds-text);}
+.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 40px;} .svc-card{padding:0; border:0; background:none; box-shadow:none;} .svc-card:hover{transform:none; box-shadow:none;}
+.svc-ic{width:auto; height:auto; justify-content:flex-start; background:none; color:var(--ds-accent-text); font-size:26px; margin-bottom:10px;} .svc-card h3{color:var(--ds-text);} html[data-theme="dark"] .svc-ic{background:none;}
+
+/* Espace client */
+.acctnav button.active,.cs-notif.unread b,.ck-line .ck-name{font-weight:500;}
+footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{color:#9FB3CC;} footer h4{letter-spacing:0; text-transform:none; font-size:13.5px; font-weight:500;}
+
+@media(max-width:1180px){ .cat-main .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .hero .wrap{gap:28px;} }
+@media(max-width:1000px){
+  .fams,.why-g{grid-template-columns:repeat(2,minmax(0,1fr));} .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cat-lay{grid-template-columns:minmax(0,1fr); gap:16px;} .cat-filters{position:static; flex-direction:row; overflow-x:auto; gap:8px; margin:0 -16px; padding:2px 16px 6px; scrollbar-width:none;} .cat-filters::-webkit-scrollbar{display:none;}
+  .cat-chip{flex:none; white-space:nowrap; border:1px solid var(--ds-border); border-radius:var(--ds-r-full); background:var(--ds-surface); padding:0 14px;}
+  .navlinks button{padding:0 9px;} .nav-sep{margin:0 2px;} .au-g,.ct-g{gap:32px;}
+}
+@media(max-width:760px){
+  :root{--ds-fs-page:19px;}
+  section,.mp-view section{padding:20px 0;}
+  .mp-top{border-bottom:0; min-height:60px; padding-top:calc(8px + env(safe-area-inset-top)); padding-bottom:8px;} .mp-ttl b{font-size:16px; font-weight:600;} .mp-content{min-width:0;}
+  .mp-theme,.mp-back,.mp-lang{background:none;} .mp-theme{margin:0;}
+  .mp-hero{position:relative; z-index:2; padding:8px 16px 0; border-radius:0; background:#0F2A4A;}
+  .mp-hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:24px; background:#0A2039; border-top:3px solid #AD4F1D; z-index:0;}
+  .mp-hero .mp-hi{font-size:23px; font-weight:600; line-height:1.2; letter-spacing:-.01em; text-wrap:balance;}
+  .mp-search{position:relative; z-index:3; padding:14px 0 0;} .mp-hero .scene{width:88%; max-width:360px; margin:16px auto 0;}
+  .fams{gap:10px;} button.fam{grid-template-columns:minmax(0,1fr) 58px; min-height:84px; padding:8px 6px 8px 12px;} .fam b{font-size:14px; overflow-wrap:break-word; hyphens:auto;} .fam .art{height:58px;}
+  .hfam{padding-top:20px;} .hrow{padding:8px 0 16px;}
+  .cat-grid,.cat-main .cat-grid,.cat-grid.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+  .prod-card{padding:0;} .prod-b{padding:10px 11px 11px;} .prod-price{font-size:16px;} .prod-fav{width:40px; height:40px; top:2px; right:2px;}
+  .pc-step,.pc-step button{height:44px;} .pc-step{grid-template-columns:44px 1fr 44px;}
+  .cat-chip{min-height:40px;} .cat-toolbar{gap:8px; margin-bottom:12px;}
+  .au-g,.ct-g{grid-template-columns:minmax(0,1fr); gap:18px;} .au-s{padding-top:4px;} .au-b{display:none;} .au-s .more{margin-top:6px;} .svc-grid{grid-template-columns:minmax(0,1fr); gap:22px;}
+  .pd-grid{grid-template-columns:minmax(0,1fr); gap:18px;} .pd-media{aspect-ratio:5/4;} .pd-note{font-size:12px; bottom:8px;}
+  .m-tabbar button{position:relative;} .m-tabbar button i{font-size:11.5px; font-weight:500;}
+  .m-tabbar em{position:absolute; top:5px; left:calc(50% + 6px); min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--ds-accent); color:#fff; font:600 11.5px/18px var(--ds-font-ui); text-align:center;} .m-tabbar em[hidden]{display:none;}
+  .mp-links .wrap{display:block;} .mp-links button,.mp-links a{display:flex; align-items:center; gap:14px; width:100%; min-height:52px; padding:0 2px; border:0; border-bottom:1px solid var(--ds-border); background:none; color:var(--ds-text)!important; font:400 15px var(--ds-font-ui); text-align:left;} .mp-links svg{color:var(--ds-text-2);}
+  .mp-welcome{background:none; box-shadow:none; padding:0; color:var(--ds-text-2);} .mp-welcome a{font-weight:500; color:var(--ds-accent-text);}
+  .more{min-height:44px;} .hrow-h{align-items:center;}
+  .ck-pills{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:520px){ .fams,.fams.fams{grid-template-columns:repeat(2,minmax(0,1fr))!important;} }
+@media(min-width:761px) and (max-width:1000px){ .topbar{gap:8px;} .navlinks{gap:2px;} .navlinks button{padding:0 7px; font-size:13px;} .navlinks .cta{padding:0 10px; margin-left:2px;} .nav-sep{display:none;} .navlinks .langsel{width:44px; margin:0; padding:0 4px; text-overflow:clip;} }
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1199,26 +1355,26 @@ if(CONFIGURED){
 }
 
 const FAMILIES = [
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 7l1.1 12.6a1.6 1.6 0 0 0 1.6 1.4h6.6a1.6 1.6 0 0 0 1.6-1.4L18 7"/><path d="M5 7h14M9 4l1 3M15 4l-1 3"/></svg>', name:"Restauration & take-away", tag:"Le cœur du marché — rotation quotidienne",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 7l1.1 12.6a1.6 1.6 0 0 0 1.6 1.4h6.6a1.6 1.6 0 0 0 1.6-1.4L18 7"/><path d="M5 7h14M9 4l1 3M15 4l-1 3"/></svg>', name:"Restauration & take-away",
    items:[["Gobelets carton","Cafés, boissons chaudes"],["Gobelets plastique","Boissons froides, jus"],["Boîtes kraft take-away","Repas à emporter"],["Barquettes alimentaires","Plats, cérémonies"],["Assiettes jetables","Carton et plastique"],["Couverts jetables","Fourchettes, couteaux, cuillères"]]},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M5 8a3 3 0 0 1 6 0M9 12v5"/></svg>', name:"Hygiène & entretien", tag:"Présence obligatoire partout",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M5 8a3 3 0 0 1 6 0M9 12v5"/></svg>', name:"Hygiène & entretien",
    items:[["Papier hygiénique","Simple, double, jumbo"],["Essuie-tout","Cuisine, nettoyage pro"],["Sacs poubelles","Toutes contenances"],["Lingettes","Désinfectantes, bébé"]]},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 8v8M8 12h8"/></svg>', name:"Consommables médicaux", tag:"Forte marge, demande structurelle",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 8v8M8 12h8"/></svg>', name:"Consommables médicaux",
    items:[["Gants jetables","Latex, nitrile, vinyle"],["Masques chirurgicaux","3 plis, FFP2"],["Blouses & charlottes","Protection non tissée"]]},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>', name:"Événementiel", tag:"Pics Gamou, Magal, Korité, Tabaski",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>', name:"Événementiel",
    items:[["Kits vaisselle","Mariages, baptêmes, cérémonies"],["Nappes jetables","Plastique, papier, intissé"],["Serviettes de table","Formats et coloris variés"]]},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M11 21C6 21 4 17 4 12c5 0 8 2 8 7M12 19c0-7 3-10 8-11 0 6-3 10-8 11z"/></svg>', name:"Écologique", tag:"Conforme à la loi anti-plastique",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M11 21C6 21 4 17 4 12c5 0 8 2 8 7M12 19c0-7 3-10 8-11 0 6-3 10-8 11z"/></svg>', name:"Écologique",
    items:[["Assiettes fibre de canne","Biodégradables, compostables"],["Couverts bambou","Alternative naturelle"],["Gobelets PLA / kraft","Biodégradables"],["Emballages kraft","Sacs, boîtes, papier alimentaire"]]},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg>', name:"Consommables informatiques", tag:"Pour bureaux et administrations",
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg>', name:"Consommables informatiques",
    items:[["Cartouches & toners","Principales marques"],["Supports & câbles","Stockage, connectique"]]},
-  {emoji:"", name:"Matériel & mobilier de bureau", tag:"Équiper vos espaces de travail",
+  {emoji:"", name:"Matériel & mobilier de bureau",
    items:[["Fournitures de bureau","Papeterie, classement"],["Mobilier","Chaises, tables, rangements"]]},
 ];
 
 const SERVICES = [
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="1.5" y="6" width="13" height="10" rx="1.5"/><path d="M14.5 9h3.8l3.2 3.2V16h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>', t:"Livraison 48 h sur Dakar", d:"Tournées à jour fixe par zone. Vous savez quand DISTRIVIA passe."},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', t:"Disponibilité en temps réel", d:"Le stock affiché au catalogue est celui de l'entrepôt, mis à jour à chaque livraison."},
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M3 12l8.6-8.6a2 2 0 0 1 1.4-.6H20a1 1 0 0 1 1 1v7a2 2 0 0 1-.6 1.4L11.8 21a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8z"/><circle cx="16.5" cy="7.5" r="1.4"/></svg>', t:"Prix de gros affichés", d:"Prix carton, palette et contrat — transparents, sans marchandage."},
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M3 12l8.6-8.6a2 2 0 0 1 1.4-.6H20a1 1 0 0 1 1 1v7a2 2 0 0 1-.6 1.4L11.8 21a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8z"/><circle cx="16.5" cy="7.5" r="1.4"/></svg>', t:"Prix de gros affichés", d:"Prix au carton, à la palette et sur contrat, sans marchandage."},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 2.5h12V21l-2.5-1.6L13 21l-2.5-1.6L8 21l-2.5-1.6L6 21z" fill="none"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg>', t:"Reçu à chaque paiement", d:"Chaque versement à la caisse donne un reçu, retrouvé ensuite dans votre espace client."},
 ];
 
@@ -1249,6 +1405,27 @@ let modalContent = null;
 let lang = (function(){ try{ return localStorage.getItem("distrivia-lang")||"fr"; }catch(e){ return "fr"; } })();
 const LANGS = { fr:"Français", en:"English", zh:"中文", es:"Español" };
 const I18N = {
+  auth_is_client:{fr:"Vous êtes client ? Accédez à votre espace",en:"Are you a client? Go to your area",zh:"您是客户？进入专区",es:"¿Es cliente? Acceda a su área"},
+  auth_is_sup:{fr:"Vous êtes fournisseur ? Accédez à votre espace",en:"Are you a supplier? Go to your area",zh:"您是供应商？进入专区",es:"¿Es proveedor? Acceda a su área"},
+  auth_b3:{fr:"Vos devis et vos échanges avec notre équipe",en:"Your quotes and messages with our team",zh:"您的报价及与我们团队的沟通",es:"Sus presupuestos y mensajes con nuestro equipo"},
+  auth_b2:{fr:"Vos tarifs, factures et paiements",en:"Your prices, invoices and payments",zh:"您的价格、发票和付款",es:"Sus precios, facturas y pagos"},
+  auth_b1:{fr:"Vos commandes et leur avancement",en:"Your orders and their progress",zh:"您的订单及进度",es:"Sus pedidos y su avance"},
+  auth_cart_d:{fr:"Connectez-vous ou créez un compte pour l'envoyer. Rien n'est perdu.",en:"Sign in or create an account to send it. Nothing is lost.",zh:"登录或创建账户即可提交，商品不会丢失。",es:"Inicie sesión o cree una cuenta para enviarlo. No se pierde nada."},
+  auth_cart_t:{fr:"Votre panier vous attend",en:"Your cart is waiting",zh:"您的购物车已保留",es:"Su carrito le espera"},
+  auth_t_sup:{fr:"Votre espace fournisseur",en:"Your supplier area",zh:"您的供应商专区",es:"Su área de proveedor"},
+  auth_t_client:{fr:"Votre espace client",en:"Your client area",zh:"您的客户专区",es:"Su área de cliente"},
+  track_open2:{fr:"Scannez le QR code de votre bon de commande, ou connectez-vous pour voir toutes vos commandes et leur avancement.",en:"Scan the QR code on your order slip, or sign in to see all your orders and their progress.",zh:"扫描订单上的二维码，或登录查看所有订单及进度。",es:"Escanee el código QR de su pedido o inicie sesión para ver todos sus pedidos y su avance."},
+  track_open:{fr:"Suivre une commande",en:"Track an order",zh:"跟踪订单",es:"Seguir un pedido"},
+  art_note:{fr:"Illustration du type de produit, en attendant la photo.",en:"Illustration of the product type until the photo is available.",zh:"产品类型示意图，照片稍后提供。",es:"Ilustración del tipo de producto, a la espera de la foto."},
+  cart_removed:{fr:"Article retiré du panier",en:"Item removed from cart",zh:"已从购物车移除",es:"Artículo retirado del carrito"},
+  nav_cart:{fr:"Panier",en:"Cart",zh:"购物车",es:"Carrito"},
+  sup_band_d:{fr:"Présentez votre entreprise, répondez à nos demandes et envoyez vos cotations.",en:"Introduce your company, answer our requests and send your quotes.",zh:"介绍您的公司，回应我们的需求并发送报价。",es:"Presente su empresa, responda a nuestras solicitudes y envíe sus cotizaciones."},
+  sup_band_t:{fr:"Vous êtes fournisseur ?",en:"Are you a supplier?",zh:"您是供应商吗？",es:"¿Es usted proveedor?"},
+  n_product:{fr:"1 produit",en:"1 product",zh:"1 种产品",es:"1 producto"},
+  n_products:{fr:"{n} produits",en:"{n} products",zh:"{n} 种产品",es:"{n} productos"},
+  home_pick:{fr:"Un aperçu du catalogue",en:"A look at the catalog",zh:"目录精选",es:"Un vistazo al catálogo"},
+  home_promos:{fr:"Promotions en cours",en:"Current deals",zh:"当前促销",es:"Ofertas actuales"},
+  ct_mail:{fr:"Envoyer par email",en:"Send by email",zh:"通过邮件发送",es:"Enviar por correo"},
   // Navigation
   nav_home:{fr:"Accueil",en:"Home",zh:"首页",es:"Inicio"},
   nav_catalog:{fr:"Catalogue",en:"Catalog",zh:"产品目录",es:"Catálogo"},
@@ -1277,7 +1454,7 @@ const I18N = {
   sort_az:{fr:"Nom A → Z",en:"Name A → Z",zh:"名称 A → Z",es:"Nombre A → Z"},
   sort_results:{fr:"Résultats",en:"Results",zh:"结果",es:"Resultados"},
   sugg_title:{fr:"Complétez votre commande",en:"Complete your order",zh:"搭配购买",es:"Complete su pedido"},
-  sugg_hint:{fr:"Souvent commandés avec les articles de votre panier",en:"Often ordered with the items in your cart",zh:"常与您购物车中的商品一起订购",es:"A menudo pedidos con los artículos de su carrito"},
+  sugg_hint:{fr:"Dans les mêmes familles que votre panier",en:"From the same families as your cart",zh:"与购物车商品同系列",es:"De las mismas familias que su carrito"},
   cat_eyebrow:{fr:"Catalogue",en:"Catalog",zh:"产品目录",es:"Catálogo"},
   cat_title:{fr:"Nos produits",en:"Our products",zh:"我们的产品",es:"Nuestros productos"},
   cat_lead_live:{fr:"Catalogue à jour en temps réel.",en:"Catalog updated in real time.",zh:"目录实时更新。",es:"Catálogo actualizado en tiempo real."},
@@ -1285,7 +1462,7 @@ const I18N = {
   cat_lead2:{fr:"Connectez-vous pour commander en quelques clics.",en:"Sign in to order in a few clicks.",zh:"登录即可轻松下单。",es:"Inicie sesión para pedir en pocos clics."},
   cat_search:{fr:"Rechercher un produit…",en:"Search a product…",zh:"搜索产品…",es:"Buscar un producto…"},
   cat_all:{fr:"Tous",en:"All",zh:"全部",es:"Todos"},
-  cat_order_btn:{fr:"Commander",en:"Order",zh:"下单",es:"Pedir"},
+  cat_order_btn:{fr:"Ajouter",en:"Add",zh:"加入",es:"Añadir"},
   cat_unavailable:{fr:"Indisponible",en:"Out of stock",zh:"缺货",es:"No disponible"},
   cat_rupture:{fr:"Rupture",en:"Sold out",zh:"售罄",es:"Agotado"},
   cat_price_demand:{fr:"Prix sur demande",en:"Price on request",zh:"价格面议",es:"Precio a consultar"},
@@ -1422,14 +1599,14 @@ const I18N = {
   // Accueil (hero + sections)
   hero_title_a:{fr:"Vos consommables livrés en",en:"Your supplies delivered in",zh:"您的耗材送达仅需",es:"Sus consumibles entregados en"},
   hero_title_b:{fr:"sur Dakar.",en:"across Dakar.",zh:"达喀尔范围内。",es:"en Dakar."},
-  hero_sub:{fr:"Emballages, vaisselle jetable, hygiène, médical, événementiel, écologique, bureautique — en gros et demi-gros, pour les professionnels comme pour les particuliers.",en:"Packaging, disposable tableware, hygiene, medical, events, eco-friendly, office supplies — wholesale and semi-wholesale, for businesses and individuals.",zh:"包装、一次性餐具、卫生、医疗、活动、环保、办公用品——批发及半批发，面向企业和个人。",es:"Embalajes, vajilla desechable, higiene, médico, eventos, ecológico, oficina — al por mayor y semimayor, para profesionales y particulares."},
+  hero_sub:{fr:"Emballages, hygiène, médical, réception et bureau, en gros et demi-gros. Prix affichés, stock à jour.",en:"Packaging, hygiene, medical, events and office supplies, wholesale and semi-wholesale. Prices shown, stock up to date.",zh:"包装、卫生、医疗、宴会和办公用品，批发与半批发。价格公开，库存实时更新。",es:"Envases, higiene, material médico, eventos y oficina, al por mayor y semimayor. Precios visibles, stock al día."},
   hero_cta1:{fr:"Commander maintenant",en:"Order now",zh:"立即下单",es:"Pedir ahora"},
   hero_cta2:{fr:"Voir le catalogue",en:"View catalog",zh:"查看目录",es:"Ver catálogo"},
   hero_band1:{fr:"FAMILLES DE PRODUITS",en:"PRODUCT FAMILIES",zh:"产品系列",es:"FAMILIAS DE PRODUCTOS"},
   hero_band2:{fr:"DÉLAI DE LIVRAISON",en:"DELIVERY TIME",zh:"配送时间",es:"PLAZO DE ENTREGA"},
   hero_band3:{fr:"PRODUITS AU CATALOGUE",en:"PRODUCTS IN CATALOG",zh:"目录产品",es:"PRODUCTOS EN CATÁLOGO"},
   why_eyebrow:{fr:"Pourquoi DISTRIVIA",en:"Why DISTRIVIA",zh:"为何选择 DISTRIVIA",es:"Por qué DISTRIVIA"},
-  why_title:{fr:"Un seul fournisseur, tout votre approvisionnement",en:"One supplier, all your sourcing",zh:"一个供应商，满足全部采购",es:"Un solo proveedor, todo su abastecimiento"},
+  why_title:{fr:"Ce que vous pouvez attendre de nous",en:"What you can expect from us",zh:"您可以期待的服务",es:"Lo que puede esperar de nosotros"},
   why_lead:{fr:"Nous combinons prix de gros, stock permanent, livraison fiable et conformité réglementaire — ce qu'aucun acteur du marché ne réunit aujourd'hui.",en:"We combine wholesale prices, permanent stock, reliable delivery and regulatory compliance — something no other player offers today.",zh:"我们结合批发价格、常备库存、可靠配送和合规保障——这是目前市场上独一无二的。",es:"Combinamos precios de mayorista, stock permanente, entrega fiable y conformidad normativa — algo que ningún actor del mercado reúne hoy."},
   spaces_eyebrow:{fr:"Deux espaces dédiés",en:"Two dedicated areas",zh:"两个专属空间",es:"Dos espacios dedicados"},
   spaces_title:{fr:"Clients et fournisseurs, chacun chez soi",en:"Clients and suppliers, each their own space",zh:"客户与供应商，各有专区",es:"Clientes y proveedores, cada uno en su espacio"},
@@ -1440,7 +1617,7 @@ const I18N = {
   space_sup_d:{fr:"Référencez votre entreprise, répondez à nos appels d'offres, envoyez vos cotations et suivez vos commandes d'achat avec DISTRIVIA.",en:"List your company, respond to our tenders, send quotes and track your purchase orders with DISTRIVIA.",zh:"登记您的公司、响应招标、发送报价并跟踪与 DISTRIVIA 的采购订单。",es:"Registre su empresa, responda a nuestras licitaciones, envíe cotizaciones y siga sus órdenes de compra con DISTRIVIA."},
   space_sup_btn:{fr:"Accéder à l'espace fournisseur",en:"Go to supplier area",zh:"进入供应商专区",es:"Ir al área proveedor"},
   fam_eyebrow:{fr:"Le catalogue",en:"The catalog",zh:"产品目录",es:"El catálogo"},
-  fam_title:{fr:"Sept familles pour toutes vos occasions",en:"Seven families for every occasion",zh:"七大系列，满足各种需求",es:"Siete familias para todas sus ocasiones"},
+  fam_title:{fr:"Nos familles de produits",en:"Our product families",zh:"我们的产品系列",es:"Nuestras familias de productos"},
   fam_see_all:{fr:"Voir tout le catalogue",en:"See full catalog",zh:"查看完整目录",es:"Ver todo el catálogo"},
   // Services
   svc_eyebrow:{fr:"Nos services",en:"Our services",zh:"我们的服务",es:"Nuestros servicios"},
@@ -1454,11 +1631,11 @@ const I18N = {
   svc3_t:{fr:"Rendez-vous commercial",en:"Sales appointment",zh:"商务预约",es:"Cita comercial"},
   svc3_d:{fr:"Planifiez une visite de notre équipe ou un passage à l'entrepôt depuis votre espace client.",en:"Schedule a visit from our team or a stop at the warehouse from your client area.",zh:"在客户专区预约我们团队拜访或到仓库参观。",es:"Programe una visita de nuestro equipo o una visita al almacén desde su área cliente."},
   svc4_t:{fr:"Contrats grands comptes",en:"Key account contracts",zh:"大客户合同",es:"Contratos grandes cuentas"},
-  svc4_d:{fr:"Hôtels, cliniques, chaînes de restauration : conditions annuelles, prix négociés, conformité garantie.",en:"Hotels, clinics, restaurant chains: annual terms, negotiated prices, guaranteed compliance.",zh:"酒店、诊所、连锁餐饮：年度条款、议定价格、合规保障。",es:"Hoteles, clínicas, cadenas de restauración: condiciones anuales, precios negociados, conformidad garantizada."},
+  svc4_d:{fr:"Hôtels, cliniques, chaînes de restauration : conditions annuelles et prix négociés.",en:"Hotels, clinics, restaurant chains: annual terms and negotiated prices.",zh:"酒店、诊所、连锁餐饮：年度条款与议定价格。",es:"Hoteles, clínicas, cadenas de restauración: condiciones anuales y precios negociados."},
   svc5_t:{fr:"Support & messagerie",en:"Support & messaging",zh:"支持与消息",es:"Soporte y mensajería"},
   svc5_d:{fr:"Une question, un souci ? Discutez en direct avec notre équipe depuis votre espace, comme sur WhatsApp.",en:"A question, an issue? Chat live with our team from your area, like on WhatsApp.",zh:"有疑问或问题？在专区内与团队实时聊天，就像 WhatsApp。",es:"¿Una pregunta, un problema? Chatee en directo con nuestro equipo desde su área, como en WhatsApp."},
   svc6_t:{fr:"Gamme écologique",en:"Eco-friendly range",zh:"环保系列",es:"Gama ecológica"},
-  svc6_d:{fr:"Alternatives biodégradables conformes à la loi 2020-04 : fibre de canne, PLA, bambou, kraft.",en:"Biodegradable alternatives compliant with law 2020-04: cane fiber, PLA, bamboo, kraft.",zh:"符合 2020-04 法规的可降解替代品：蔗渣纤维、PLA、竹子、牛皮纸。",es:"Alternativas biodegradables conformes a la ley 2020-04: fibra de caña, PLA, bambú, kraft."},
+  svc6_d:{fr:"Vaisselle en canne à sucre, couverts en bambou, emballages en kraft.",en:"Sugarcane tableware, bamboo cutlery, kraft packaging.",zh:"甘蔗渣餐具、竹制餐具、牛皮纸包装。",es:"Vajilla de caña de azúcar, cubiertos de bambú, envases de kraft."},
   // Contact
   ct_eyebrow:{fr:"Contact",en:"Contact",zh:"联系",es:"Contacto"},
   ct_title:{fr:"Parlons de votre approvisionnement",en:"Let's talk about your sourcing",zh:"聊聊您的采购需求",es:"Hablemos de su abastecimiento"},
@@ -1467,7 +1644,7 @@ const I18N = {
   ct_contact:{fr:"Téléphone ou email",en:"Phone or email",zh:"电话或邮箱",es:"Teléfono o correo"},
   ct_msg:{fr:"Message",en:"Message",zh:"留言",es:"Mensaje"},
   ct_msg_ph:{fr:"Votre besoin, vos volumes, votre zone…",en:"Your need, volumes, area…",zh:"您的需求、用量、地区…",es:"Su necesidad, volúmenes, zona…"},
-  ct_send:{fr:"Envoyer le message",en:"Send message",zh:"发送留言",es:"Enviar mensaje"},
+  ct_send:{fr:"Envoyer sur WhatsApp",en:"Send on WhatsApp",zh:"通过 WhatsApp 发送",es:"Enviar por WhatsApp"},
   ct_whatsapp:{fr:"WhatsApp direct",en:"Direct WhatsApp",zh:"直接 WhatsApp",es:"WhatsApp directo"},
   ct_phone_t:{fr:"Téléphone & WhatsApp",en:"Phone & WhatsApp",zh:"电话与 WhatsApp",es:"Teléfono y WhatsApp"},
   ct_email_t:{fr:"Email",en:"Email",zh:"邮箱",es:"Correo"},
@@ -1475,7 +1652,7 @@ const I18N = {
   ct_hours_t:{fr:"Horaires",en:"Hours",zh:"营业时间",es:"Horario"},
   ct_hours_v:{fr:"Lundi – Samedi : 8h – 19h · Livraison 48 h sur Dakar",en:"Monday – Saturday: 8am – 7pm · 48 h delivery in Dakar",zh:"周一至周六：8:00–19:00 · 达喀尔48小时配送",es:"Lunes – Sábado: 8h – 19h · Entrega 48 h en Dakar"},
   ct_fill_all:{fr:"Merci de remplir tous les champs.",en:"Please fill in all fields.",zh:"请填写所有字段。",es:"Complete todos los campos."},
-  ct_sent:{fr:"Message envoyé. Nous vous recontactons sous 24 h ouvrées.",en:"Message sent. We'll get back to you within 24 business hours.",zh:"留言已发送。我们将在24个工作小时内回复。",es:"Mensaje enviado. Le responderemos en 24 h hábiles."},
+  ct_sent:{fr:"Votre message est prêt : il reste à l'envoyer depuis la fenêtre qui vient de s'ouvrir.",en:"Your message is ready: just send it from the window that opened.",zh:"您的留言已准备好，请在刚打开的窗口中发送。",es:"Su mensaje está listo: solo falta enviarlo desde la ventana que se abrió."},
   // Footer
   ft_tagline:{fr:"Le premier réseau de distribution de consommables jetables et durables au Sénégal.",en:"Senegal's leading network for disposable and sustainable supplies.",zh:"塞内加尔领先的一次性及可持续耗材分销网络。",es:"La primera red de distribución de consumibles desechables y sostenibles de Senegal."},
   ft_nav:{fr:"NAVIGATION",en:"NAVIGATION",zh:"导航",es:"NAVEGACIÓN"},
@@ -1778,11 +1955,11 @@ function annIcon(t){ return {promo:"",info:"",alert:"",event:""}[t]||""; }
 function annLabel(t){ return {promo:"Promotion",info:"Information",alert:"Alerte",event:"Événement"}[t]||"Annonce"; }
 function announcementsHTML(){
   if(!announcements.length) return "";
-  return `<section style="padding:30px 0 0"><div class="wrap">
-    <div class="eyebrow">Les actualités DISTRIVIA</div>
-    <div class="grid g2" style="margin-top:14px">
+  return `<section class="anns"><div class="wrap">
+    <h2 class="title">Les actualités DISTRIVIA</h2>
+    <div class="grid g2">
       ${announcements.map(a=>{ const col=annColor(a.color); return `
-      <div style="border-radius:14px;overflow:hidden;box-shadow:var(--ombre);background:#fff">
+      <div class="ann">
         <div style="background:${col};color:#fff;padding:14px 18px">
           <div style="font-size:11px;letter-spacing:1px;opacity:.85;text-transform:uppercase">${annIcon(a.type)} ${annLabel(a.type)}</div>
           <div style="font-size:19px;font-weight:800;margin-top:3px">${esc(a.title)}</div>
@@ -1854,52 +2031,47 @@ function renderMobileP(vfn){
 function mpLogo(){ return `<svg width="30" height="30" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A4A"/><text x="32" y="44" font-family="Arial" font-size="34" font-weight="bold" fill="#F5F1E8" text-anchor="middle">D</text><rect x="20" y="49" width="24" height="4" rx="2" fill="#AD4F1D"/></svg>`; }
 function mpBackIco(){ return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`; }
 function vMobileHomeP(){
-  const logged=session;
-  const ic=(p)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  const ics=(p)=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-  const tiles=[
-    ["catalog", t("nav_catalog"), '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', "c-terra"],
-    [logged?session.kind:"client-auth", logged?t("nav_myspace"):t("nav_client"), '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', "c-bleu"],
-    ["track", t("track_eyebrow"), '<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 7h11v10M14 9h4l3 3.5V17h-2"/>', "c-vert"],
-    ["services", t("nav_services"), '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>', "c-jaune"],
-    [logged?"":"supplier-auth", t("nav_supplier"), '<path d="M3 21V8l4-5h10l4 5v13zM3 8h18M12 3v5"/><path d="M8 13h8M8 17h5"/>', "c-rouge"],
-    ["contact", t("nav_contact"), '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>', "c-vert"],
-  ].filter(x=>x[0]!=="");
+  const row=(go,ico,label)=>`<button onclick="${go}">${ckI(ico,19)}<span>${label}</span></button>`;
+  const wa=String(COMPANY.whatsapp||"").replace(/\D/g,"");
   return `
   <div class="mp-hero">
-    <div class="mp-hi">${esc(COMPANY.name||"DISTRIVIA")}</div>
-    <div class="mp-sub">${esc(COMPANY.slogan||t("hero_sub")||"Fournitures professionnelles livrées vite à Dakar")}</div>
-    <button class="mp-cta" onclick="go('catalog')">${t("hero_cta2")}</button>
+    <h1 class="mp-hi">${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
+    <div class="mp-search">${srBoxHTML()}</div>
+    ${heroSceneHTML()}
   </div>
-  <div class="mp-search">${srBoxHTML()}</div>
-  <div class="mp-badges">
-    <div class="mp-badge">${ics('<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 7h11v10M14 9h4l3 3.5V17h-2"/>')} ${t("svc1_t")||"Livraison rapide"}</div>
-    <div class="mp-badge">${ics('<path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>')} ${t("tier_title")||"Tarifs de gros"}</div>
-    <div class="mp-badge">${ics('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')} WhatsApp</div>
-  </div>
-  <div class="mp-grid">
-    ${tiles.map(tl=>`<button class="mp-tile ${tl[3]}" onclick="go('${tl[0]}')"><span class="mp-tile-ic">${ic(tl[2])}</span><span class="mp-tile-lab">${esc(tl[1])}</span></button>`).join("")}
-  </div>
-  ${logged?`<div class="mp-welcome">${t("nav_myspace")} — <b>${esc(session.name||session.email||"")}</b> · <a onclick="logout()" style="cursor:pointer">${t("nav_logout")}</a></div>`:""}`;
+  <div id="ann-box">${announcementsHTML()}</div>
+  <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
+  ${homeRowsHTML()}
+  <section class="mp-links"><div class="wrap">
+    ${row(session&&session.kind==="client"?"acctTab='orders';go('client')":"go('track')","truck",t("track_open"))}
+    ${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${ckI("chat",19)}<span>WhatsApp</span></a>`:""}
+    ${row("go('contact')","chat",t("nav_contact"))}${row("go('services')","store",t("nav_services"))}
+    ${session?"":row("go('supplier-auth')","pkg",t("nav_supplier"))}
+  </div></section>
+  ${session?`<div class="mp-welcome">${t("nav_myspace")} : <b>${esc(session.name||session.email||"")}</b> · <a onclick="logout()" style="cursor:pointer">${t("nav_logout")}</a></div>`:""}`;
 }
 // Barre d'onglets mobile (style app) — visible uniquement sur téléphone via CSS
 function mobileTabBar(){
-  const spaceView = session ? session.kind : "client-auth";
-  const spaceActive = (view==="client"||view==="supplier"||view==="client-auth"||view==="supplier-auth");
-  const ic=(p)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  if(session&&session.kind==="client") cartAdopt();
+  const spaceView = session ? session.kind : "client-auth", n=cartCount();
+  const inCart = view==="client" && acctTab==="new", spaceActive = !inCart && /^(client|supplier)/.test(view);
+  const ic=(p)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const space=session&&session.kind==="client"?"if(acctTab==='new')acctTab='home';go('client')":`go('${spaceView}')`;
   const tabs=[
-    ["home","Accueil",'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>', view==="home"],
-    ["catalog","Catalogue",'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', view==="catalog"||view==="product"],
-    [spaceView,(session?"Mon espace":"Connexion"),'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', spaceActive],
-    ["contact","Contact",'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', view==="contact"],
+    ["go('home')",t("nav_home"),'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>', view==="home"],
+    ["go('catalog')",t("nav_catalog"),'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', view==="catalog"||view==="product"],
+    ...(session&&session.kind==="supplier" ? [["go('contact')",t("nav_contact"),CK_ICO.chat, view==="contact"]] : [["openCart()",t("nav_cart"),CK_ICO.cart, inCart, `<em data-cartn="n" ${n?"":"hidden"}>${n}</em>`]]),
+    [space,t("nav_myspace"),'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', spaceActive],
   ];
-  return `<nav class="m-tabbar">${tabs.map(t=>`<button class="${t[3]?'active':''}" onclick="go('${t[0]}')">${ic(t[2])}<i>${t[1]}</i></button>`).join("")}</nav>`;
+  return `<nav class="m-tabbar">${tabs.map(x=>`<button class="${x[3]?'active':''}" onclick="${x[0]}">${ic(x[2])}${x[4]||""}<i>${x[1]}</i></button>`).join("")}</nav>`;
 }
-
 let trackOrder = null;     // commande chargée via QR (?cmd=)
 let trackLoading = false;
 function vTrack(){
   if(trackLoading) return `<section><div class="wrap"><div class="card" style="text-align:center;padding:40px"><p class="muted">${t("track_loading")}</p></div></div></section>`;
+  if(!trackOrder && !new URLSearchParams(location.search).get("cmd")) return `<section><div class="wrap"><div class="card empty">
+    <h2 class="title">${t("track_open")}</h2><p>${t("track_open2")}</p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="${session&&session.kind==="client"?"acctTab='orders';go('client')":"go('client-auth')"}">${session?t("tab_orders"):t("nav_client")}</button></div></div></div></section>`;
   if(!trackOrder) return `<section><div class="wrap"><div class="card" style="text-align:center;padding:40px">
     <h2 style="color:var(--bleu)">${t("track_notfound")}</h2>
     <p class="muted">${t("track_notfound2")}</p>
@@ -1947,26 +2119,25 @@ async function loadTrackOrder(num){
 }
 
 function header(){
-  const logged = session;
+  if(session&&session.kind==="client") cartAdopt();
+  const n=cartCount(), link=(v,label,on)=>`<button onclick="go('${v}')" class="${on?"active":""}">${label}</button>`;
   return `<header>
     ${!CONFIGURED?`<div class="cfgbanner">Mode démonstration — les données restent sur cet appareil. Collez vos clés Firebase pour la liaison temps réel avec DISTRIVIA Gestion.</div>`:""}
     <div class="topbar">
       <div class="brand" style="cursor:pointer" onclick="go('home')">${COMPANY.logo?`<img src="${COMPANY.logo}" alt="${esc(COMPANY.name)}" style="height:38px;width:auto;max-width:140px;object-fit:contain">`:`<div class="wordmark">${esc(COMPANY.name||"DISTRIVIA")}</div><div class="bar"></div><div class="sub">${esc(COMPANY.tagline||"DISTRIBUTION GROUP")}</div>`}</div>
       <button class="navtoggle" onclick="document.querySelector('.navlinks').classList.toggle('open')" aria-label="Menu">&#9776;</button>
       <div class="navlinks" onclick="if(event.target.tagName==='BUTTON')document.querySelector('.navlinks').classList.remove('open')">
-        <button onclick="go('home')" class="${view==='home'?'active':''}">${t("nav_home")}</button>
-        <button onclick="go('catalog')" class="${view==='catalog'||view==='product'?'active':''}">${t("nav_catalog")}</button>
-        <button onclick="go('services')" class="${view==='services'?'active':''}">${t("nav_services")}</button>
-        <button onclick="go('contact')" class="${view==='contact'?'active':''}">${t("nav_contact")}</button>
-        ${logged
-          ? `<button class="cta" onclick="go('${session.kind}')">${t("nav_myspace")}</button><button onclick="logout()">${t("nav_logout")}</button>`
-          : `<button onclick="go('client-auth')">${t("nav_client")}</button><button class="cta" onclick="go('supplier-auth')">${t("nav_supplier")}</button>`}
+        ${link("home",t("nav_home"),view==="home")}${link("catalog",t("nav_catalog"),view==="catalog"||view==="product")}${link("services",t("nav_services"),view==="services")}${link("contact",t("nav_contact"),view==="contact")}
+        <span class="nav-sep"></span>
+        ${session
+          ? `${link(session.kind,t("nav_myspace"),view===session.kind)}<button onclick="logout()">${t("nav_logout")}</button>`
+          : link("client-auth",t("nav_client"),/-auth$/.test(view))}
+        ${session&&session.kind==="supplier"?"":`<button class="cta" id="ck-hdr-btn" onclick="openCart()" ${n?"":'hidden style="display:none"'}>${ckI("cart",16)}<span>${t("nav_cart")}</span> <span data-cartn="p">(${n})</span></button>`}
         ${themeBtn("themebtn")}<select class="langsel" onchange="setLang(this.value)" title="Langue / Language">${Object.entries(LANGS).map(([code,label])=>`<option value="${code}" ${lang===code?"selected":""}>${label}</option>`).join("")}</select>
       </div>
     </div>
   </header>`;
 }
-
 /* ===== Thème clair / sombre (A-16) ===== */
 const THEME_LABELS = { auto:"Thème : automatique", dark:"Thème : sombre", light:"Thème : clair" };
 function themeMode(){ try{ return localStorage.getItem("distrivia-theme")||"auto"; }catch(e){ return "auto"; } }
@@ -1988,7 +2159,7 @@ function footer(){
     <div class="cols">
       <div>${COMPANY.logo?`<img src="${COMPANY.logo}" style="height:34px;width:auto;max-width:130px;object-fit:contain;filter:brightness(0) invert(1)">`:`<div class="wordmark" style="font-size:18px">${esc(COMPANY.name||"DISTRIVIA")}</div><div class="bar"></div>`}
         <p style="margin-top:10px">${esc(COMPANY.slogan||t("ft_tagline"))}</p></div>
-      <div><h4>${t("ft_nav")}</h4><a onclick="go('catalog')">${t("nav_catalog")}</a><a onclick="go('services')">${t("nav_services")}</a><a onclick="go('client-auth')">${t("nav_client")}</a><a onclick="go('supplier-auth')">${t("nav_supplier")}</a></div>
+      <div><h4>${t("ft_nav")}</h4><a onclick="go('catalog')">${t("nav_catalog")}</a><a onclick="go('services')">${t("nav_services")}</a><a onclick="go('track')">${t("track_open")}</a><a onclick="go('client-auth')">${t("nav_client")}</a><a onclick="go('supplier-auth')">${t("nav_supplier")}</a></div>
       <div><h4>${t("ft_contact")}</h4>${COMPANY.phone1?`<p>${esc(COMPANY.phone1)}</p>`:""}<p>${esc(COMPANY.email||"")}</p><p>${esc(COMPANY.address||"")}</p></div>
       <div><h4>${t("ft_hours")}</h4>${COMPANY.hours?`<p>${esc(COMPANY.hours)}</p>`:""}${COMPANY.hours2?`<p>${esc(COMPANY.hours2)}</p>`:""}${COMPANY.hours3?`<p>${esc(COMPANY.hours3)}</p>`:""}</div>
     </div>
@@ -1998,62 +2169,57 @@ function footer(){
 function shell(content){ return header()+content+footer(); }
 
 /* ---------- HOME ---------- */
+/* Scène du bandeau : cartons DISTRIVIA et produits du catalogue, posés sur la barre terracotta de la marque */
+function heroSceneHTML(){
+  const base=330;
+  const put=(k,x,w)=>`<svg x="${x}" y="${base-w*104/120}" width="${w}" height="${w}" viewBox="0 0 120 120">${ART.D[k]}</svg>`;
+  const crate=(x,y,w,h,plain)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" fill="#CFA271"/><rect x="${w*.76}" width="${w*.24}" height="${h}" fill="#AD7F4C"/><rect width="${w}" height="5" fill="#E3C49C"/><rect x="${w*.32}" width="${w*.12}" height="${h*.34}" fill="#E3C49C"/>
+    ${plain?"":`<g transform="translate(${w*.1} ${h*.56})"><text font-family="Montserrat,sans-serif" font-weight="700" font-size="${w*.075}" letter-spacing="${w*.016}" fill="#0F2A4A">DISTRIVIA</text><rect y="${w*.034}" width="${w*.2}" height="${w*.018}" fill="#AD4F1D"/></g>`}</g>`;
+  return `<svg class="scene" viewBox="0 0 640 380" aria-hidden="true" focusable="false">
+    ${crate(178,186,196,144,1)}${crate(378,206,172,124)}${crate(246,66,170,120)}
+    ${put("sac",20,196)}${put("savon",534,142)}${put("gobelet",128,142)}${put("papierwc",240,150)}${put("gobeletkraft",474,124)}
+    <svg x="418" y="112" width="110" height="110" viewBox="0 0 120 120">${ART.D.boite}</svg>
+    <svg x="284" y="-16" width="96" height="96" viewBox="0 0 120 120">${ART.D.bol}</svg>
+  </svg>`;
+}
+/* Familles réellement présentes au catalogue, avec leur nombre de produits */
+const FAM_ART={ a:"gobelet", b:"savon", c:"masque", d:"kit", e:"gobeletkraft", f:"toner" };
+function famTilesHTML(){
+  const m=new Map(); pdList().forEach(p=>{ const f=p.family||"Autres"; if(!m.has(f)) m.set(f,[]); m.get(f).push(p); });
+  return `<div class="fams">${[...m].map(([f,l])=>`<button class="fam ${artTint(f)}" data-srfam="${esc(f)}"><span><b>${esc(f)}</b><small>${l.length>1?t("n_products").replace("{n}",l.length):t("n_product")}</small></span>${ART.draw(FAM_ART[ART.tint(f)]||ART.kind(l[0].name))}</button>`).join("")}</div>`;
+}
+/* Sélection de l'accueil : promotions, puis des produits disponibles pris tour à tour dans chaque famille */
+function homeRowsHTML(){
+  const ok=catalogProducts.filter(p=>!(typeof p.stock==="number"&&p.stock<=0)); if(!ok.length) return "";
+  const deals=ok.filter(p=>p.promoPrice), promos=deals.length>3?deals.slice(0,4):[], by=new Map();   // moins de quatre promotions : en tête de l'aperçu, sans rangée à moitié vide
+  ok.forEach(p=>{ if(deals.includes(p)) return; const f=p.family||"Autres"; if(!by.has(f)) by.set(f,[]); by.get(f).push(p); });
+  const pick=promos.length?[]:deals.slice(); for(let i=0; pick.length<8 && i<8; i++) for(const l of by.values()) if(l[i] && pick.length<8) pick.push(l[i]);
+  const row=(title,l,more)=>l.length?`<section class="hrow"><div class="wrap"><div class="hrow-h"><h2 class="title">${title}</h2>${more}</div><div class="cat-grid">${l.map(p=>catCardHTML(p,p.family)).join("")}</div></div></section>`:"";
+  return row(t("home_promos"),promos,`<button class="more" onclick="srGo('','__promo__')">${t("sr_widen")}</button>`)
+    + row(t("home_pick"),pick,`<button class="more" onclick="srGo('')">${t("fam_see_all")}</button>`);
+}
+function whyHTML(){ return `<section class="why"><div class="wrap"><h2 class="title">${t("why_title")}</h2><div class="why-g">${SERVICES.map(s=>`<div><span class="ico">${s.emoji}</span><h3>${s.t}</h3><p>${s.d}</p></div>`).join("")}</div></div></section>`; }
+function supBandHTML(){ return session?"":`<section class="sup"><div class="wrap"><div><h2 class="title">${t("sup_band_t")}</h2><p>${t("sup_band_d")}</p></div><button class="btn ghost" onclick="go('supplier-auth')">${t("space_sup_btn")}</button></div></section>`; }
 function vHome(){
+  const nf=new Set(pdList().map(p=>p.family).filter(Boolean)).size;
   return `
   <div class="hero"><div class="wrap">
-    <h1>${t("hero_title_a")} <span class="acc">48 h</span> ${t("hero_title_b")}</h1>
-    <p>${t("hero_sub")}</p>
-    ${srBoxHTML()}
-    <div class="actions">
-      <button class="btn lg" onclick="go('client-auth')">${t("hero_cta1")}</button>
-      <button class="btn lg ghost" onclick="go('catalog')">${t("hero_cta2")}</button>
+    <div class="hero-t">
+      <h1>${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
+      <p>${t("hero_sub")}</p>
+      ${srBoxHTML()}
+      <div class="actions">
+        <button class="btn lg" onclick="srGo('')">${t("hero_cta2")}</button>
+        <button class="btn lg ghost" onclick="go('${session?session.kind:"client-auth"}')">${session?t("nav_myspace"):t("nav_client")}</button>
+      </div>
+      ${catalogProducts.length?`<div class="hero-n">${t("n_products").replace("{n}",catalogProducts.length)} · ${nf} ${t("hero_band1").toLowerCase()}</div>`:""}
     </div>
-    <div class="heroband">
-      <div class="it"><span class="n">${(catalogProducts&&catalogProducts.length)?new Set(catalogProducts.map(p=>p.family).filter(Boolean)).size:FAMILIES.length}</span><span class="l">${t("hero_band1")}</span></div>
-      <div class="it"><span class="n">48 h</span><span class="l">${t("hero_band2")}</span></div>
-      <div class="it"><span class="n">${(catalogProducts&&catalogProducts.length)||"—"}</span><span class="l">${t("hero_band3")}</span></div>
-    </div>
+    ${heroSceneHTML()}
   </div></div>
-
   <div id="ann-box">${announcementsHTML()}</div>
-
-  <section><div class="wrap">
-    <div class="eyebrow">${t("why_eyebrow")}</div>
-    <h2 class="title">${t("why_title")}</h2>
-    <p class="lead">${t("why_lead")}</p>
-    <div class="grid g4">
-      ${SERVICES.map(s=>`<div class="card"><div class="ico">${s.emoji}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("")}
-    </div>
-  </div></section>
-
-  <section style="background:#fff"><div class="wrap">
-    <div class="eyebrow">${t("spaces_eyebrow")}</div>
-    <h2 class="title">${t("spaces_title")}</h2>
-    <div class="grid g2" style="margin-top:24px">
-      <div class="card" style="background:var(--creme)">
-        <div class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 4H5l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.3L21 8H6"/></svg></div><h3>${t("space_client_t")}</h3>
-        <p style="margin-bottom:14px">${t("space_client_d")}</p>
-        <button class="btn" onclick="go('client-auth')">${t("space_client_btn")}</button>
-      </div>
-      <div class="card" style="background:var(--bleu); color:#fff">
-        <div class="ico" style="background:var(--bleu2)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M3 21V10l6 4V10l6 4V6l6 4v11z"/><path d="M2 21h20M7 17h.01M12 17h.01M17 17h.01"/></svg></div><h3 style="color:#fff">${t("space_sup_t")}</h3>
-        <p style="margin-bottom:14px; color:#C9D4E2">${t("space_sup_d")}</p>
-        <button class="btn b" onclick="go('supplier-auth')">${t("space_sup_btn")}</button>
-      </div>
-    </div>
-  </div></section>
-
-  
-<section><div class="wrap">
-    <div class="eyebrow">${t("fam_eyebrow")}</div>
-    <h2 class="title">${t("fam_title")}</h2>
-    <div class="grid g3" style="margin-top:24px">
-      ${FAMILIES.slice(0,6).map(f=>`<div class="fam"><div class="top"><span class="emoji">${f.emoji}</span><div><h3>${f.name}</h3><span class="tag">${f.tag}</span></div></div></div>`).join("")}
-    </div>
-    <div style="text-align:center; margin-top:28px"><button class="btn outline" onclick="go('catalog')">${t("fam_see_all")}</button></div>
-  </div></section>`;
+  <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
+  ${homeRowsHTML()}${whyHTML()}${supBandHTML()}`;
 }
-
 /* ---------- CATALOG ---------- */
 let catFilter = "__all__";
 let catSearch = "";
@@ -2175,23 +2341,124 @@ window.reorderFrom=reorderFrom;
 window.myPricesHTML=myPricesHTML;
 
 function catIcon(n){ const f=FAMILIES.find(f=>f.name===n); return f&&f.emoji ? f.emoji : '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'; }
-/* Carte produit : catalogue et « même famille » de la fiche. Photo et nom mènent à la fiche. */
+/* ============================================================
+   ILLUSTRATIONS PRODUITS
+   Un dessin par type de produit, choisi d'après le nom, tant que
+   Gestion ne publie pas de photo. Aucune image à télécharger.
+   Lumière venue de la gauche : le côté droit porte l'ombre.
+   ============================================================ */
+const ART = (function(){
+  const K="#CFA271",Kd="#AD7F4C",Kl="#E3C49C",C="#F6EFE2",Cd="#DFD1BB",W="#FFFFFF",Wd="#D5DDE6",N="#1D456F",Nd="#0F2A4A",T="#C4622D",Td="#96451A",G="#5F8F62",Gd="#3F6B46",S="#CBD3DB",Sd="#9BA7B4",B="#A9C5DF",Bd="#6E97BE";
+  const p=(d,f,x)=>`<path d="${d}" fill="${f}"${x||""}/>`, r=(x,y,w,h,f,q)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q||0}" fill="${f}"/>`,
+    e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`, l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cup=(a,b,band,bandd)=>p("M37 35H83L77 101Q60 106 43 101Z",a)+p("M67 35H83L77 101Q72 102.8 66 103.6Z",b)+(band?p("M39 55H81L78.8 81H41.3Z",band)+p("M67 55H81L78.8 81H66.8Z",bandd):"")+r(34,29,52,8,a,4)+r(66,29,20,8,b,4);
+  const bag=(a,b)=>l("M48 36V27Q48 18 60 18T72 27V36",b,3.5)+p("M34 35H86V103H34Z",a)+p("M70 35H86V103H70Z",b)+p("M34 35H86V41H34Z",Kl);
+  const roll=(x,y,w,h,a,b)=>r(x,y,w,h,a)+e(x+w/2,y+h,w/2,w/7,a)+p(`M${x+w*.66} ${y}H${x+w}V${y+h}Q${x+w} ${y+h+w/9} ${x+w*.66} ${y+h+w/7.6}Z`,b)+e(x+w/2,y,w/2,w/7,W)+e(x+w/2,y,w/6,w/20,Sd);
+  const box=(a,b,c)=>p("M60 34 98 48V88L60 104 22 88V48Z",a)+p("M60 62 98 48V88L60 104Z",b)+p("M60 34 98 48 60 62 22 48Z",c);
+  const pack=(a,b,lab)=>r(28,44,64,56,a,4)+p("M74 44H88Q92 44 92 48V96Q92 100 88 100H74Z",b)+(lab||"");
+  const glove=(a,b)=>p("M44 104V74L33 58Q30 52 35 50T44 54L48 60V30Q48 25 52 25T56 30V52V24Q56 19 60 19T64 24V52V27Q64 22 68 22T72 27V54V35Q72 31 76 31T80 35V72Q80 80 75 86V104Z",a)+p("M66 58 72 54V35Q72 31 76 31T80 35V72Q80 80 75 86V104H64Z",b)+r(42,96,35,8,b,3);
+  const fork=(x,a)=>p(`M${x-7} 24V44Q${x-7} 52 ${x-3} 54V100Q${x} 104 ${x+3} 100V54Q${x+7} 52 ${x+7} 44V24H${x+4}V42H${x+1.5}V24H${x-1.5}V42H${x-4}V24Z`,a);
+  const knife=(x,a)=>p(`M${x-4} 100Q${x} 104 ${x+3} 100V62H${x+6}V34Q${x+5} 24 ${x-4} 22Z`,a);
+  const spoon=(x,a,b)=>e(x,37,9,14,a)+e(x+1,37,5.5,9.5,b)+r(x-2.6,48,5.2,54,a,2.6);
+  const plate=(a,b,c)=>e(60,66,44,30,b)+e(60,62,44,30,a)+e(60,62,31,20,b)+e(60,64,29,18,c);
+  const flask=(a,b,cap,lab)=>r(52,20,16,12,cap,2)+p("M50 32H70Q82 36 82 50V98Q82 104 76 104H44Q38 104 38 98V50Q38 36 50 32Z",a)+p("M68 32H70Q82 36 82 50V98Q82 104 76 104H68Z",b)+r(38,60,44,26,lab,0);
+  const D={
+    gobelet:cup(C,Cd,T,Td), gobeletkraft:cup(K,Kd,G,Gd), gobeletclair:cup("#DCE9F4",B,"",""),
+    couvercle:e(60,80,40,13,Sd)+e(60,75,40,13,W)+p("M34 72 40 54H80L86 72Q60 86 34 72Z",W)+p("M68 54H80L86 72Q78 77 68 78.4Z",Wd)+e(60,54,20,6,Wd)+e(68,54,4,1.6,Nd),
+    assiette:plate(W,Wd,"#EEF2F6"), assiettekraft:plate(Kl,K,"#EBD3B2"),
+    barquette:p("M18 50H102L90 92H30Z",S)+p("M74 50H102L90 92H72Z",Sd)+l("M38 58 42 84M50 58 52 84M62 58V84M80 58 77 84",W,1.6)+r(14,43,92,9,S,3)+r(14,43,92,4,W,2),
+    barquetteclair:p("M20 54H100L90 94H30Z",B)+p("M74 54H100L90 94H72Z",Bd)+r(15,47,90,8,"#DCE9F4",3)+p("M24 47 30 34H90L96 47Z","#EAF2F9"),
+    boite:p("M24 52H96L88 100H32Z",K)+p("M70 52H96L88 100H68Z",Kd)+p("M24 52 34 32H86L96 52Z",Kl)+p("M44 32H76L72 46H48Z",K)+r(54,41,12,4,Kd,2),
+    bol:p("M20 50H100Q98 96 72 100H48Q22 96 20 50Z",W)+p("M70 50H100Q98 96 72 100H66Q70 74 70 50Z",Wd)+e(60,50,40,11,Wd)+e(60,51,35,8.5,T)+l("M44 50Q50 47 56 50T68 50T78 50","#E9A27C",2.4),
+    bolkraft:p("M20 50H100Q98 96 72 100H48Q22 96 20 50Z",Kl)+p("M70 50H100Q98 96 72 100H66Q70 74 70 50Z",K)+e(60,50,40,11,K)+e(60,51,35,8.5,"#F1E1C9"),
+    couverts:fork(43,Bd)+knife(60,N)+spoon(79,Bd,B), couvertsbois:fork(43,K)+knife(60,Kd)+spoon(79,K,Kl),
+    cuillere:`<g transform="rotate(28 60 60)">${spoon(50,Bd,B)}${spoon(72,N,Bd)}</g>`,
+    paille:`<g transform="rotate(14 60 60)">${[[38,W,T],[53,W,N],[68,W,G],[83,W,T]].map(([x,a,c])=>r(x-5,18,10,86,a,2)+[24,40,56,72,88].map(y=>p(`M${x-5} ${y+7}L${x+5} ${y}V${y+7}L${x-5} ${y+14}Z`,c)).join("")).join("")}</g>`,
+    paillebois:`<g transform="rotate(14 60 60)">${[38,53,68,83].map((x,i)=>r(x-5,18,10,86,i%2?K:Kl,2)+r(x+1,18,4,86,Kd,2)+r(x-5,46+i*6,10,2.4,Kd)).join("")}</g>`,
+    sac:bag(K,Kd), sacbrun:p("M36 28 42 24 48 28 54 24 60 28 66 24 72 28 78 24 84 28V104H36Z",K)+p("M70 25.4 72 28 78 24 84 28V104H70Z",Kd)+l("M42 40V94",Kl,2),
+    poubelle:roll(32,38,56,54,"#33465C","#1E2D3F")+r(32,56,56,18,T)+p("M69 56H88V74H69Z",Td)+p("M88 90 104 97 96 106 80 98Z","#33465C"),
+    papierwc:roll(24,40,50,48,W,Wd)+roll(56,54,44,40,W,Wd), essuie:roll(38,24,44,74,W,Wd)+l("M44 48H60M44 62H60M44 76H60",B,2.4),
+    jumbo:roll(24,42,72,46,W,Wd),
+    mouchoir:p("M46 50Q50 24 60 34Q72 18 74 50Z",W)+p("M60 34Q72 18 74 50H62Z",Wd)+r(22,50,76,48,N,4)+p("M74 50H94Q98 50 98 54V94Q98 98 94 98H74Z",Nd)+e(60,53,20,4,Nd)+r(32,68,32,5,B,2)+r(32,78,20,5,Bd,2),
+    lingette:pack("#DCEBF5",B,r(36,54,30,16,N,3)+r(42,60,18,4,W,2)+l("M42 84H64",Bd,3)),
+    savon:l("M60 24H76V30",Sd,5)+r(55,22,10,16,Sd,2)+p("M48 36H72Q84 40 84 54V98Q84 104 78 104H42Q36 104 36 98V54Q36 40 48 36Z","#BFD9C6")+p("M70 36H72Q84 40 84 54V98Q84 104 78 104H70Z","#8FB89B")+r(36,60,48,26,W)+p("M60 64Q68 74 60 81Q52 74 60 64Z",G),
+    alcool:flask(W,Wd,T,B)+p("M57 66H63V70H67V76H63V80H57V76H53V70H57Z",W),
+    gant:glove(Bd,N), gantclair:glove("#F3E8D2",Cd),
+    masque:l("M22 52Q6 62 22 80M98 52Q114 62 98 80",Sd,3)+p("M22 46Q60 34 98 46V82Q60 100 22 82Z",B)+p("M72 40.4Q86 42 98 46V82Q86 88 72 91Z",Bd)+l("M28 56Q60 48 92 56M28 66Q60 62 92 66M28 76Q60 80 92 76",W,2),
+    ffp2:l("M26 48Q60 10 94 48M26 82Q60 116 94 82",Sd,2.6)+p("M22 64Q26 38 60 32Q94 38 98 64Q94 90 60 96Q26 90 22 64Z",W)+p("M60 32Q94 38 98 64Q94 90 60 96Z",Wd)+r(48,38,24,5,Sd,2.5),
+    charlotte:p("M20 78Q18 34 60 32T100 78Z",B)+p("M70 33Q101 40 100 78H76Q80 52 70 33Z",Bd)+l("M36 74Q36 54 46 42M54 74V38M72 74Q76 54 70 40",W,1.8)+r(18,75,84,11,W,5.5)+r(74,75,28,11,Wd,5.5),
+    blouse:p("M44 24H76L98 40 90 60 82 55V104H38V55L30 60 22 40Z",B)+p("M66 24H76L98 40 90 60 82 55V104H66Z",Bd)+p("M50 24H70L60 38Z",N)+l("M60 42V100",W,2),
+    chaussure:p("M18 86V62Q18 52 30 52H48Q54 66 78 68T102 86V92H18Z",B)+p("M60 64.6Q68 67 78 68 102 70 102 86V92H60Z",Bd)+r(16,88,88,8,N,4)+r(18,50,32,7,W,3.5),
+    seringue:`<g transform="rotate(42 60 60)">${r(57.8,8,4.4,22,Sd)}${r(48,30,24,54,"#E4EEF7",3)}${r(48,48,24,36,B)}${r(64,30,8,54,Bd,3)}${l("M50 42H56M50 52H56M50 62H56M50 72H56",N,1.8)}${r(42,84,36,5,Sd,2)}${r(56,88,8,18,Sd)}${r(48,104,24,5,N,2.5)}</g>`,
+    kit:e(60,68,34,26,Wd)+e(60,65,34,26,W)+e(60,65,23,16,"#EEF2F6")+fork(16,T)+knife(101,T),
+    nappe:`<g transform="rotate(-14 60 60)">${r(14,46,92,30,T,3)}${r(14,64,92,12,Td,3)}${e(14,61,5,15,Kl)}${e(14,61,2,6,Kd)}</g>${p("M26 74 82 60 98 98 42 106Z","#D98A5F")}${l("M36 80 86 68M41 90 90 79",C,1.8)}`,
+    serviette:p("M24 66 66 48 100 64 58 86Z",W)+p("M24 66 58 86V96L24 76Z",Cd)+p("M58 86 100 64V74L58 96Z",Wd)+p("M30 52 68 36 98 50 58 70Z","#E9A27C")+p("M30 52 58 70V77L30 59Z",T)+p("M58 70 98 50V57L58 77Z",Td),
+    encre:r(32,34,56,62,N,5)+p("M70 34H83Q88 34 88 39V91Q88 96 83 96H70Z",Nd)+r(40,46,24,28,W,2)+p("M52 50Q60 61 52 67Q44 61 52 50Z",Nd)+r(44,96,18,7,Sd,2)+r(40,27,14,8,Sd,2),
+    toner:p("M18 58 32 44H102V72L90 84H18Z","#3A4B60")+p("M90 58 102 44V72L90 84Z","#1E2D3F")+r(18,58,72,26,"#52657B",3)+r(24,76,60,12,T,6)+r(30,63,28,6,W,2),
+    papier:p("M22 58 64 42 100 54 58 72Z",W)+p("M22 58 58 72V102L22 86Z","#E8EDF3")+p("M58 72 100 54V84L58 102Z",Wd)+p("M22 66 58 80V94L22 79Z",N)+p("M58 80 100 62V76L58 94Z",Nd),
+    usb:`<g transform="rotate(-32 60 60)">${r(76,49,24,22,S,2)}${r(84,53,6,5,Sd)}${r(84,62,6,5,Sd)}${r(20,44,58,32,N,7)}${r(20,62,58,14,Nd,7)}${e(33,60,4.5,4.5,B)}${r(46,57,22,5,T,2.5)}</g>`,
+    stylo:`<g transform="rotate(38 60 60)">${[[48,N,Nd],[72,Bd,N]].map(([x,a,b])=>r(x-6,28,12,58,a,3)+r(x+1,28,5,58,b,2)+p(`M${x-6} 86H${x+6}L${x} 104Z`,S)+r(x-4,16,8,13,b,3)+r(x+5,26,3.4,26,S,1.7)).join("")}</g>`,
+    bloc:p("M30 28H90V104H30Z",W)+p("M74 28H90V104H74Z",Wd)+r(30,28,60,14,T,2)+l("M38 54H80M38 65H80M38 76H80M38 87H64",B,2.4)+l("M40 22V33M50 22V33M60 22V33M70 22V33M80 22V33",Nd,3),
+    chemise:p("M20 42H52L59 34H94V96H20Z",Kd)+p("M28 30H90V80H28Z",W)+p("M20 50H100L94 98H20Z",Kl)+p("M72 50H100L94 98H72Z",K)+r(30,60,26,8,W,2),
+    ruban:e(64,82,34,18,Kd)+r(30,58,68,24,K)+e(64,58,34,18,Kl)+e(64,58,20,10,C)+e(64,59,16,7.5,Kd)+p("M30 60V82Q26 92 14 92V82Q24 82 24 60Z",Kl),
+    agrafeuse:p("M20 88H98V98H20Z",Nd)+p("M22 80 88 52Q100 52 100 64V74L30 88Z",T)+p("M30 88 100 74V68L26 84Z",Td)+r(24,78,14,12,Sd,2)+e(90,64,4,4,W),
+    chaise:r(38,20,42,40,N,8)+p("M66 20H72Q80 20 80 28V52Q80 60 72 60H66Z",Nd)+r(56,58,6,12,Sd)+r(32,66,54,11,Bd,5)+r(70,66,16,11,N,5)+r(56,77,6,15,Sd)+l("M36 98 59 90 82 98M59 90V99",Nd,4)+e(35,101,3.6,3.6,Sd)+e(59,102,3.6,3.6,Sd)+e(83,101,3.6,3.6,Sd),
+    table:p("M12 50 30 40H108L90 50Z",Kl)+r(12,50,78,7,K)+p("M90 50 108 40V47L90 57Z",Kd)+r(17,57,5,44,Nd)+r(80,57,5,44,Nd)+r(99,50,4.6,40,N),
+    caisson:p("M30 32 42 22H94L82 32Z",S)+r(30,32,52,68,W)+p("M82 32 94 22V90L82 100Z",Sd)+l("M30 53H82M30 75H82",S,2.4)+r(48,40,16,4,N,2)+r(48,62,16,4,N,2)+r(48,85,16,4,N,2)+e(37,103,3.4,3.4,Nd)+e(75,103,3.4,3.4,Nd),
+    carton:box(K,Kd,Kl)+p("M41 41 47 38.8 85 52.8V62L79 64.4V55Z",T)
+  };
+  /* Premier motif reconnu dans le nom (sans accent, en minuscules) */
+  const M=[["^couvercle","couvercle"],["kit|vaisselle","kit"],["gobelet.*(plast|pla\\b)|verre","gobeletclair"],["gobelet.*(kraft|bio)","gobeletkraft"],["gobelet|tasse","gobelet"],
+    ["assiette.*(canne|bagasse|bambou|kraft)","assiettekraft"],["assiette","assiette"],["bar[qg]uet.*plast","barquetteclair"],["bar[qg]uet","barquette"],["bol.*(canne|kraft|bagasse)","bolkraft"],["\\bbols?\\b|saladier","bol"],
+    ["mouchoir","mouchoir"],["bo[iî]tes?\\b.*(kraft|repas|away|burger|pizza)|emballage","boite"],["(couvert|fourchette|couteau).*(bambou|bois)","couvertsbois"],["couvert|fourchette|couteau","couverts"],["cuill","cuillere"],
+    ["paille.*(bambou|bois)","paillebois"],["paille","paille"],["poubelle","poubelle"],["sac.*(brun|papier)","sacbrun"],["\\bsacs?\\b|sachet","sac"],["jumbo","jumbo"],["hygienique|toilette","papierwc"],["essuie|bobine|sopalin","essuie"],["lingette","lingette"],
+    ["savon|detergent|javel|liquide|desinfect","savon"],["alcool|gel hydro|flacon","alcool"],["gants?.*(latex|vinyl)","gantclair"],["\\bgants?\\b","gant"],["ffp2","ffp2"],["masque","masque"],["charlotte","charlotte"],["blouse|tablier","blouse"],
+    ["surchauss|sur-chauss","chaussure"],["seringue","seringue"],["nappe","nappe"],["serviette","serviette"],["toner","toner"],["cartouche|encre","encre"],["rame|ramette|papier a[34]","papier"],["usb|cable","usb"],["stylo|crayon|marqueur","stylo"],
+    ["bloc|cahier|carnet","bloc"],["chemise|classeur|dossier","chemise"],["ruban|adhesif|scotch","ruban"],["agraf","agrafeuse"],["chaise|fauteuil","chaise"],["table|bureau \\d","table"],["caisson|tiroir|armoire","caisson"]].map(([m,k])=>[new RegExp(m),k]);
+  /* Teinte de fond : une par famille, pour que le catalogue se lise par zones */
+  const Z=[[/restaur|take/,"a"],[/hygi|entretien/,"b"],[/medic/,"c"],[/evenement/,"d"],[/ecolo/,"e"],[/inform/,"f"],[/bureau|mobilier/,"g"]];
+  const kinds=new Map(), tints=new Map();
+  function kind(name){ if(!kinds.has(name)){ const n=srNorm(name), m=M.find(x=>x[0].test(n)); kinds.set(name, m?m[1]:"carton"); } return kinds.get(name); }
+  function tint(fam){ if(!tints.has(fam)){ const n=srNorm(fam||""), z=Z.find(x=>x[0].test(n)); tints.set(fam, z?z[1]:"g"); } return tints.get(fam); }
+  const draw=k=>`<svg class="art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><ellipse cx="60" cy="104" rx="40" ry="5" fill="#0F2A4A" opacity=".13"/>${D[k]||D.carton}</svg>`;
+  return { D, kind, tint, draw };
+})();
+function artHTML(p){ return ART.draw(ART.kind(p.name||"")); }
+function artTint(fam){ return "tint-"+ART.tint(fam); }
+/* Photo si elle existe, sinon dessin */
+function thumbHTML(p, alt){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(alt||"")}" loading="lazy">` : artHTML(p); }
+
+/* Conditionnement : champ « unité » de Gestion, sinon la parenthèse finale du nom (« … (carton de 1000) »). */
+const PACK_RE=/\b(carton|boite|paquet|colis|rouleau|bidon|flacon|sachet|lot|palette|caisse|unite|piece)s?\b|[x×] ?\d/;
+function packInName(p){ const m=String(p.name||"").match(/\s*\(([^()]*)\)\s*$/); return m && PACK_RE.test(srNorm(m[1])) ? m : null; }
+function packLabel(p){ const u=pdUnit(p); if(u) return u; const m=packInName(p); return m?m[1].trim():""; }
+function shortName(p){ const m=packInName(p); return m ? p.name.slice(0,m.index) : String(p.name||""); }
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* « / carton », « / colis »… seulement si le conditionnement le dit clairement ; sinon rien plutôt qu'une unité supposée. */
+function perUnit(p){
+  const n=srNorm(packLabel(p)); if(!n) return "";
+  const m=n.match(/\b(carton|colis|palette|caisse|boite|paquet|lot|sachet)s? de \d/) || n.match(/^(?:a l.)?(unite|piece|bidon|flacon|carton|colis|paquet|boite|rouleau|lot)\b/);
+  if(!m || /, ?[x×] ?\d/.test(n)) return "";
+  return m[1]==="carton" ? t("cat_per_carton") : " / "+({boite:"boîte",unite:"unité",piece:"pièce"}[m[1]]||m[1]);
+}
+/* Carte produit : accueil, catalogue et « même famille » de la fiche. Photo et nom mènent à la fiche ; l'ajout au panier se fait sur place. */
 function catCardHTML(p, fam){
-  const prix = p.price ? money(p.price) : "";
-  const promo = p.promoPrice ? money(p.promoPrice) : "";
-  const rupture = (p.stock!==undefined && p.stock<=0);
-  const jsName = esc((p.name||'').replace(/\\/g,"\\\\").replace(/'/g,"\\'"));
-  const link = `href="${pdHref(p)}" data-pd="${esc(pdKey(p))}"`;
-  return `<div class="prod-card">
-      <div class="prod-photo"><a class="prod-photo-a" ${link} tabindex="-1" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:`<span class="prod-photo-ph">${catIcon(fam)}</span>`}</a>${p.promoPct?`<span class="prod-promo-badge">−${p.promoPct}%</span>`:""}${rupture?`<span class="prod-rupture">${t("cat_rupture")}</span>`:''}<button class="prod-fav ${isFav(p.name)?'on':''}" title="${t('cat_fav_chip')}" aria-label="${t('cat_fav_chip')}" onclick="toggleFav('${jsName}',this)">${isFav(p.name)?"♥":"♡"}</button></div>
-      <div class="prod-nm"><a ${link}>${esc(p.name)}</a></div>
-      ${prix?(p.promoPrice
-          ? `<div class="prod-price">${promo}<span class="prod-old"> ${prix}</span><span class="prod-unit">${perUnit(p)}</span></div>`
-          : `<div class="prod-price">${prix}<span class="prod-unit">${perUnit(p)}</span></div>`)
-        :`<div class="prod-ds">${t("cat_price_demand")}</div>`}
-      ${myPricing&&p.price?`<div class="prod-myprice">${t('your_price')} <b>${money(myUnitPrice(p))}</b>${isMyNegotiated(p)?` <span class="myprice-tag neg">${t('negotiated')}</span>`:(myDiscount()?` <span class="myprice-tag">−${myDiscount()}%</span>`:``)}</div>`:``}
-      ${p.price?`<details class="prod-tiers"><summary>${t("tier_see")}</summary><table>${portalTiers().map(tr=>`<tr><td class="tn">${esc(tr.name)}</td><td class="tp">${money(tierPrice(p.price,tr.discount))}${tr.discount?` (\u2212${tr.discount}%)`:""}</td></tr>`).join("")}</table></details>`:""}
-      <button class="prod-add" ${rupture?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="quickOrder('${jsName}')">${rupture?t("cat_unavailable"):t("cat_order_btn")}</button>
+  const link=`href="${pdHref(p)}" data-pd="${esc(pdKey(p))}"`, out=typeof p.stock==="number"&&p.stock<=0;
+  const jsName=esc((p.name||'').replace(/\\/g,"\\\\").replace(/'/g,"\\'"));
+  const pu=unitPriceFor(p), ref=ckRefPrice(p), pack=packLabel(p), neg=isMyNegotiated(p);
+  const mine=myPricing && ref && pu<ref && !(p.promoPrice && pu===p.promoPrice && !neg);
+  const last=portalTiers().filter(x=>x.discount).slice(-1)[0];
+  const sub = mine ? `<div class="prod-tier on">${neg?t("negotiated"):t("your_price")+" −"+myDiscount()+" %"}</div>`
+    : (!myPricing && p.price && last) ? `<div class="prod-tier">${esc(last.name)} ${money(tierPrice(p.price,last.discount))}</div>` : "";
+  return `<div class="prod-card${out?" is-out":""}">
+      <div class="prod-photo ${p.img?"":artTint(p.family||fam)}"><a class="prod-photo-a" ${link} tabindex="-1" aria-hidden="true">${thumbHTML(p)}</a>${p.promoPct?`<span class="prod-promo-badge">−${esc(p.promoPct)} %</span>`:""}${out?`<span class="prod-rupture">${t("cat_rupture")}</span>`:""}<button class="prod-fav ${isFav(p.name)?'on':''}" title="${t('cat_fav_chip')}" aria-label="${t('cat_fav_chip')}" onclick="toggleFav('${jsName}',this)">${isFav(p.name)?"♥":"♡"}</button></div>
+      <div class="prod-b">
+        <div class="prod-nm"><a ${link}>${esc(shortName(p))}</a></div>
+        ${pack?`<div class="prod-pack">${esc(cap1(pack))}</div>`:""}
+        <div class="prod-price">${pu>0?`${money(pu)}<span class="prod-unit">${perUnit(p)}</span>${ref>pu?` <span class="prod-old">${money(ref)}</span>`:""}`:`<span class="prod-ds">${t("cat_price_demand")}</span>`}</div>
+        ${sub}
+        <div class="pc-buy" data-pcb="${esc(pdKey(p))}">${pcBuyHTML(p)}</div>
+      </div>
     </div>`;
 }
 /* Partie du catalogue redessinée à chaque frappe, filtre ou tri (le champ de recherche, lui, n'est jamais recréé) */
@@ -2201,13 +2468,13 @@ function catLiveHTML(){
   const special = p => catFilter==="__favs__" ? isFav(p.name) : catFilter==="__promo__" ? !!p.promoPrice : (catFilter==="__all__" || catFilter==="Tous" || famOf(p)===catFilter);
   const items = found.items.filter(special);
   const allFams = [...new Set(all.map(famOf))];
-  const count = {}; if(q) found.items.forEach(p=>{ count[famOf(p)]=(count[famOf(p)]||0)+1; });
+  const count = {}; found.items.forEach(p=>{ count[famOf(p)]=(count[famOf(p)]||0)+1; });
   const fams = q ? allFams.filter(f=>count[f] || f===catFilter) : allFams;      // pendant une recherche : seulement les familles concernées
   const filters = ["__all__", "__favs__", ...(live && all.some(p=>p.promoPrice)?["__promo__"]:[]), ...fams];
   const chips = filters.map(f=>{
     if(f==="__favs__") return `<button class="cat-chip ${catFilter===f?'on':''}" data-catf="__favs__">♥ ${t("cat_fav_chip")} (<span class="fav-count">${favs.size}</span>)</button>`;
-    if(f==="__promo__") return `<button class="cat-chip ${catFilter===f?'on':''}" data-catf="__promo__" style="${catFilter===f?'':'color:var(--vert)'}">% ${t("cat_promo_chip")}</button>`;
-    return `<button class="cat-chip ${(catFilter===f||(catFilter==='Tous'&&f==='__all__'))?'on':''}" data-catf="${esc(f)}">${f==="__all__"?t("cat_all")+(q?` (${found.items.length})`:""):catIcon(f)+" "+esc(f)+(q?` (${count[f]||0})`:"")}</button>`;
+    if(f==="__promo__") return `<button class="cat-chip ${catFilter===f?'on':''}" data-catf="__promo__">${t("cat_promo_chip")} (${all.filter(p=>p.promoPrice).length})</button>`;
+    return `<button class="cat-chip ${(catFilter===f||(catFilter==='Tous'&&f==='__all__'))?'on':''}" data-catf="${esc(f)}">${f==="__all__"?t("cat_all"):esc(f)} (${f==="__all__"?found.items.length:count[f]||0})</button>`;
   }).join("");
   let cards = "";
   if(q || catSort!=="default"){
@@ -2223,7 +2490,7 @@ function catLiveHTML(){
     allFams.forEach(fam=>{
       const g = items.filter(p=>famOf(p)===fam); if(!g.length) return;
       cards += `<div class="cat-group">
-        <div class="cat-group-head"><span class="cat-emoji">${catIcon(fam)}</span><h3>${esc(fam)}</h3><span class="cat-count">${g.length}</span></div>
+        <div class="cat-group-head"><h3>${esc(fam)}</h3><span class="cat-count">${g.length}</span></div>
         <div class="cat-grid">${g.map(p=>catCardHTML(p,fam)).join("")}</div></div>`;
     });
   }
@@ -2232,20 +2499,19 @@ function catLiveHTML(){
     const wa=String(COMPANY.whatsapp||"").replace(/\D/g,"");
     if(q && found.items.length) info = `<p class="cat-info">${t("sr_elsewhere").replace("{n}",found.items.length)} <button class="btn sm ghost" data-catf="__all__">${t("sr_widen")}</button></p>`;
     else cards = (catFilter==="__favs__" && !q)
-      ? `<div class="card" style="text-align:center;padding:40px"><p class="muted">${t("fav_empty")}</p></div>`
-      : `<div class="card" style="text-align:center;padding:40px"><p class="muted">${t("cat_no_match")} « ${esc(q)} ».</p>${q&&wa?`<a class="btn ghost" style="margin-top:14px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(t("sr_ask_msg")+" "+q)}">${t("sr_ask")}</a>`:""}</div>`;
+      ? `<div class="card empty"><p>${t("fav_empty")}</p></div>`
+      : `<div class="card empty"><p>${t("cat_no_match")} « ${esc(q)} ».</p>${q&&wa?`<a class="btn ghost" style="margin-top:14px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(t("sr_ask_msg")+" "+q)}">${t("sr_ask")}</a>`:""}</div>`;
   }
   return `${myPricing?`<div class="myprice-banner" style="margin:6px 0 14px">★ ${t('your_prices_active').replace('{tier}', esc(myPricing.tierName))}</div>`:``}
-    <div class="cat-filters">${chips}</div>
-    <div class="sr-only" role="status">${q?items.length+" "+t("sort_results"):""}</div>
-    ${info}${cards}`;
+    <div class="cat-lay"><div class="cat-filters" role="group" aria-label="${t("fam_title")}">${chips}</div>
+    <div class="cat-main"><div class="sr-only" role="status">${q?items.length+" "+t("sort_results"):""}</div>
+    ${info}${cards}</div></div>`;
 }
 function vCatalog(){
   const live = catalogProducts.length>0;
-  return `<section><div class="wrap">
-    <div class="eyebrow">${t("cat_eyebrow")}</div>
+  return `<section class="cat"><div class="wrap">
     <h2 class="title">${t("cat_title")}</h2>
-    <p class="lead">${live?t("cat_lead_live"):t("cat_lead_static")} ${t("cat_lead2")}</p>
+    <p class="lead">${live?t("cat_lead_live"):t("cat_lead_static")}</p>
     <div class="cat-toolbar">
       <input id="cat-search" class="cat-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="${esc(t("cat_search"))}" placeholder="${esc(t("sr_ph"))}" value="${esc(catSearch)}">
       <select id="cat-sort" class="cat-sort">
@@ -2272,18 +2538,30 @@ function bindCatalog(){
 function bindCatChips(){ document.querySelectorAll("[data-catf]").forEach(b=> b.onclick=()=>{ catFilter=b.dataset.catf; rerenderCatalog(); }); }
 function rerenderCatalog(){
   const box=el("cat-live"); if(view!=="catalog" || !box) return;
+  const x=box.querySelector(".cat-filters"), left=x?x.scrollLeft:0;
   box.innerHTML=catLiveHTML(); bindCatChips();
+  const y=box.querySelector(".cat-filters"), on=y&&y.querySelector(".on");      // téléphone : la rangée de familles garde sa position
+  if(y && y.scrollWidth>y.clientWidth){ y.scrollLeft=left; if(on && (on.offsetLeft<left || on.offsetLeft+on.offsetWidth>left+y.clientWidth)) y.scrollLeft=on.offsetLeft-16; }
   const o=document.querySelector("#cat-sort option"); if(o) o.textContent=catSearch.trim()?t("sr_relevance"):t("sort_default");
 }
-function quickOrder(name){
-  const prod = catalogProducts.find(p=>p.name===name) || { name, family:"" };
-  cartPut(prod, 1);
-  if(!session){ wantCart=true; toast("Article gardé dans votre panier. Connectez-vous pour commander."); go("client-auth"); return; }
-  toast(name+" ajouté au panier");
-  acctTab="new"; go("client");
+/* ---------- Ajout au panier depuis une carte : on reste sur la page, la quantité se règle sur place ---------- */
+function pcBuyHTML(p){
+  if(typeof p.stock==="number" && p.stock<=0) return `<button class="prod-add" disabled>${t("cat_unavailable")}</button>`;
+  const q=pdInCart(p), k=esc(pdKey(p));
+  if(!q) return `<button class="prod-add" data-pcstep="1" data-pck="${k}" aria-label="${esc(t("pd_add")+" : "+p.name)}">${ckI("plus",15)}${t("cat_order_btn")}</button>`;
+  return `<div class="pc-step" role="group" aria-label="${t("pd_qty")}"><button data-pcstep="-1" data-pck="${k}" aria-label="${t("pd_less")}">${ckI(q>1?"minus":"trash",15)}</button><b aria-live="polite">${q}</b><button data-pcstep="1" data-pck="${k}" ${pdMax(p)<1?"disabled":""} aria-label="${t("pd_more")}">${ckI("plus",15)}</button></div>`;
 }
-window.quickOrder=quickOrder;
-
+function pcRefresh(){ document.querySelectorAll("[data-pcb]").forEach(b=>{ const p=pdFind(b.dataset.pcb); if(p) b.innerHTML=pcBuyHTML(p); }); }
+document.addEventListener("click", e=>{
+  const b=e.target.closest && e.target.closest("[data-pcstep]"); if(!b || b.disabled) return;
+  const p=pdFind(b.dataset.pck), d=+b.dataset.pcstep; if(!p) return;
+  if(session&&session.kind==="client") cartAdopt();
+  const box=b.closest("[data-pcb]"), l=cart.find(x=>x.name===p.name), first=!l;
+  if(d>0){ if(pdMax(p)<1) return; cartPut(p,1); if(first) toast(shortName(p)+" : "+t("pd_added").replace("{n}",1)); }
+  else if(l){ if(l.qty>1) l.qty--; else { cart=cart.filter(x=>x!==l); toast(t("cart_removed")); } cartSave(); }
+  pcRefresh();
+  const n=box && (box.querySelector(`[data-pcstep="${d}"]:not(:disabled)`) || box.querySelector("[data-pcstep]")); if(n) n.focus({preventScroll:true});   // le clavier garde sa place
+});
 /* ============================================================
    RECHERCHE PRODUITS (P1-5)
    Tolérante aux accents, au pluriel, aux fautes de frappe et aux
@@ -2432,7 +2710,7 @@ function srPopHTML(){
   const fams=[...new Set(pdList().map(p=>p.family).filter(Boolean))].filter(f=>{ const w=srTokens(f); return terms.length && terms.every(x=>x.length>=3 && w.some(v=>v.startsWith(x))); }).slice(0,2);
   let n=0; const id=()=>`id="sr-o-${n++}" role="option" aria-selected="false"`;
   const rows=r.items.slice(0,6).map(p=>{ const pu=unitPriceFor(p), out=typeof p.stock==="number"&&p.stock<=0;
-    return `<a class="sr-opt" ${id()} tabindex="-1" href="${pdHref(p)}" data-pd="${esc(pdKey(p))}"><span class="sr-img">${p.img?`<img src="${esc(p.img)}" alt="">`:ckI("pkg",20)}</span>
+    return `<a class="sr-opt" ${id()} tabindex="-1" href="${pdHref(p)}" data-pd="${esc(pdKey(p))}"><span class="sr-img ${artTint(p.family)}">${thumbHTML(p)}</span>
       <span class="sr-tx"><b>${srMark(p.name,q)}</b><small>${esc([p.sku?t("pd_ref")+" "+p.sku:"", p.family].filter(Boolean).join(" · "))}</small></span>
       <span class="sr-pr">${pu!=null?money(pu):""}${out?`<em>${t("cat_rupture")}</em>`:""}</span></a>`; }).join("");
   return `${fams.map(f=>`<button type="button" class="sr-opt sr-fam" ${id()} tabindex="-1" data-srfam="${esc(f)}">${ckI("search",16)}<span class="sr-tx"><b>${esc(f)}</b><small>${t("sr_family")}</small></span></button>`).join("")}
@@ -2476,9 +2754,9 @@ const pdKey = p => p.id!=null ? String(p.id) : p.name;
 const pdHref = p => "?produit="+encodeURIComponent(pdKey(p));
 const pdFind = k => pdList().find(p=>pdKey(p)===String(k)) || null;
 function pdUnit(p){ const u=String((p&&p.unit)||"").trim(); return u.length>2 ? u : ""; }        // « u », « pc » : trop court pour être parlant
-function perUnit(p){ const u=pdUnit(p); return u ? " / "+esc(u) : t("cat_per_carton"); }
 /* Nombre de pièces du conditionnement (« carton de 1000 », « (x100) ») ; null si non indiqué */
 function pdPack(p){
+  const both=srNorm(packLabel(p)); if(/(^|\W)[x×] ?\d/.test(both) && /\bde \d/.test(both)) return null;   // « rouleau x10, carton de 20 » : le total n'est pas écrit, on ne le devine pas
   for(const s of [p.unit, p.name]){
     const m=srNorm(s).match(/(?:\b(?:carton|boite|paquet|lot|sachet|pack|colis|caisse|palette|sac)s? de|(?:^|[\s(])[x×])\s*(\d+)(?![\d.]|\s*(?:ml|cl|l|cm|mm|m|g|kg|oz|plis?)\b)/);
     if(m && +m[1]>1) return +m[1];
@@ -2567,17 +2845,17 @@ function pdBodyHTML(){
     return `<div class="card pd-none"><h1 id="pd-name" tabindex="-1">${err?t("pd_err"):t("pd_gone")}</h1><p>${err?t("pd_err2"):t("pd_gone2")}</p>
       ${err?`<button class="btn" data-pdretry="1">${t("pd_retry")}</button>`:`<button class="btn" onclick="go('catalog')">${t("hero_cta2")}</button>`}</div>`;
   }
-  const spec=[[t("pd_ref"),p.sku||p.id],[t("pd_pack"),pdUnit(p)],[t("pd_brand"),p.brand],[t("pd_family"),p.family],[t("pd_ean"),p.barcode]].filter(r=>r[1]!=null&&r[1]!=="");
+  const spec=[[t("pd_ref"),p.sku||p.id],[t("pd_pack"),packLabel(p)],[t("pd_brand"),p.brand],[t("pd_family"),p.family],[t("pd_ean"),p.barcode]].filter(r=>r[1]!=null&&r[1]!=="");
   const rel=pdRelated(p), mine=myPricing&&!isMyNegotiated(p)&&!(myPricing.remise>0)?myPricing.tierName:null, fav=isFav(p.name), pu=unitPriceFor(p), max=pdMax(p);
-  return `<nav class="pd-crumb" aria-label="${t("pd_crumb")}"><a href="./" data-pdcat="">${t("nav_catalog")}</a>${p.family?`<i aria-hidden="true">›</i><a href="./" data-pdcat="${esc(p.family)}">${esc(p.family)}</a>`:""}<i aria-hidden="true">›</i><span aria-current="page">${esc(p.name)}</span></nav>
+  return `<nav class="pd-crumb" aria-label="${t("pd_crumb")}"><a href="./" data-pdcat="">${t("nav_catalog")}</a>${p.family?`<i aria-hidden="true">›</i><a href="./" data-pdcat="${esc(p.family)}">${esc(p.family)}</a>`:""}<i aria-hidden="true">›</i><span aria-current="page">${esc(shortName(p))}</span></nav>
   <div class="pd-grid">
-    <div class="pd-media">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:`<span class="pd-ph">${catIcon(p.family)}</span>`}
+    <div class="pd-media ${p.img?"":artTint(p.family)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:artHTML(p)+`<span class="pd-note">${t("art_note")}</span>`}
       ${p.promoPct?`<span class="prod-promo-badge">−${esc(p.promoPct)}%</span>`:""}
       <button class="prod-fav ${fav?"on":""}" data-pdfav="1" aria-pressed="${fav}" aria-label="${t("cat_fav_chip")}">${fav?"♥":"♡"}</button></div>
     <div class="pd-info">
       ${p.brand?`<div class="pd-brand">${esc(p.brand)}</div>`:""}
-      <h1 id="pd-name" class="pd-name" tabindex="-1">${esc(p.name)}</h1>
-      <div class="pd-ref">${t("pd_ref")} ${esc(p.sku||p.id||"—")}</div>
+      <h1 id="pd-name" class="pd-name" tabindex="-1">${esc(shortName(p))}</h1>
+      <div class="pd-ref">${[packLabel(p)&&esc(cap1(packLabel(p))), p.sku&&t("pd_ref")+" "+esc(p.sku)].filter(Boolean).join(" · ")}</div>
       ${pdPriceHTML(p)}
       ${pdAvailHTML(p)}
       ${pdBuyHTML(p)}
@@ -2657,8 +2935,7 @@ function vServices(){
     {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M11 21C6 21 4 17 4 12c5 0 8 2 8 7M12 19c0-7 3-10 8-11 0 6-3 10-8 11z"/></svg>',t:t("svc6_t"),d:t("svc6_d"),c:"vert"},
   ];
   const col={terra:"var(--terra)",bleu:"var(--bleu)",vert:"#2E6B3E"};
-  return `<section><div class="wrap">
-    <div class="eyebrow">${t("svc_eyebrow")}</div>
+  return `<section class="svcs"><div class="wrap">
     <h2 class="title">${t("svc_title")}</h2>
     <p class="lead">${t("svc_lead")}</p>
     <div class="svc-grid">
@@ -2676,47 +2953,55 @@ function vServices(){
 
 /* ---------- CONTACT ---------- */
 function vContact(){
-  return `<section><div class="wrap">
-    <div class="eyebrow">${t("ct_eyebrow")}</div>
+  const tel=n=>`<a href="tel:${esc(String(n).replace(/[^\d+]/g,""))}">${esc(n)}</a>`;
+  const line=(ico,k,v)=>v?`<div>${ckI(ico,18)}<dt>${k}</dt><dd>${v}</dd></div>`:"";
+  return `<section class="ct"><div class="wrap">
     <h2 class="title">${t("ct_title")}</h2>
-    <div class="grid g2" style="margin-top:10px">
-      <div class="panel" style="margin:0">
-        <h3 style="color:var(--bleu); margin-bottom:14px">${t("ct_write")}</h3>
-        <label>${t("ct_name")}</label><input id="ct-name">
-        <label>${t("ct_contact")}</label><input id="ct-contact">
-        <label>${t("ct_msg")}</label><textarea id="ct-msg" placeholder="${t("ct_msg_ph")}"></textarea>
-        <div class="row" style="margin-top:14px"><button class="btn" onclick="sendContact()">${t("ct_send")}</button>
-        <a class="btn outline" href="https://wa.me/${esc(COMPANY.whatsapp||"221775278224")}" target="_blank" style="text-decoration:none">${t("ct_whatsapp")}</a></div>
-        <div id="ct-fb"></div>
+    <div class="ct-g">
+      <div class="panel">
+        <h3>${t("ct_write")}</h3>
+        <label for="ct-name">${t("ct_name")}</label><input id="ct-name" autocomplete="name" value="${esc((session&&session.name)||"")}">
+        <label for="ct-msg">${t("ct_msg")}</label><textarea id="ct-msg" placeholder="${t("ct_msg_ph")}"></textarea>
+        <div class="row"><button class="btn" onclick="sendContact('wa')">${t("ct_send")}</button>
+        <button class="btn ghost" onclick="sendContact('mail')">${t("ct_mail")}</button></div>
+        <div id="ct-fb" role="status"></div>
       </div>
-      <div>
-        <div class="card" style="margin-bottom:16px"><h3>${t("ct_phone_t")}</h3><p>${esc(COMPANY.phone1||"")}${COMPANY.phone2?" · "+esc(COMPANY.phone2):""}</p></div>
-        <div class="card" style="margin-bottom:16px"><h3>${t("ct_email_t")}</h3><p>${esc(COMPANY.email||"")}</p></div>
-        <div class="card" style="margin-bottom:16px"><h3>${t("ct_addr_t")}</h3><p>${esc(COMPANY.address||"")}</p></div>
-        <div class="card"><h3>${t("ct_hours_t")}</h3><p>${esc(COMPANY.hours||"")}${COMPANY.hours2?" · "+esc(COMPANY.hours2):""}</p></div>
-      </div>
+      <dl class="ct-l">
+        ${line("chat",t("ct_phone_t"),[COMPANY.phone1,COMPANY.phone2].filter(Boolean).map(tel).join("<br>"))}
+        ${line("file",t("ct_email_t"),COMPANY.email?`<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a>`:"")}
+        ${line("store",t("ct_addr_t"),esc(COMPANY.address||""))}
+        ${line("truck",t("ct_hours_t"),[COMPANY.hours,COMPANY.hours2].filter(Boolean).map(esc).join("<br>"))}
+      </dl>
     </div>
   </div></section>`;
 }
-function sendContact(){
-  const name=el("ct-name").value.trim(), contact=el("ct-contact").value.trim(), msg=el("ct-msg").value.trim();
-  if(!name||!contact||!msg){ el("ct-fb").innerHTML=`<div class="err">${t("ct_fill_all")}</div>`; return; }
-  el("ct-fb").innerHTML=`<div class="ok">${t("ct_sent")}</div>`;
-  el("ct-name").value=el("ct-contact").value=el("ct-msg").value="";
+/* Le message part vraiment, par WhatsApp ou par email (auparavant il était seulement effacé, sans être transmis). */
+function sendContact(via){
+  const name=el("ct-name").value.trim(), msg=el("ct-msg").value.trim(), fb=el("ct-fb");
+  if(!name||!msg){ fb.innerHTML=`<div class="err">${t("ct_fill_all")}</div>`; return; }
+  const text=msg+"\n\n"+name, wa=String(COMPANY.whatsapp||"221775278224").replace(/\D/g,"");
+  if(via==="mail") location.href="mailto:"+(COMPANY.email||"contact@distrivia.sn")+"?subject="+encodeURIComponent("Portail : message de "+name)+"&body="+encodeURIComponent(text);
+  else window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(text),"_blank","noopener");
+  fb.innerHTML=`<div class="ok">${t("ct_sent")}</div>`;
 }
-
 /* ---------- AUTH (client ou supplier) ---------- */
 function vAuth(kind){
-  const isClient = kind==="client";
-  return `<section><div class="wrap">
-    <div class="eyebrow">${isClient?"Espace client":"Espace fournisseur"}</div>
-    <h2 class="title" style="text-align:center">${isClient?"Connectez-vous pour commander":"Connectez-vous à votre espace fournisseur"}</h2>
-    <div class="panel" style="margin-top:20px">
-      <div class="acctnav" style="justify-content:center">
-        <button class="active" id="tab-login" onclick="switchAuth('login')">${t("auth_login")}</button>
-        <button id="tab-signup" onclick="switchAuth('signup')">${t("auth_signup")}</button>
+  const isClient = kind==="client", n=isClient?cartCount():0, T=n?ckTotals():null;
+  const side = n
+    ? `<h3>${t("auth_cart_t")}</h3><ul class="au-cart">${cart.slice(0,4).map(l=>{ const p=ckProd(l.name)||l; return `<li><span class="ck-th ${artTint(l.family)}">${thumbHTML(p)}</span><span>${esc(shortName(p))}</span><b>× ${l.qty}</b></li>`; }).join("")}${cart.length>4?`<li><span></span><span>+ ${cart.length-4}</span></li>`:""}</ul>
+       ${T.priced?`<div class="au-tot"><span>${t("cart_estimate")}</span><b>${money(T.total)}</b></div>`:""}<p>${t("auth_cart_d")}</p>`
+    : isClient ? `<ul class="au-b">${[1,2,3].map(i=>`<li>${ckI("check",17)}<span>${t("auth_b"+i)}</span></li>`).join("")}</ul>` : `<p>${t("sup_band_d")}</p>`;
+  return `<section class="au"><div class="wrap">
+    <div class="au-g">
+      <div class="au-s"><h2 class="title">${isClient?t("auth_t_client"):t("auth_t_sup")}</h2>${side}
+        <button class="more" onclick="go('${isClient?"supplier-auth":"client-auth"}')">${isClient?t("auth_is_sup"):t("auth_is_client")}</button></div>
+      <div class="panel">
+        <div class="acctnav">
+          <button class="active" id="tab-login" onclick="switchAuth('login')">${t("auth_login")}</button>
+          <button id="tab-signup" onclick="switchAuth('signup')">${t("auth_signup")}</button>
+        </div>
+        <div id="auth-body"></div>
       </div>
-      <div id="auth-body"></div>
     </div>
   </div></section>`;
 }
@@ -2805,10 +3090,9 @@ function vClientSpace(){
   const tabs=[["home","Tableau de bord"],["orders",t("tab_orders")],["invoices","Finances"],["new",t("tab_new")],["devis",t("tab_devis")],["prices",t("my_prices_tab")],["appointments",t("tab_appointments")],["claims",t("tab_messages")],["profile",t("tab_profile")]];
   return `<section><div class="wrap">
     <div class="row" style="justify-content:space-between; align-items:flex-end">
-      <div><div class="eyebrow">Espace client</div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
+      <div><h2 class="title">Bonjour, ${esc(session.name)}</h2></div>
       <div class="row" style="gap:8px">
         <button class="cs-bell ${acctTab==="notifs"?"on":""}" onclick="setTab('notifs')" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bell-n" style="${_notifCount?"":"display:none"}">${_notifCount}</span></button>
-        <button class="btn" id="ck-hdr-btn" onclick="setTab('new')" ${(cartAdopt(),cart.length)?"":'hidden style="display:none"'}>Panier (${cart.reduce((a,l)=>a+l.qty,0)})</button>
       </div>
     </div>
     ${verifyBannerHTML()}
@@ -2823,7 +3107,7 @@ function vSupplierSpace(){
   if(!["quotes","newquote","claims","profile"].includes(acctTab)) acctTab="quotes";
   const tabs=[["quotes","Mes cotations"],["newquote","Nouvelle cotation"],["claims","Messages"],["profile","Mon profil"]];
   return `<section><div class="wrap">
-    <div class="eyebrow">Espace fournisseur</div><h2 class="title">Bonjour, ${esc(session.name)}</h2>
+    <h2 class="title">Bonjour, ${esc(session.name)}</h2>
     <div class="acctnav">${tabs.map(([k,l])=>`<button class="${acctTab===k?'active':''}" onclick="setTab('${k}')">${l}</button>`).join("")}</div>
     <div id="acct-body"><p class="muted">Chargement…</p></div>
   </div></section>`;
@@ -3035,8 +3319,8 @@ async function clientHomeHTML(){
   <div class="cs-grid">
     <div class="card cs-chart"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>Mes achats — 6 derniers mois</h3>
       <span class="muted" style="font-size:12.5px">${money(sC)}${delta!==null?` · <b style="color:${delta>=0?"var(--ds-success)":"var(--ds-danger)"}">${delta>=0?"+":""}${delta} %</b> vs 6 mois précédents (${money(sP)})`:sP===0&&sC>0?" · première période d'achats":""}</span></div>
-      <div class="cs-bars" role="img" aria-label="Achats mensuels des 6 derniers mois">${cur6.map(k=>{ const v=byM[k]||0, h=Math.round(v/max*100); const [y,m]=k.split("-");
-        return `<div class="cs-bar" title="${MOIS[+m-1]} ${y} : ${money(v)}"><span class="cs-bv">${v?money(v).replace(" F",""):""}</span><span class="cs-bf" style="height:${Math.max(v?4:0,h)}%"></span><span class="cs-bl">${MOIS[+m-1]}</span></div>`; }).join("")}</div>
+      ${!sC&&!sP?`<div class="empty"><p class="muted">Vos achats s'afficheront ici, mois par mois, dès votre première commande.</p><button class="btn ghost" onclick="go('catalog')">${t("hero_cta2")}</button></div>`:`<div class="cs-bars" role="img" aria-label="Achats mensuels des 6 derniers mois">${cur6.map(k=>{ const v=byM[k]||0, h=Math.round(v/max*100); const [y,m]=k.split("-");
+        return `<div class="cs-bar" title="${MOIS[+m-1]} ${y} : ${money(v)}"><span class="cs-bv">${v?money(v).replace(" F",""):""}</span><span class="cs-bf" style="height:${Math.max(v?4:0,h)}%"></span><span class="cs-bl">${MOIS[+m-1]}</span></div>`; }).join("")}</div>`}
     </div>
     <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Notifications</h3>${unread.length?`<span class="badge pending">${unread.length} non lue(s)</span>`:""}</div>
       ${notifs.length?`<div class="cs-notifs compact">${notifs.slice(0,4).map(n=>`<button class="cs-notif ${rd.has(n.id)?"":"unread"} ${n.warn?"warn":""}" data-notif="${esc(n.id)}" data-go="${esc(n.go)}"><span class="cs-dot"></span><span class="cs-nb"><b>${esc(n.title)}</b><span>${esc(n.text)}</span></span></button>`).join("")}</div>
@@ -3643,6 +3927,7 @@ function cartNormalize(){
 function cartSave(){
   cartNormalize();
   try{ localStorage.setItem(cartKey(session&&session.id), JSON.stringify({ v:1, at:Date.now(), lines:cart })); }catch(e){}
+  ckHeaderCount();
 }
 window.cartSave = cartSave;
 /* Rattache le panier au client connecté : panier enregistré de CE client + articles ajoutés avant la connexion. */
@@ -3710,14 +3995,14 @@ function ckLineHTML(l, i){
   const tags = [neg?`<span class="ck-tag ck-tag-neg">${ckI("tag",12)}${t("negotiated")}</span>`:"", promo?`<span class="ck-tag ck-tag-promo">${ckI("tag",12)}Promotion</span>`:"", tier?`<span class="ck-tag">${ckI("tag",12)}−${myDiscount()} % tarif client</span>`:""].join("");
   const loading = ckCatalogState()==="loading";
   const priceHTML = pu!=null
-    ? `<span class="ck-pu">${ckMoney(pu)}</span>${ref!=null && ref>pu ? `<s class="ck-old">${ckMoney(ref)}</s>`:""}<span class="ck-unit">/ unité</span>`
+    ? `<span class="ck-pu">${ckMoney(pu)}</span>${ref!=null && ref>pu ? `<s class="ck-old">${ckMoney(ref)}</s>`:""}<span class="ck-unit">${perUnit(p||l).trim()||"/ unité"}</span>`
     : (loading ? `<span class="ck-skel" style="width:90px"></span>` : `<span class="ck-unit">Prix confirmé par votre conseiller</span>`);
   const dis = s.k==="out" || s.k==="gone";
   const atMax = st!=null && l.qty>=st;
   const msg = ckMsg[l.name];
   const fix = s.k==="short" ? `<button class="ck-link" data-ckfix="${i}">Ajuster à ${st}</button>` : (dis ? `<button class="ck-link" data-ckdel="${i}">Retirer l'article</button>` : "");
   return `<article class="ck-line${s.block?" is-block":""}" data-ckline="${i}" aria-label="${esc(l.name)}">
-    <div class="ck-img">${p&&p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:ckI("pkg",26)}</div>
+    <div class="ck-img ${artTint(l.family||(p&&p.family))}">${thumbHTML(p||l)}</div>
     <div class="ck-info">
       <h4 class="ck-name">${p?`<a href="${pdHref(p)}" data-pd="${esc(pdKey(p))}">${esc(l.name)}</a>`:esc(l.name)}</h4>
       <div class="ck-meta">${esc(l.family||(p&&p.family)||"")}${p&&(p.sku||p.id!=null)?`<span class="ck-dot"></span>Réf. ${esc(String(p.sku||p.id))}`:""}</div>
@@ -3786,7 +4071,7 @@ function ckPillsHTML(fams){
     const pr = ckProd(i.name), pu = unitPriceFor(pr), inCart = cart.find(l=>l.name===i.name);
     const out = pr && typeof pr.stock==="number" && pr.stock<=0;
     return `<button type="button" class="ck-pill${inCart?" in":""}${out?" out":""}" data-name="${esc(i.name.toLowerCase())}" ${out?`disabled title="Rupture de stock"`:`data-add="${esc(i.name)}|${esc(f.name)}"`}>
-      <span>${esc(i.name)}</span>${pu!=null?`<b>${money(pu)}</b>`:""}${out?`<em>Rupture</em>`:(inCart?`<i>${ckI("check",13)}${inCart.qty}</i>`:`<i>${ckI("plus",13)}</i>`)}</button>`; }).join("")}</div></div>`).join("");
+      <s class="ck-th ${artTint(f.name)}">${thumbHTML(pr||i)}</s><span>${esc(i.name)}</span>${pu!=null?`<b>${money(pu)}</b>`:""}${out?`<em>Rupture</em>`:(inCart?`<i>${ckI("check",13)}${inCart.qty}</i>`:`<i>${ckI("plus",13)}</i>`)}</button>`; }).join("")}</div></div>`).join("");
 }
 function ckFams(){
   return catalogProducts.length ? groupByFamily(catalogProducts)
@@ -3873,9 +4158,12 @@ function ckRefresh(){
   if($("ck-pills")) $("ck-pills").innerHTML = ckPillsHTML(ckFams());
   ckFilter(); bindCatalogPicker(); ckHeaderCount();
 }
+/* Nombre d'articles : en-tête de l'ordinateur et barre du téléphone */
+function cartCount(){ return cart.reduce((a,l)=>a+l.qty,0); }
 function ckHeaderCount(){
-  const b = document.getElementById("ck-hdr-btn"); const n = cart.reduce((a,l)=>a+l.qty,0);
-  if(b){ b.textContent = "Panier ("+n+")"; b.hidden = !n; b.style.display = n ? "" : "none"; }
+  const n=cartCount(), b=document.getElementById("ck-hdr-btn");
+  if(b){ b.hidden=!n; b.style.display=n?"":"none"; }
+  document.querySelectorAll("[data-cartn]").forEach(x=>{ x.textContent = x.dataset.cartn==="p" ? "("+n+")" : n; x.hidden=!n; });
 }
 function ckFilter(){
   const q = el("ck-q") ? el("ck-q").value.trim() : "";
@@ -4081,7 +4369,7 @@ function cartSuggestionsHTML(){
     <h4><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>${t("sugg_title")}</h4><div class="muted">${t("sugg_hint")}</div>
     <div class="sugg-list">
       ${sugg.map(p=>`<div class="sugg-item">
-        <div class="si-img">${p.img?`<img src="${p.img}" alt="">`:"▸"}</div>
+        <div class="si-img ${artTint(p.family)}">${thumbHTML(p)}</div>
         <div class="si-nm">${esc(p.name)}${isFav(p.name)?' <span style="color:var(--terra)">♥</span>':''}</div>
         <div class="si-pr">${p.price?money(myPricing?myUnitPrice(p):(p.promoPrice||p.price)):""}</div>
         <button class="si-add" data-add="${esc(p.name)}|${esc(p.family||"")}" title="+">+</button>
@@ -4566,7 +4854,7 @@ function profileHTML(){
 function openModal(html){ el("modal").innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`; el("mbg").onclick=e=>{ if(e.target.id==="mbg") closeModal(); }; }
 function closeModal(){ el("modal").innerHTML=""; }
 function go(v){ if(view==="product" && v!=="product") pdLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
-function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier") renderAcctBody(); if(view==="catalog") bindCatalog(); }
+function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
 function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
