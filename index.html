@@ -1242,6 +1242,28 @@ section.pd{padding-top:24px;} .pd-grid{grid-template-columns:minmax(0,1.1fr) min
 .ck-pill i{height:30px; min-width:30px;}
 .ck-th{display:block; width:40px; height:40px; border-radius:var(--ds-r-sm); background:var(--t); overflow:hidden; text-decoration:none;} .ck-th img{width:100%; height:100%; object-fit:cover;}
 
+/* Renouvellement */
+.rn-card{display:flex; align-items:center; gap:14px; padding:12px 14px; margin:0 0 14px; background:var(--ds-surface); color:var(--ds-text); border:1px solid var(--ds-border); border-radius:var(--ds-card-r); text-align:left;}
+.rn-c-t{flex:1; min-width:0;} .rn-c-t b{display:block; font-size:14.5px; font-weight:600;} .rn-c-t span{font-size:13px; color:var(--ds-text-2);}
+.rn-c-p{display:flex; align-items:center;} .rn-c-p .ck-th{width:36px; height:36px; margin-left:-8px; border:2px solid var(--ds-surface);} .rn-c-p i{margin-left:6px; font-style:normal; font-size:13px; color:var(--ds-text-2);}
+.rn-card .btn{display:inline-flex; align-items:center; gap:7px; flex:none;} .hero .rn-card,.mp-hero .rn-card{border-color:transparent;} .ck-empty .rn-card{max-width:520px; margin:0 auto 20px;}
+.hero .rn-slot:has(.rn-card)+.actions .btn:not(.ghost){background:transparent; color:#fff; border-color:rgba(255,255,255,.38);}   /* une seule action forte */
+.usual{padding-top:32px;}
+.rn-modal{max-width:560px; padding:0; overflow:hidden; display:flex;} .rn{display:flex; flex-direction:column; width:100%; max-height:min(92vh,820px); min-height:0;}
+.rn-h{position:relative; padding:20px 60px 14px 22px; border-bottom:1px solid var(--ds-border);} .rn-h h3{font-size:17px; font-weight:600; outline:none;} .rn-h p{font-size:13.5px; color:var(--ds-text-2); margin-top:2px;} .rn-h .x{position:absolute; top:10px; right:10px; width:44px; height:44px; float:none;}
+.rn-b{overflow:auto; padding:4px 22px 14px; flex:1; min-height:0;}
+.rn-l{display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--ds-border);} .rn-l .ck-th{width:44px; height:44px;} .rn-l.off .ck-th,.rn-l.off .rn-n b{opacity:.55;}
+.rn-n b{display:block; font-size:14px; font-weight:500; line-height:1.3;} .rn-n span{font-size:13px; color:var(--ds-text-2);} .rn-n em{display:block; font-style:normal; font-size:12.5px; line-height:1.35; color:var(--ds-accent-text);}
+.rn-q{display:grid; grid-template-columns:40px 46px 40px; border:1px solid var(--ds-border); border-radius:var(--ds-btn-r-md); overflow:hidden;} .rn-q button{height:42px; border:0; background:none; color:var(--ds-text); display:flex; align-items:center; justify-content:center; cursor:pointer;} .rn-q button:disabled{opacity:.35; cursor:not-allowed;} .rn-q button:hover:not(:disabled){background:var(--ds-sunken);}
+.modal .rn-q input{width:100%; height:42px; min-height:0; margin:0; padding:0; border:0; border-radius:0; background:none; text-align:center; font-weight:600; font-variant-numeric:tabular-nums;}
+.rn-dl{display:flex; align-items:center; gap:12px; padding:14px 0 4px;} .rn-dl svg{flex:none; color:var(--ds-text-2);} .rn-dl div{flex:1; min-width:0;} .rn-dl b{display:block; font-size:14px; font-weight:500;} .rn-dl span{font-size:13px; color:var(--ds-text-2); overflow-wrap:anywhere;}
+.rn-df{padding-top:14px;} .rn-seg{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;} .rn-seg label{position:relative; display:flex; align-items:center; gap:8px; min-height:44px; margin:0; padding:6px 12px; border:1px solid var(--ds-border); border-radius:var(--ds-r-sm); font-size:13.5px; cursor:pointer;} .rn-seg label.on{border-color:var(--ds-primary); background:var(--ds-primary-soft); color:var(--ds-info); font-weight:500;} .rn-seg input{position:absolute; opacity:0; width:1px; height:1px; min-height:0;} .rn-seg label:focus-within{box-shadow:var(--ds-focus);} .rn-df .is-err{border-color:var(--ds-danger);}
+.rn-f{padding:14px 22px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--ds-border);} .rn-t{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:10px;} .rn-t b{font-size:20px; font-weight:600; white-space:nowrap;} .rn-t span{color:var(--ds-text-2);} .rn-f p{margin:8px 0 0; font-size:12.5px; color:var(--ds-text-3); text-align:center;} .rn-f .more{display:block; margin:2px auto 0; text-align:center; font-size:13.5px;}
+.rn-f svg path[d^="M21 12a9 9"]{transform-origin:12px 12px; animation:ckSpin .8s linear infinite;} .rn-f .ck-cta{height:48px; background:var(--ds-accent); color:#fff;} .rn-err{display:flex; gap:8px; margin-bottom:10px; padding:10px 12px; border-radius:var(--ds-r-sm); background:var(--ds-danger-soft); color:var(--ds-danger); font-size:13.5px;} .rn-err svg{flex:none; margin-top:1px;}
+.pc-step b[role]{cursor:text; line-height:38px; text-decoration:underline dotted; text-underline-offset:4px;} .pc-step .pc-in{width:100%; min-width:0; height:30px; min-height:0; margin:0; padding:0; border:0; border-radius:4px; background:var(--ds-surface); color:var(--ds-text); font-weight:600; text-align:center;}
+.pw{position:relative;} .pw input{padding-right:92px;} .pw button{position:absolute; right:4px; top:0; bottom:0; min-width:80px; border:0; background:none; color:var(--ds-accent-text); font:500 13px var(--ds-font-ui); cursor:pointer;}
+.vf-wait{display:flex; align-items:center; gap:8px; margin:12px 0; font-size:13.5px; color:var(--ds-text-2);} .vf-wait svg{animation:ckSpin 1s linear infinite;} .vf-a{display:flex; flex-wrap:wrap; gap:8px;} .vf-l{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; margin-top:12px;}
+
 /* Connexion, contact, services */
 .au-g,.ct-g{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:56px; align-items:start; max-width:980px; margin:0 auto;} .ct-g{margin:16px 0 0; max-width:none; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
 .au-s{padding-top:26px;} .au-s p{color:var(--ds-text-2); margin:10px 0 0;} .au-s h3{margin:14px 0 6px; font-size:16px;} .au-s .more{margin-top:20px;}
@@ -1287,6 +1309,9 @@ footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{colo
   .mp-links .wrap{display:block;} .mp-links button,.mp-links a{display:flex; align-items:center; gap:14px; width:100%; min-height:52px; padding:0 2px; border:0; border-bottom:1px solid var(--ds-border); background:none; color:var(--ds-text)!important; font:400 15px var(--ds-font-ui); text-align:left;} .mp-links svg{color:var(--ds-text-2);}
   .mp-welcome{background:none; box-shadow:none; padding:0; color:var(--ds-text-2);} .mp-welcome a{font-weight:500; color:var(--ds-accent-text);}
   .more{min-height:44px;} .hrow-h{align-items:center;}
+  .rn-card{flex-wrap:wrap; gap:10px 12px;} .rn-card .btn{flex:1 1 100%; justify-content:center; min-height:46px;} .mp-hero .rn-card{margin:12px 0 0; position:relative; z-index:2;} .usual{padding-top:20px;}
+  .modalbg:has(.rn-modal){align-items:flex-end; padding:0;} .rn-modal{max-width:none; border-radius:16px 16px 0 0; border-width:1px 0 0;} .rn{max-height:94vh; max-height:94dvh;} .rn-h{padding:16px 56px 12px 16px;} .rn-b{padding:0 16px 12px;} .rn-f{padding-left:16px; padding-right:16px;}
+  .pc-step b[role]{line-height:44px;}
   .ck-pills{grid-template-columns:minmax(0,1fr);}
 }
 @media(max-width:520px){ .fams,.fams.fams{grid-template-columns:repeat(2,minmax(0,1fr))!important;} }
@@ -1501,8 +1526,57 @@ const I18N = {
   devis_send_q:{fr:"Envoyer cette demande de devis à DISTRIVIA ?",en:"Send this quote request to DISTRIVIA?",zh:"向 DISTRIVIA 发送此报价请求？",es:"¿Enviar esta solicitud de presupuesto a DISTRIVIA?"},
   load_retry:{fr:"Impossible de charger pour le moment. Touchez pour réessayer.",en:"Couldn't load right now. Tap to retry.",zh:"暂时无法加载，点击重试。",es:"No se pudo cargar. Toque para reintentar."},
   est_note:{fr:"Estimation selon vos tarifs. Le conseiller confirme le montant final.",en:"Estimate based on your rates. The advisor confirms the final amount.",zh:"根据您的价格估算，最终金额由顾问确认。",es:"Estimación según sus tarifas. El asesor confirma el importe final."},
-  reorder:{fr:"Recommander",en:"Reorder",zh:"再次订购",es:"Volver a pedir"},
+  reorder:{fr:"Renouveler",en:"Reorder",zh:"再次订购",es:"Volver a pedir"},
   reorder_done:{fr:"Articles ajoutés au panier",en:"Items added to cart",zh:"商品已加入购物车",es:"Artículos añadidos al carrito"},
+  // Renouvellement et première commande (24/12/2026)
+  rn_last:{fr:"Votre dernière commande",en:"Your last order",zh:"您的上一笔订单",es:"Su último pedido"},
+  rn_title:{fr:"Renouveler la commande",en:"Reorder",zh:"再次订购",es:"Repetir el pedido"},
+  rn_sub:{fr:"Commande {ref} du {d}. Prix et stock d'aujourd'hui.",en:"Order {ref} of {d}. Today's prices and stock.",zh:"{d} 的订单 {ref}。按今日价格和库存。",es:"Pedido {ref} del {d}. Precios y existencias de hoy."},
+  rn_n:{fr:"{n} produits",en:"{n} products",zh:"{n} 种商品",es:"{n} productos"},
+  rn_n1:{fr:"1 produit",en:"1 product",zh:"1 种商品",es:"1 producto"},
+  rn_check:{fr:"Vérification des prix et du stock…",en:"Checking prices and stock…",zh:"正在核对价格和库存…",es:"Comprobando precios y existencias…"},
+  rn_short:{fr:"Vous en aviez {a}, il en reste {b}.",en:"You had {a}, only {b} left.",zh:"上次订购 {a}，现仅剩 {b}。",es:"Pidió {a}, quedan {b}."},
+  rn_max:{fr:"Il en reste {b}.",en:"Only {b} left.",zh:"仅剩 {b}。",es:"Quedan {b}."},
+  rn_was:{fr:"{p} la dernière fois",en:"{p} last time",zh:"上次 {p}",es:"{p} la última vez"},
+  rn_out:{fr:"En rupture : ne sera pas commandé",en:"Out of stock: will not be ordered",zh:"缺货：不会下单",es:"Agotado: no se pedirá"},
+  rn_gone:{fr:"Retiré du catalogue : ne sera pas commandé",en:"No longer sold: will not be ordered",zh:"已下架：不会下单",es:"Retirado del catálogo: no se pedirá"},
+  rn_zero:{fr:"Retiré de cette commande",en:"Removed from this order",zh:"已从此订单移除",es:"Quitado de este pedido"},
+  rn_back:{fr:"Remettre",en:"Put back",zh:"恢复",es:"Volver a poner"},
+  rn_noprice:{fr:"Prix confirmé par votre conseiller",en:"Price confirmed by your advisor",zh:"价格由顾问确认",es:"Precio confirmado por su asesor"},
+  rn_partial:{fr:"hors articles sans prix",en:"excluding items without a price",zh:"不含未标价商品",es:"sin artículos sin precio"},
+  rn_deliv:{fr:"Livraison",en:"Delivery",zh:"配送",es:"Entrega"},
+  rn_edit:{fr:"Modifier",en:"Change",zh:"修改",es:"Cambiar"},
+  rn_noaddr:{fr:"Adresse à indiquer",en:"Address needed",zh:"请填写地址",es:"Falta la dirección"},
+  rn_send:{fr:"Envoyer la commande",en:"Send the order",zh:"发送订单",es:"Enviar el pedido"},
+  rn_sending:{fr:"Envoi…",en:"Sending…",zh:"发送中…",es:"Enviando…"},
+  rn_tocart:{fr:"Mettre au panier pour ajouter d'autres produits",en:"Move to cart to add other products",zh:"放入购物车以添加其他商品",es:"Pasar al carrito para añadir otros productos"},
+  rn_changed:{fr:"Le stock ou les prix viennent de changer. Vérifiez, puis envoyez.",en:"Stock or prices have just changed. Please check, then send.",zh:"库存或价格刚刚变动，请核对后再发送。",es:"Las existencias o los precios acaban de cambiar. Revise y envíe."},
+  rn_none:{fr:"Aucun produit de cette commande n'est disponible aujourd'hui.",en:"None of these products is available today.",zh:"此订单的商品今日均无货。",es:"Ningún producto de este pedido está disponible hoy."},
+  rn_offline:{fr:"Vous êtes hors connexion. Réessayez dès le retour du réseau.",en:"You are offline. Try again when you are back online.",zh:"您已离线，请联网后重试。",es:"Está sin conexión. Inténtelo cuando vuelva la red."},
+  rn_err:{fr:"La commande n'a pas pu être envoyée. Vous pouvez réessayer sans risque de doublon.",en:"The order could not be sent. You can retry without creating a duplicate.",zh:"订单未能发送，可放心重试，不会重复。",es:"No se pudo enviar el pedido. Puede reintentar sin duplicarlo."},
+  rn_foot:{fr:"Rien à payer en ligne. DISTRIVIA confirme le montant et la livraison.",en:"Nothing to pay online. DISTRIVIA confirms the amount and delivery.",zh:"无需在线付款。DISTRIVIA 将确认金额和配送。",es:"Nada que pagar en línea. DISTRIVIA confirma el importe y la entrega."},
+  rn_close:{fr:"Fermer",en:"Close",zh:"关闭",es:"Cerrar"},
+  home_usual:{fr:"Vos produits habituels",en:"Your usual products",zh:"您的常购商品",es:"Sus productos habituales"},
+  qty_type:{fr:"Saisir la quantité",en:"Type the quantity",zh:"输入数量",es:"Escribir la cantidad"},
+  su_name:{fr:"Votre nom ou celui de l'établissement",en:"Your name or business name",zh:"您的姓名或店名",es:"Su nombre o el del negocio"},
+  su_zone:{fr:"Quartier de livraison",en:"Delivery area",zh:"配送区域",es:"Barrio de entrega"},
+  su_phone:{fr:"Téléphone (WhatsApp)",en:"Phone (WhatsApp)",zh:"电话 (WhatsApp)",es:"Teléfono (WhatsApp)"},
+  su_type:{fr:"Type d'établissement (facultatif)",en:"Type of business (optional)",zh:"商户类型（可选）",es:"Tipo de negocio (opcional)"},
+  su_type0:{fr:"Choisir",en:"Choose",zh:"选择",es:"Elegir"},
+  su_min:{fr:"6 caractères minimum",en:"6 characters minimum",zh:"至少 6 个字符",es:"6 caracteres mínimo"},
+  su_go:{fr:"Créer mon compte",en:"Create my account",zh:"创建账户",es:"Crear mi cuenta"},
+  su_go_cart:{fr:"Créer mon compte et continuer",en:"Create my account and continue",zh:"创建账户并继续",es:"Crear mi cuenta y continuar"},
+  su_typo:{fr:"Vouliez-vous écrire",en:"Did you mean",zh:"您是否想输入",es:"¿Quiso decir"},
+  pw_show:{fr:"Afficher",en:"Show",zh:"显示",es:"Mostrar"},
+  pw_hide:{fr:"Masquer",en:"Hide",zh:"隐藏",es:"Ocultar"},
+  vf_title:{fr:"Dernière étape : confirmez votre email",en:"Last step: confirm your email",zh:"最后一步：确认邮箱",es:"Último paso: confirme su email"},
+  vf_body:{fr:"Ouvrez le lien envoyé à {e}, puis revenez ici : la suite s'affiche toute seule. Pensez aux courriers indésirables.",en:"Open the link sent to {e}, then come back here: the next step appears by itself. Check your spam folder too.",zh:"请打开发送至 {e} 的链接，然后返回此处，页面会自动继续。也请查看垃圾邮件。",es:"Abra el enlace enviado a {e} y vuelva aquí: el siguiente paso aparece solo. Revise también el correo no deseado."},
+  vf_wait:{fr:"En attente de votre confirmation…",en:"Waiting for your confirmation…",zh:"等待您的确认…",es:"Esperando su confirmación…"},
+  vf_open:{fr:"Ouvrir ma messagerie",en:"Open my mailbox",zh:"打开我的邮箱",es:"Abrir mi correo"},
+  vf_done:{fr:"J'ai confirmé",en:"I have confirmed",zh:"我已确认",es:"Ya confirmé"},
+  vf_again:{fr:"Renvoyer l'email",en:"Resend the email",zh:"重新发送邮件",es:"Reenviar el email"},
+  vf_wrong:{fr:"Ce n'est pas la bonne adresse",en:"This is not the right address",zh:"邮箱地址有误",es:"No es la dirección correcta"},
+  vf_later:{fr:"Plus tard",en:"Later",zh:"稍后",es:"Más tarde"},
   my_prices_tab:{fr:"Mes tarifs",en:"My prices",zh:"我的价格",es:"Mis precios"},
   prices_pending:{fr:"Vos tarifs personnalisés apparaîtront ici dès que votre compte sera relié à votre fiche client. Contactez votre conseiller pour l'associer.",en:"Your personalized rates will appear once your account is linked to your client record. Contact your advisor.",zh:"账户关联到客户档案后，您的专属价格将显示在此。请联系顾问。",es:"Sus tarifas personalizadas aparecerán cuando su cuenta esté vinculada a su ficha de cliente. Contacte a su asesor."},
   prices_loading:{fr:"Chargement de vos tarifs…",en:"Loading your rates…",zh:"正在加载您的价格…",es:"Cargando sus tarifas…"},
@@ -1779,6 +1853,8 @@ const fmt = n => (Math.round(n)||0).toLocaleString("fr-FR")+" F";
 const today = () => new Date().toISOString().slice(0,10);
 const nowISO = () => new Date().toISOString();
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+/* Cinq caractères au hasard : le début de uid() est l'heure, identique pour toutes les commandes d'une même minute. */
+const refCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[b%32]).join("");
 function toast(m){ const t=el("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2600); }
 
 /* ---------- Hash léger (offuscation mot de passe portail) ---------- */
@@ -1826,25 +1902,51 @@ async function recheckVerified(){
   const u=fbUser(); if(!u) return false;
   try{ await u.reload(); await u.getIdToken(true); }catch(e){}
   const ok=!!(fbUser() && fbUser().emailVerified);
-  if(ok){ closeModal(); toast("Email confirmé ✓"); myPricingTried=false; _myDataCache=null;
+  if(ok){ const next = el("vf-modal") ? _vfNext : null; _vfNext=null; vfStop();
+    closeModal(); toast("Email confirmé ✓"); myPricingTried=false; _myDataCache=null;
+    const vb=el("vf-banner"); if(vb) vb.remove();
     if(session && session.kind==="client"){ detachOrdersLive(); attachOrdersLive(); }
-    loadMyPricing().then(()=>{ if(view==="client") renderAcctBody(); }); }
+    loadMyPricing().then(async ()=>{ if(view==="client") await renderAcctBody(); if(next) next(); }); }
   else toast("Email pas encore confirmé — ouvrez le lien reçu par email.");
   return ok;
 }
 window.sendVerify=sendVerify; window.recheckVerified=recheckVerified;
 /* Commander, demander un devis ou négocier exige un email confirmé (anti-usurpation, A-06) */
-function requireVerified(){
+/* « next » : ce que le client voulait faire. Il reprend tout seul dès que l'email est confirmé. */
+let _vfNext=null, _vfT=null, _vfEnd=0, _vfBusy=false;
+const VF_BOX = { "gmail.com":"https://mail.google.com/", "outlook.com":"https://outlook.live.com/mail/", "outlook.fr":"https://outlook.live.com/mail/", "hotmail.com":"https://outlook.live.com/mail/", "hotmail.fr":"https://outlook.live.com/mail/", "live.fr":"https://outlook.live.com/mail/", "live.com":"https://outlook.live.com/mail/", "yahoo.com":"https://mail.yahoo.com/", "yahoo.fr":"https://mail.yahoo.com/", "icloud.com":"https://www.icloud.com/mail" };
+function requireVerified(next){
   if(emailVerified()) return true;
-  const u=fbUser();
-  openModal(`<h3 style="color:var(--bleu)">Confirmez votre email</h3>
-    <p style="margin:8px 0">Pour protéger votre compte, confirmez d'abord votre adresse <b>${esc((u&&u.email)||"")}</b> : ouvrez le lien reçu par email (pensez aux courriers indésirables).</p>
-    <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="recheckVerified()">J'ai confirmé</button><button class="btn ghost" onclick="sendVerify()">Renvoyer l'email</button><button class="btn ghost" onclick="closeModal()">Plus tard</button></div>`);
+  const u=fbUser(), mail=String((u&&u.email)||""), box=VF_BOX[mail.split("@")[1]];
+  _vfNext = typeof next==="function" ? next : null;
+  openModal(`<div id="vf-modal"><h3 style="color:var(--bleu)">${t("vf_title")}</h3>
+    <p style="margin:8px 0">${esc(t("vf_body")).replace("{e}",`<b>${esc(mail)}</b>`)}</p>
+    <p class="vf-wait" role="status">${ckI("spin",16)}${t("vf_wait")}</p>
+    <div class="vf-a">${box?`<a class="btn" href="${box}" target="_blank" rel="noopener">${t("vf_open")}</a>`:""}<button class="btn ${box?"ghost":""}" onclick="recheckVerified()">${t("vf_done")}</button><button class="btn ghost" onclick="sendVerify()">${t("vf_again")}</button></div>
+    <div class="vf-l"><button class="more" onclick="vfWrong()">${t("vf_wrong")}</button><button class="more" onclick="closeModal()">${t("vf_later")}</button></div></div>`);
+  vfWatch();
   return false;
 }
+function vfStop(){ clearInterval(_vfT); _vfT=null; }
+/* Regarde toutes les 5 s, dix minutes au plus et seulement page visible, si le lien reçu a été ouvert. */
+function vfWatch(){ _vfEnd=Date.now()+6e5; if(!_vfT) _vfT=setInterval(vfTick, 5000); }
+async function vfTick(){
+  const u=fbUser();
+  if(!u || !session || u.emailVerified || Date.now()>_vfEnd) return vfStop();
+  if(document.hidden || _vfBusy) return;
+  _vfBusy=true;
+  try{ await u.reload(); }catch(e){}
+  _vfBusy=false;
+  const v=fbUser(); if(v && v.uid===u.uid && v.emailVerified) recheckVerified();
+}
+["focus","visibilitychange"].forEach(e=>(e==="focus"?window:document).addEventListener(e, ()=>{ if(!document.hidden && session && fbUser() && !emailVerified()){ vfWatch(); vfTick(); } }));
+/* Adresse mal saisie : on recommence l'inscription sans perdre le panier. */
+function vfWrong(){ const keep=cart.slice(); closeModal(); vfStop(); logout(); cart=keep; cartSave(); wantCart=!!keep.length; go("client-auth"); switchAuth("signup"); }
+window.vfWrong=vfWrong;
 function verifyBannerHTML(){
   if(emailVerified() || !session) return "";
-  return `<div style="background:#FFF6E5;border:1px solid #F0C36D;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px">
+  vfWatch();
+  return `<div id="vf-banner" style="background:#FFF6E5;color:#3B2A1C;border:1px solid #F0C36D;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px">
     <b>Confirmez votre email</b> pour voir vos tarifs, commander et demander des devis. <a href="#" onclick="sendVerify();return false" style="color:var(--terra)">Renvoyer l'email</a> · <a href="#" onclick="recheckVerified();return false" style="color:var(--terra)">J'ai confirmé</a></div>`;
 }
 async function dbSignUp(kind, payload){
@@ -2036,10 +2138,11 @@ function vMobileHomeP(){
   return `
   <div class="mp-hero">
     <h1 class="mp-hi">${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
-    <div class="mp-search">${srBoxHTML()}</div>
+    <div class="mp-search">${srBoxHTML()}</div><div class="rn-slot">${rnCardHTML()}</div>
     ${heroSceneHTML()}
   </div>
   <div id="ann-box">${announcementsHTML()}</div>
+  <div class="usual-slot">${usualHTML()}</div>
   <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
   ${homeRowsHTML()}
   <section class="mp-links"><div class="wrap">
@@ -2207,7 +2310,7 @@ function vHome(){
     <div class="hero-t">
       <h1>${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
       <p>${t("hero_sub")}</p>
-      ${srBoxHTML()}
+      ${srBoxHTML()}<div class="rn-slot">${rnCardHTML()}</div>
       <div class="actions">
         <button class="btn lg" onclick="srGo('')">${t("hero_cta2")}</button>
         <button class="btn lg ghost" onclick="go('${session?session.kind:"client-auth"}')">${session?t("nav_myspace"):t("nav_client")}</button>
@@ -2217,6 +2320,7 @@ function vHome(){
     ${heroSceneHTML()}
   </div></div>
   <div id="ann-box">${announcementsHTML()}</div>
+  <div class="usual-slot">${usualHTML()}</div>
   <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
   ${homeRowsHTML()}${whyHTML()}${supBandHTML()}`;
 }
@@ -2283,7 +2387,7 @@ async function submitNego(){
   if(!prod||!(price>0)) return toast(t("nego_price")+" ?");
   _negoSubmitting=true;
   try{
-    const ref="NEG-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+    const ref="NEG-"+new Date().getFullYear()+"-"+refCode();
     await dbInsert("portal_devis",{ id:uid(), ref, kind:"nego", client_id:session.id||"", client_name:session.name||"", client_email:session.email||"", client_phone:(session&&session.phone)||"",
       items:[{name:prod, family:"", qty}], askedPrice:price, note:"PROPOSITION CLIENT : "+money(price)+" / unité"+((el("ng-note")&&el("ng-note").value.trim())?(" — "+el("ng-note").value.trim()):""),
       estTotal:price*qty, status:"new", created:nowISO() });
@@ -2324,20 +2428,146 @@ function myPricesHTML(){
     </table></div>
     <p class="muted" style="margin-top:10px;font-size:13px">${t("prices_foot")}</p>`;
 }
-function reorderFrom(id){
-  const o=_ordersCache[id]; if(!o||!Array.isArray(o.items)) return;
-  let skipped=0;
-  o.items.forEach(it=>{
-    const prod = catalogProducts.find(p=>(it.productId!=null && String(p.id)===String(it.productId))) || catalogProducts.find(p=>p.name===it.name);
-    if(catalogProducts.length && !prod){ skipped++; return; }        // article retiré du catalogue
-    const name = prod ? prod.name : it.name;
-    const ex=cart.find(l=>l.name===name); if(ex) ex.qty+=(+it.qty||1); else cart.push({name, family:(prod&&prod.family)||it.family||"", qty:+it.qty||1});
-  });
-  cartSave();
-  if(skipped) setTimeout(()=>toast(skipped+" article(s) n'est plus au catalogue"), 1200);
-  acctTab="new"; if(view!=="client"){ go("client"); } else { render(); } toast(t("reorder_done"));
+/* ============================================================
+   RENOUVELER UNE COMMANDE (24/12/2026)
+   Une seule feuille : les articles de la commande passée aux prix et au stock du jour, la livraison reprise, un envoi.
+   Le panier en cours n'est pas touché. Ce qui manque ou a changé de prix est écrit sur la ligne, jamais corrigé en silence.
+   Mêmes règles que le panier : prix par unitPriceFor(), demande « new » validée ensuite par DISTRIVIA.
+   ============================================================ */
+let rn=null;                        // { key, ref, date, lines:[{name,family,want,old,prix}], form, open, busy, ready, err }
+let _rnPend=null;                   // { sig, row } : un nouvel essai du même contenu garde le même identifiant
+function clientOrders(){ return session && session.kind==="client" ? Object.values(_ordersCache) : []; }
+function lastOrder(){
+  const l=clientOrders().filter(o=>o.stage!=="cancelled" && (o.items||[]).some(i=>i.name)); if(!l.length) return null;
+  const at=o=>(o.raw&&o.raw.created)||"", d=l.reduce((m,o)=>String(o.date)>m?String(o.date):m,"");
+  return l.filter(o=>String(o.date)===d).sort((a,b)=>at(b).localeCompare(at(a)) || String(b.ref).localeCompare(String(a.ref)))[0];
 }
-window.reorderFrom=reorderFrom;
+function rnProd(i){ return (i.productId!=null && catalogProducts.find(p=>String(p.id)===String(i.productId))) || ckProd(i.name); }
+function rnCount(n){ return n>1?t("rn_n").replace("{n}",n):t("rn_n1"); }
+function rnCardHTML(){
+  const o=lastOrder(); if(!o) return "";
+  const it=o.items.filter(i=>i.name);
+  return `<div class="rn-card"><div class="rn-c-t"><b>${t("rn_last")}</b><span>${[frD(o.date),rnCount(it.length)].filter(Boolean).join(" · ")}</span></div>
+    <div class="rn-c-p" aria-hidden="true">${it.slice(0,4).map(i=>{ const p=rnProd(i)||i; return `<span class="ck-th ${artTint(p.family||i.family)}">${thumbHTML(p)}</span>`; }).join("")}${it.length>4?`<i>+${it.length-4}</i>`:""}</div>
+    <button class="btn" onclick="renewOpen('${esc(o.key)}')">${ckI("refresh",16)}${t("reorder")}</button></div>`;
+}
+function usualHTML(){
+  if(!session || session.kind!=="client") return "";
+  const l=frequentProducts(12, clientOrders()).map(f=>ckProd(f.name)).filter(p=>p && !(typeof p.stock==="number"&&p.stock<=0)).slice(0,4);
+  return l.length?`<section class="hrow usual"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("home_usual")}</h2></div><div class="cat-grid">${l.map(p=>catCardHTML(p,p.family)).join("")}</div></div></section>`:"";
+}
+/* L'accueil s'affiche tout de suite ; la dernière commande s'y ajoute dès qu'elle est lue. */
+async function rnHome(){
+  if(!session || session.kind!=="client" || Object.keys(_ordersCache).length) return;
+  try{ await loadClientSnapshot(); }catch(e){ return; }
+  if(view!=="home") return;
+  document.querySelectorAll(".rn-slot").forEach(x=>x.innerHTML=rnCardHTML());
+  document.querySelectorAll(".usual-slot").forEach(x=>x.innerHTML=usualHTML());
+}
+/* Coordonnées déjà connues : commande passée, adresse enregistrée, puis inscription. Rien n'est à retaper. */
+function myPhone(){ const p=_profDoc||{}; return (session&&session.phone)||p.phone||(p.details&&p.details.phone)||""; }
+function myZone(){ const a=myAddresses&&myAddresses[0], p=_profDoc||{}; return (a&&[a.zone,a.details].filter(Boolean).join(", "))||(session&&session.zone)||(p.details&&p.details.zone)||""; }
+
+function rnLine(l){                 // état du jour d'une ligne, recalculé à chaque affichage
+  const p=rnProd(l), st=p&&typeof p.stock==="number"?p.stock:null;
+  if(!p) return catalogProducts.length ? { k:"gone", q:0 } : { k:"wait", q:l.want, pu:null };
+  if(st!=null && st<=0) return { k:"out", q:0, p };
+  return { k:"ok", p, st, q:st!=null?Math.min(l.want,st):l.want, pu:unitPriceFor(p) };
+}
+function rnOrderLines(){ return rn.lines.map(l=>({ l, s:rnLine(l) })).filter(x=>x.s.k==="ok" && x.s.q>0); }
+function rnSig(){ return JSON.stringify(rnOrderLines().map(({s})=>[s.p.name,s.q,s.pu])); }
+async function renewOpen(key){
+  const o=_ordersCache[key]; if(!o || !Array.isArray(o.items)) return;
+  const m=new Map();                // un produit présent sur deux lignes ne compte qu'une fois, quantités additionnées
+  o.items.forEach(i=>{ if(!i.name) return; const p=rnProd(i), n=p?p.name:i.name, q=Math.max(1,Math.round(+i.qty||1)), e=m.get(n);
+    if(e){ e.want+=q; e.old+=q; } else m.set(n,{ name:n, productId:p?p.id:i.productId, family:(p&&p.family)||i.family||"", want:q, old:q, prix:i.price!=null&&+i.price>0?+i.price:null }); });
+  const me=rn={ key, ref:o.ref, date:o.date, lines:[...m.values()], form:{ delivery:o.delivery==="pickup"?"pickup":"delivery", zone:o.zone||null, phone:(o.raw&&o.raw.client_phone)||null, note:"" }, open:false, busy:false, ready:false, err:"" };
+  rnShow();
+  await Promise.all([ ckRefreshCatalog(false), loadAddresses().catch(()=>[]), loadClientProfileDoc().catch(()=>null), myPricingTried?null:loadMyPricing() ]).catch(()=>{});
+  if(rn!==me) return;
+  me.ready=true; if(me.form.zone==null) me.form.zone=myZone(); if(me.form.phone==null) me.form.phone=myPhone();
+  rnDraw(true);
+}
+window.renewOpen=renewOpen;
+function rnShow(){
+  openModal(`<div id="rn" class="rn"><div class="rn-h"><h3 id="rn-t" tabindex="-1">${t("rn_title")}</h3><button class="x" onclick="closeModal()" aria-label="${t("rn_close")}">×</button>
+    <p>${esc(t("rn_sub")).replace("{ref}",esc(rn.ref)).replace("{d}",esc(frD(rn.date)))}</p></div><div class="rn-b"><div id="rn-l"></div><div id="rn-d"></div></div><div id="rn-f" class="rn-f"></div></div>`);
+  const m=el("rn").parentNode; m.classList.add("rn-modal"); m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-labelledby","rn-t");
+  const r=el("rn");
+  r.onclick=e=>{ const b=e.target.closest("[data-rn]"); if(!b||b.disabled||rn.busy) return; const [a,i]=b.dataset.rn.split("|"), l=rn.lines[+i];
+    if(a==="p"||a==="m"){ const s=rnLine(l); l.want=Math.max(0,s.q+(a==="p"?1:-1)); l.touch=true; rn.err=""; rnDraw(); const n=r.querySelector(`[data-rn="${a}|${i}"]:not(:disabled)`)||r.querySelector(`[data-rnq="${i}"]`)||r.querySelector(`[data-rn="b|${i}"]`); if(n) n.focus({preventScroll:true}); }
+    if(a==="b"){ l.want=l.old; l.touch=false; rnDraw(); }
+    if(a==="edit"){ rn.open=true; rnDraw(true); const z=el("rn-zone"); if(z) z.focus(); }
+    if(a==="send") renewSend();
+    if(a==="cart") rnToCart(); };
+  r.onchange=e=>{ const x=e.target;
+    if(x.dataset.rnq!=null){ const l=rn.lines[+x.dataset.rnq], z=+x.value.trim()===0 && x.value.trim()!==""; if(z){ l.want=0; l.touch=true; }
+      setTimeout(()=>{ if(!rn || !el("rn") || (document.activeElement&&document.activeElement.dataset.rnq!=null)) return; rnRows(); if(z) rnFoot(); }, 250); }   // différé : ne pas perdre l'appui en cours sur un autre bouton
+    if(x.name==="rn-del"){ rn.form.delivery=x.value; rnDraw(true); }
+    if(x.id==="rn-addr"){ const a=(myAddresses||[])[+x.value]; if(x.value!==""&&a){ rn.form.zone=[a.zone,a.details].filter(Boolean).join(", "); if(a.phone) rn.form.phone=a.phone; rnDraw(true); } } };
+  r.oninput=e=>{ const q=e.target.dataset.rnq, v=e.target.value.trim();   // le total suit la frappe ; la ligne est refaite à la sortie du champ
+    if(q!=null && /^\d+$/.test(v) && +v>0){ const l=rn.lines[+q]; l.want=Math.min(CK_MAX,+v); l.touch=true; rn.err=""; rnFoot(); }
+    if(e.target.id==="rn-zone"){ rn.form.zone=e.target.value; e.target.classList.remove("is-err"); } if(e.target.id==="rn-phone") rn.form.phone=e.target.value; if(e.target.id==="rn-note") rn.form.note=e.target.value; };
+  r.onkeydown=e=>{ if(e.key==="Enter" && e.target.dataset.rnq!=null) e.target.blur(); if(e.key==="Escape") closeModal(); };
+  rnDraw(true); el("rn-t").focus({preventScroll:true});
+}
+function rnDraw(deliv){ if(!rn || !el("rn")) return; rnRows(); if(deliv) rnDeliv(); rnFoot(); }
+function rnRows(){
+  el("rn-l").innerHTML=rn.lines.map((l,i)=>{ const s=rnLine(l), n=s.p?shortName(s.p):l.name, notes=[];
+    if(s.k==="gone") notes.push(t("rn_gone")); else if(s.k==="out") notes.push(t("rn_out")); else if(s.q<1) notes.push(t("rn_zero"));
+    else { if(s.st!=null && l.want>s.st) notes.push((l.touch?t("rn_max"):t("rn_short")).replace("{a}",l.old).replace("{b}",s.st));
+      if(rn.ready && s.pu!=null && l.prix!=null && Math.round(l.prix)!==Math.round(s.pu)) notes.push(t("rn_was").replace("{p}",money(l.prix))); }
+    const off=s.k==="gone"||s.k==="out"||s.q<1;
+    return `<div class="rn-l${off?" off":""}"><span class="ck-th ${artTint(l.family)}">${thumbHTML(s.p||l)}</span>
+      <div class="rn-n"><b>${esc(n)}</b>${off?"":`<span>${s.pu!=null?money(s.pu)+perUnit(s.p):(s.k==="wait"?"":t("rn_noprice"))}</span>`}${notes.map(x=>`<em>${esc(x)}</em>`).join("")}</div>
+      ${s.k==="gone"||s.k==="out"?"":s.q<1?`<button class="more" data-rn="b|${i}">${t("rn_back")}</button>`:`<div class="rn-q" role="group" aria-label="${t("pd_qty")}"><button data-rn="m|${i}" aria-label="${t("pd_less")} : ${esc(n)}">${ckI(s.q>1?"minus":"trash",15)}</button><input data-rnq="${i}" type="text" inputmode="numeric" value="${s.q}" aria-label="${t("pd_qty")} : ${esc(n)}"><button data-rn="p|${i}" ${s.st!=null&&s.q>=s.st?"disabled":""} aria-label="${t("pd_more")} : ${esc(n)}">${ckI("plus",15)}</button></div>`}
+    </div>`; }).join("");
+}
+function rnDeliv(){
+  const F=rn.form, pick=F.delivery==="pickup", miss=rn.ready && !pick && !String(F.zone||"").trim(); if(miss) rn.open=true;
+  el("rn-d").innerHTML = !rn.open
+      ? `<div class="rn-dl">${ckI(pick?"store":"truck",18)}<div><b>${pick?t("delivery_pickup"):t("rn_deliv")}</b><span>${esc([pick?"":F.zone,F.phone].filter(Boolean).join(" · "))}</span></div><button class="more" data-rn="edit">${t("rn_edit")}</button></div>`
+      : `<div class="rn-df"><div class="rn-seg">${[["delivery","truck",t("delivery_home")],["pickup","store",t("delivery_pickup")]].map(([v,ic,l])=>`<label class="${F.delivery===v?"on":""}"><input type="radio" name="rn-del" value="${v}" ${F.delivery===v?"checked":""}>${ckI(ic,16)}<span>${l}</span></label>`).join("")}</div>
+        ${pick?"":`${(myAddresses||[]).length>1?`<label for="rn-addr">Adresse enregistrée</label><select id="rn-addr"><option value="">— Choisir —</option>${myAddresses.map((a,k)=>`<option value="${k}">${esc(addrLabel(a))}</option>`).join("")}</select>`:""}
+        <label for="rn-zone">${t("delivery_zone")}</label><input id="rn-zone" value="${esc(F.zone||"")}" placeholder="${t("delivery_zone_ph")}" autocomplete="street-address">`}
+        <label for="rn-phone">${t("phone_label")}</label><input id="rn-phone" type="tel" value="${esc(F.phone||"")}" placeholder="+221 77 …" autocomplete="tel">
+        <label for="rn-note">${t("note_label")}</label><input id="rn-note" value="${esc(F.note||"")}" placeholder="${t("note_ph")}"></div>`;
+}
+function rnFoot(){
+  rn.vu=rnSig();                                        // ce que le client a sous les yeux
+  const ok=rnOrderLines(), tot=ok.reduce((a,{s})=>a+(s.pu!=null?s.pu*s.q:0),0), sans=ok.some(x=>x.s.pu==null), can=ok.length&&rn.ready&&!rn.busy;
+  el("rn-f").innerHTML=`${rn.err?`<div class="rn-err" role="alert">${ckI("warn",16)}<span>${esc(rn.err)}</span></div>`:""}
+    ${rn.ready&&!ok.length&&!rn.lines.some(l=>rnLine(l).k==="ok")?`<div class="rn-err">${ckI("warn",16)}<span>${t("rn_none")}</span></div>`:""}
+    <div class="rn-t"><span>${t("cart_estimate")}${tot&&sans?` <small>(${t("rn_partial")})</small>`:""}</span><b>${tot?money(tot):"—"}</b></div>
+    <button class="ck-cta" id="rn-send" data-rn="send" ${can?"":"disabled"} aria-busy="${rn.busy||!rn.ready}">${!rn.ready?ckI("spin",18)+t("rn_check"):rn.busy?ckI("spin",18)+t("rn_sending"):t("rn_send")}</button>
+    <p>${t("rn_foot")}</p>${ok.length?`<button class="more" data-rn="cart">${t("rn_tocart")}</button>`:""}`;
+}
+function rnToCart(){
+  cartAdopt();
+  rnOrderLines().forEach(({s})=>cartPut(s.p, s.q));
+  closeModal(); rn=null; acctTab="new"; if(view!=="client") go("client"); else render(); toast(t("reorder_done"));
+}
+async function renewSend(){
+  const me=rn; if(!me || me.busy || _orderSubmitting) return;
+  if(!requireVerified(()=>{ if(rn===me){ me.err=""; rnShow(); } })) return;
+  if(me.form.delivery!=="pickup" && !String(me.form.zone||"").trim()){ me.open=true; rnDraw(true); const z=el("rn-zone"); if(z){ z.focus(); z.classList.add("is-err"); } return; }
+  if(navigator.onLine===false){ me.err=t("rn_offline"); rnDraw(); return; }
+  const vu=me.vu;
+  _orderSubmitting=true; me.busy=true; me.err=""; rnDraw();
+  try{
+    await ckRefreshCatalog(true);
+    if(rn!==me || !el("rn")) return;                    // feuille fermée pendant la vérification : rien n'est envoyé
+    if(rnSig()!==vu){ me.err=t("rn_changed"); return; }
+    const lines=rnOrderLines().map(({s})=>({ name:s.p.name, family:s.p.family||"", qty:s.q })); if(!lines.length) return;
+    const sig=JSON.stringify([session.id,me.key,vu,me.form]);
+    if(!_rnPend || _rnPend.sig!==sig) _rnPend={ sig, row:orderRow(lines, me.form) };
+    const row=_rnPend.row;
+    await ckInsertOnce("portal_orders", row);
+    _rnPend=null; rn=null; orderSent(row);
+  }catch(e){ console.warn("renouvellement:", e); me.err=navigator.onLine===false?t("rn_offline"):t("rn_err"); }
+  finally{ _orderSubmitting=false; me.busy=false; if(rn===me) rnDraw(); }
+}
+
 window.myPricesHTML=myPricesHTML;
 
 function catIcon(n){ const f=FAMILIES.find(f=>f.name===n); return f&&f.emoji ? f.emoji : '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'; }
@@ -2549,9 +2779,25 @@ function pcBuyHTML(p){
   if(typeof p.stock==="number" && p.stock<=0) return `<button class="prod-add" disabled>${t("cat_unavailable")}</button>`;
   const q=pdInCart(p), k=esc(pdKey(p));
   if(!q) return `<button class="prod-add" data-pcstep="1" data-pck="${k}" aria-label="${esc(t("pd_add")+" : "+p.name)}">${ckI("plus",15)}${t("cat_order_btn")}</button>`;
-  return `<div class="pc-step" role="group" aria-label="${t("pd_qty")}"><button data-pcstep="-1" data-pck="${k}" aria-label="${t("pd_less")}">${ckI(q>1?"minus":"trash",15)}</button><b aria-live="polite">${q}</b><button data-pcstep="1" data-pck="${k}" ${pdMax(p)<1?"disabled":""} aria-label="${t("pd_more")}">${ckI("plus",15)}</button></div>`;
+  return `<div class="pc-step" role="group" aria-label="${t("pd_qty")}"><button data-pcstep="-1" data-pck="${k}" aria-label="${t("pd_less")}">${ckI(q>1?"minus":"trash",15)}</button><b role="button" tabindex="0" data-pcq="${k}" title="${t("qty_type")}" aria-label="${t("qty_type")} : ${q}">${q}</b><button data-pcstep="1" data-pck="${k}" ${pdMax(p)<1?"disabled":""} aria-label="${t("pd_more")}">${ckI("plus",15)}</button></div>`;
 }
-function pcRefresh(){ document.querySelectorAll("[data-pcb]").forEach(b=>{ const p=pdFind(b.dataset.pcb); if(p) b.innerHTML=pcBuyHTML(p); }); }
+/* Toucher le nombre permet de le saisir : 40 cartons sans 40 appuis. */
+function pcEdit(b){
+  const p=pdFind(b.dataset.pcq); if(!p) return;
+  const i=document.createElement("input"); i.type="text"; i.inputMode="numeric"; i.value=pdInCart(p); i.className="pc-in"; i.setAttribute("aria-label", t("pd_qty")+" : "+p.name);
+  let fait=false;
+  const fin=ok=>{ if(fait) return; fait=true; const v=i.value.trim();
+    if(ok && /^\d+$/.test(v)){ const n=Math.min(+v, typeof p.stock==="number"?p.stock:CK_MAX), l=cart.find(x=>x.name===p.name);
+      if(n<+v) toast(t("rn_max").replace("{b}",n));
+      if(n<1) cart=cart.filter(x=>x.name!==p.name); else if(l) l.qty=n; else cart.push({ name:p.name, family:p.family||"", qty:n });
+      cartSave(); }
+    b.textContent=pdInCart(p); i.replaceWith(b); setTimeout(pcRefresh, 250); };       // différé : ne pas perdre l'appui en cours sur + ou −
+  i.onblur=()=>fin(true); i.onkeydown=e=>{ if(e.key==="Enter") i.blur(); if(e.key==="Escape") fin(false); };
+  b.replaceWith(i); i.focus(); i.select();
+}
+document.addEventListener("click", e=>{ const b=e.target.closest && e.target.closest("[data-pcq]"); if(b) pcEdit(b); });
+document.addEventListener("keydown", e=>{ const b=e.key==="Enter" && e.target.closest && e.target.closest("[data-pcq]"); if(b){ e.preventDefault(); pcEdit(b); } });
+function pcRefresh(){ if(document.querySelector(".pc-in")) return; document.querySelectorAll("[data-pcb]").forEach(b=>{ const p=pdFind(b.dataset.pcb); if(p) b.innerHTML=pcBuyHTML(p); }); }
 document.addEventListener("click", e=>{
   const b=e.target.closest && e.target.closest("[data-pcstep]"); if(!b || b.disabled) return;
   const p=pdFind(b.dataset.pck), d=+b.dataset.pcstep; if(!p) return;
@@ -2997,8 +3243,8 @@ function vAuth(kind){
         <button class="more" onclick="go('${isClient?"supplier-auth":"client-auth"}')">${isClient?t("auth_is_sup"):t("auth_is_client")}</button></div>
       <div class="panel">
         <div class="acctnav">
-          <button class="active" id="tab-login" onclick="switchAuth('login')">${t("auth_login")}</button>
-          <button id="tab-signup" onclick="switchAuth('signup')">${t("auth_signup")}</button>
+          <button class="${authMode==="signup"?"":"active"}" id="tab-login" onclick="switchAuth('login')">${t("auth_login")}</button>
+          <button class="${authMode==="signup"?"active":""}" id="tab-signup" onclick="switchAuth('signup')">${t("auth_signup")}</button>
         </div>
         <div id="auth-body"></div>
       </div>
@@ -3038,19 +3284,35 @@ function renderAuthBody(){
       <div style="text-align:center;margin-top:10px"><a href="#" onclick="switchAuth('login');return false" style="color:var(--gris);font-size:13px;text-decoration:none">${t("auth_back_login")}</a></div>
       <div id="a-fb"></div>`;
   } else {
-    b.innerHTML=`<label>${isClient?"Nom / établissement":"Nom de l'entreprise"}</label><input id="a-name" placeholder="${isClient?"Ex. Restaurant Teranga":"Ex. Shenzhen Pack Co."}">
-      ${isClient
-        ? `<div class="grid2"><div><label>Type d'établissement</label><select id="a-type"><option>Restaurant / fast-food</option><option>Dibiterie / gargote</option><option>Traiteur / événementiel</option><option>Boulangerie</option><option>Boutique / revendeur</option><option>Clinique / pharmacie</option><option>Hôtel</option><option>Entreprise / école</option><option>Particulier</option></select></div>
-           <div><label>Zone / quartier</label><input id="a-zone" placeholder="Ex. Plateau"></div></div>`
-        : `<div class="grid2"><div><label>Pays</label><input id="a-country" placeholder="Ex. Chine, Maroc, Sénégal"></div>
-           <div><label>Catégorie fournie</label><input id="a-cat" placeholder="Ex. emballages kraft"></div></div>`}
-      <div class="grid2"><div><label>Téléphone (WhatsApp)</label><input id="a-phone" placeholder="+221 77 …"></div>
-        <div><label>Email</label><input id="a-email" type="email" autocomplete="email"></div></div>
-      <label>Mot de passe</label><input id="a-pass" type="password" autocomplete="new-password" placeholder="min. 6 caractères">
-      <button class="btn full" style="margin-top:18px" onclick="doSignup('${kind}')">Créer mon compte</button>
-      <div id="a-fb"></div>`;
+    const pass=`<label for="a-pass">${t("auth_pass")}</label><input id="a-pass" type="password" autocomplete="new-password" placeholder="${t("su_min")}">`,
+      mail=`<label for="a-email">${t("auth_email")}</label><input id="a-email" type="email" inputmode="email" autocomplete="email" onblur="suTypo()"><div id="a-typo"></div>`,
+      tel=ph=>`<label for="a-phone">${t("su_phone")}</label><input id="a-phone" type="tel" autocomplete="tel" placeholder="${ph}">`;
+    b.innerHTML=(isClient
+      ? `<label for="a-name">${t("su_name")}</label><input id="a-name" autocomplete="name" placeholder="Ex. Restaurant Teranga">
+         <div class="grid2"><div>${tel("+221 77 …")}</div><div><label for="a-zone">${t("su_zone")}</label><input id="a-zone" autocomplete="address-level3" placeholder="Ex. Plateau"></div></div>
+         ${mail}${pass}
+         <label for="a-type">${t("su_type")}</label><select id="a-type"><option value="">${t("su_type0")}</option>${["Restaurant / fast-food","Dibiterie / gargote","Traiteur / événementiel","Boulangerie","Boutique / revendeur","Clinique / pharmacie","Hôtel","Entreprise / école","Particulier"].map(x=>`<option>${x}</option>`).join("")}</select>`
+      : `<label for="a-name">Nom de l'entreprise</label><input id="a-name" autocomplete="organization" placeholder="Ex. Shenzhen Pack Co.">
+         <div class="grid2"><div><label for="a-country">Pays</label><input id="a-country" autocomplete="country-name" placeholder="Ex. Chine, Maroc, Sénégal"></div>
+         <div><label for="a-cat">Catégorie fournie</label><input id="a-cat" placeholder="Ex. emballages kraft"></div></div>${tel("+221 77 …")}${mail}${pass}`)
+      + `<button class="btn full" id="a-go" style="margin-top:18px" onclick="doSignup('${kind}')">${isClient&&cart.length?t("su_go_cart"):t("su_go")}</button><div id="a-fb"></div>`;
   }
+  const pw=el("a-pass");
+  if(pw){ const w=document.createElement("div"); w.className="pw"; pw.replaceWith(w); w.append(pw);
+    const e=document.createElement("button"); e.type="button"; e.textContent=t("pw_show"); w.append(e);
+    e.onclick=()=>{ const v=pw.type==="password"; pw.type=v?"text":"password"; e.textContent=t(v?"pw_hide":"pw_show"); e.__cooldown=false; }; }
+  b.onkeydown=e=>{ if(e.key!=="Enter" || e.target.tagName!=="INPUT") return; e.preventDefault(); const g=b.querySelector(".btn.full"); if(g) g.click(); };
 }
+/* Une faute dans l'adresse bloque le client : le lien de confirmation n'arrive jamais. */
+const MAIL_FIX={ "gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.fr":"gmail.com","gmaill.com":"gmail.com","gnail.com":"gmail.com","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmail.con":"hotmail.com","yaho.fr":"yahoo.fr","yaho.com":"yahoo.com","yahou.fr":"yahoo.fr","yahoo.con":"yahoo.com","outlok.com":"outlook.com","outlook.con":"outlook.com" };
+function suTypo(){
+  const i=el("a-email"), o=el("a-typo"); if(!i||!o) return; o.innerHTML="";
+  const [n,d]=i.value.trim().toLowerCase().split("@"), f=MAIL_FIX[d]; if(!f) return;
+  const b=document.createElement("button"); b.type="button"; b.className="more"; b.textContent=t("su_typo")+" "+n+"@"+f+" ?"; b.onclick=()=>{ i.value=n+"@"+f; o.innerHTML=""; }; o.append(b);
+}
+window.suTypo=suTypo;
+/* Appareil où un compte s'est déjà connecté : « Se connecter » d'abord ; sinon, avec un panier, « Créer un compte ». */
+function knownDevice(v){ try{ if(v) localStorage.setItem("distrivia-known","1"); return localStorage.getItem("distrivia-known")==="1"; }catch(e){ return true; } }
 async function doLogin(kind){
   const email=el("a-email").value.trim().toLowerCase(), pass=el("a-pass").value;
   if(!email||!pass){ el("a-fb").innerHTML=`<div class="err">Email et mot de passe requis.</div>`; return; }
@@ -3058,7 +3320,7 @@ async function doLogin(kind){
   try{
     const acc=await dbSignIn(kind, email, pass);
     detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
-    session={ kind, id:acc.id, name:acc.name, email:acc.email };
+    session={ kind, id:acc.id, name:acc.name, email:acc.email }; knownDevice(true);
     saveSession(); acctTab = kind==="client"?(wantCart&&cart.length?"new":"home"):"quotes"; wantCart=false; go(kind); toast("Bienvenue, "+acc.name);
     // catalogue en arrière-plan (ne bloque pas l'affichage)
     loadMyPricing().then(()=>loadCatalog()).then(()=>{ if(view==="client") renderAcctBody(); else if(view==="catalog") rerenderCatalog(); });
@@ -3077,8 +3339,8 @@ async function doSignup(kind){
   try{
     const acc=await dbSignUp(kind, payload);
     detachOrdersLive(); myPricing=null; myPricingTried=false;   // phase 0 (A-09) : rien du compte précédent
-    session={ kind, id:acc.id, name:acc.name, email:acc.email };
-    saveSession(); acctTab=isClient?(wantCart&&cart.length?"new":"home"):"quotes"; wantCart=false; go(kind); toast("Compte créé. Bienvenue, "+name+" !");
+    session={ kind, id:acc.id, name:acc.name, email:acc.email }; knownDevice(true);
+    saveSession(); acctTab=isClient?(cart.length?"new":"home"):"quotes"; wantCart=false; go(kind); toast("Compte créé. Bienvenue, "+name+" !");
     loadMyPricing().then(()=>loadCatalog()).then(()=>{ if(view==="client") renderAcctBody(); else if(view==="catalog") rerenderCatalog(); });
   }catch(e){ el("a-fb").innerHTML=`<div class="err">${esc(e.message||"Création impossible.")}</div>`; }
 }
@@ -3303,6 +3565,7 @@ async function clientHomeHTML(){
   setTimeout(updateBell, 0);
   if(!orders.length && !data) return `<div class="card" style="text-align:center"><h3 style="margin-bottom:8px">Bienvenue chez DISTRIVIA</h3><p class="muted" style="margin-bottom:14px">Votre tableau de bord se remplira dès votre première commande. Si vous êtes déjà client, demandez à DISTRIVIA de rattacher votre compte à l'adresse <b>${esc(session.email||"")}</b>.</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
   return `
+  ${rnCardHTML()}
   ${fin.overdue.length?`<div class="cs-alert warn"><b>${fin.overdue.length} échéance(s) dépassée(s) — ${money(fin.echu)}</b><span>Réglez ou déclarez votre paiement pour éviter un blocage des ventes à crédit.</span><button class="btn sm" onclick="openPayDecl()">Déclarer un paiement</button></div>`:""}
   ${fin.pendingProofs.length?`<div class="cs-alert info"><b>${fin.pendingProofs.length} paiement(s) déclaré(s) en cours de vérification — ${money(fin.pendingAmt)}</b><span>Ils seront déduits de votre solde dès confirmation par DISTRIVIA.</span></div>`:""}
   <div class="cs-kpis">
@@ -3329,7 +3592,6 @@ async function clientHomeHTML(){
   </div>
   <div class="cs-quick">
     <button class="btn" onclick="setTab('new')">Nouvelle commande</button>
-    ${last.length?`<button class="btn outline" onclick="reorderFrom('${esc(last[0].key)}')">Recommander ${esc(last[0].ref)}</button>`:""}
     ${fin.encours>0?`<button class="btn outline" onclick="openPayDecl()">Déclarer un paiement</button>`:""}
     <button class="btn outline" onclick="setTab('devis')">Mes devis</button>
     <button class="btn outline" onclick="setTab('claims')">Contacter DISTRIVIA</button>
@@ -3518,8 +3780,8 @@ function syncFavsToAccount(){
   clearTimeout(_favSyncT);
   _favSyncT=setTimeout(async ()=>{ try{ await fbReady(); const list=[...favs].slice(0,200); await fdb.collection("portal_clients").doc(session.id).update({ favorites:list }); if(_profDoc) _profDoc.favorites=list; }catch(e){ console.warn("favoris:", e); } }, 800);
 }
-function frequentProducts(limit){
-  const orders = (_csCache&&_csCache.orders) || [];
+function frequentProducts(limit, list){
+  const orders = list || (_csCache&&_csCache.orders) || [];
   const m={};
   orders.filter(o=>o.stage!=="cancelled").forEach(o=> (o.items||[]).forEach(i=>{ const n=i.name; if(!n) return; const x=(m[n]=m[n]||{name:n,qty:0,times:0,last:""}); x.qty+=+i.qty||0; x.times++; if(o.date>x.last) x.last=o.date; }));
   return Object.values(m).sort((a,b)=>b.times-a.times || b.qty-a.qty).slice(0,limit||8);
@@ -3596,7 +3858,8 @@ function buildMyOrders(web, data){
       confirmedAt:o.date||"", deliveredAt:o.deliveredDate||"", items:o.lines||[], total:o.total, estimated:false, paid:o.paid, due:o.due,
       invoiceNum:o.invoiceNum||"", blNum:o.blNum||"", delivery:o.deliveryMode==="pickup"?"pickup":"delivery", zone:"", note:"", deliveryNote:o.deliveryNote||"" });
   });
-  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || String(b.ref).localeCompare(String(a.ref)));
+  const at = o => (o.raw&&o.raw.created)||"";       // même jour : la plus récente d'abord
+  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || at(b).localeCompare(at(a)) || String(b.ref).localeCompare(String(a.ref)));
 }
 function stageLabel(st, channel){ return ({ new:t("ost_new"), confirmed:channel==="staff"?t("ost_saved"):t("ost_accepted"), shipping:t("ost_shipping"), delivered:t("ost_delivered"), paid:t("ost_paid"), cancelled:t("ost_cancelled") })[st] || st; }
 function stageBadge(st){ return ({ new:"new", confirmed:"confirmed", shipping:"shipping", delivered:"delivered", paid:"paid", cancelled:"cancelled" })[st] || "new"; }
@@ -3861,12 +4124,12 @@ function showOrder(id){
     <p class="muted" style="margin-top:8px">Mode : ${o.delivery==="pickup"?"Retrait entrepôt":"Livraison"} ${o.zone?"· "+esc(o.zone):""}</p>
     <div style="display:flex;gap:8px;margin-top:16px">
       ${!o.estimated&&o.paid>0?`<button class="btn outline" style="flex:1" onclick="closeModal();setTab('invoices')">${t("ord_invoice")}</button>`:""}
-      <button class="btn" style="flex:1" onclick="closeModal();reorderFrom('${esc(o.key)}')">${t("reorder")}</button>
+      <button class="btn" style="flex:1" onclick="renewOpen('${esc(o.key)}')">${t("reorder")}</button>
     </div>`);
 }
 function bindOrderDetails(){
   document.querySelectorAll("[data-vieworder]").forEach(b=> b.onclick = ()=> showOrder(b.dataset.vieworder));
-  document.querySelectorAll("[data-reorder]").forEach(b=> b.onclick = ()=> reorderFrom(b.dataset.reorder));
+  document.querySelectorAll("[data-reorder]").forEach(b=> b.onclick = ()=> renewOpen(b.dataset.reorder));
 }
 
 /* ===================================================================================================
@@ -4083,9 +4346,8 @@ function clientNewOrderHTML(){
   cartAdopt();
   const T = ckTotals(), fams = ckFams();
   const F = k => ckForm[k];
-  const defZone = (myAddresses&&myAddresses[0]&&[myAddresses[0].zone,myAddresses[0].details].filter(Boolean).join(", "))||(session&&session.zone)||"";
-  if(F("zone")===undefined) ckForm.zone = defZone;
-  if(F("phone")===undefined) ckForm.phone = (session&&session.phone)||"";
+  if(F("zone")===undefined) ckForm.zone = myZone()||undefined;
+  if(F("phone")===undefined) ckForm.phone = myPhone()||undefined;
   if(F("delivery")===undefined) ckForm.delivery = "delivery";
   const head = `<div class="ck-head" role="group" aria-label="${t("cart_title")}">
       <div class="ck-head-l">
@@ -4100,7 +4362,7 @@ function clientNewOrderHTML(){
   if(!cart.length){
     return `<div class="ck" data-ck="empty">${head}
       <div class="ck-card ck-empty">
-        <div class="ck-empty-ico">${ckI("cart",34)}</div>
+        ${rnCardHTML()||`<div class="ck-empty-ico">${ckI("cart",34)}</div>`}
         <h3>Votre panier est vide</h3>
         <p>Ajoutez des produits ci-dessous ou reprenez une commande passée depuis « ${t("tab_orders")} ».</p>
         <div class="ck-empty-a"><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
@@ -4267,7 +4529,7 @@ function cartRecapHTML(){
 let _orderSubmitting=false;
 async function submitOrder(){
   if(!cart.length || _orderSubmitting || ckBusy) return;
-  if(!requireVerified()) return;
+  if(!requireVerified(submitOrder)) return;
   if(!ckDeliveryOk()){ toast("Indiquez l'adresse de livraison ou choisissez le retrait en agence."); const z=el("o-zone"); if(z){ z.focus(); z.classList.add("is-err"); } return; }
   ckBusy = "check"; ckError = null; ckRefresh();
   await ckRefreshCatalog(true);              // prix et stocks les plus récents juste avant l'envoi
@@ -4287,31 +4549,35 @@ async function ckInsertOnce(table, row){
     throw e;
   }
 }
+/* Une demande de commande, depuis le panier ou un renouvellement : mêmes champs, lus par Gestion. */
+function orderRow(lines, F){
+  const pickup=F.delivery==="pickup"; let est=0, any=false;
+  const items=lines.map(l=>{ const prod=ckProd(l.name), pu=unitPriceFor(prod); if(pu!=null){ est+=pu*l.qty; any=true; }
+    return { name:l.name||"", family:l.family||"", qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:pu }; });
+  return { id:uid(), ref:"WEB-"+new Date().getFullYear()+"-"+refCode(), client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
+    client_phone:(F.phone||"").trim()||((session&&session.phone)||""), items, note:(F.note||"").trim(),
+    delivery:F.delivery||"delivery", zone:pickup?"":(F.zone||"").trim(), estTotal:any&&isFinite(est)?est:null, status:"new", created:nowISO() };
+}
+function orderSent(row){
+  if(row.delivery!=="pickup" && row.zone) rememberAddress(row.zone, row.client_phone).catch(()=>{});
+  acctTab="orders"; ordFilter="all"; if(view!=="client") go("client"); else render();
+  openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(row.ref)}</p><p class="muted">${t("ord_sent_body")}</p>
+      <button class="btn full" style="margin-top:16px" onclick="closeModal()">OK</button></div>`);
+}
 async function _doSubmitOrder(){
   if(!cart.length || _orderSubmitting) return;
   _orderSubmitting=true; ckBusy="order"; ckError=null; ckRefresh();
   try{
     const sig = ckSig();
     if(!_ckPending || _ckPending.sig!==sig || _ckPending.kind!=="order"){
-      const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
-      const row={ id:uid(), ref, client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
-        client_phone:(ckForm.phone||"").trim()||((session&&session.phone)||""),
-        items:cart.map(l=>{ const prod=ckProd(l.name);
-          return {name:l.name||"",family:l.family||"",qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:unitPriceFor(prod)}; }),
-        note:(ckForm.note||"").trim(),
-        delivery:ckForm.delivery||"delivery", zone:(ckForm.delivery==="pickup"?"":(ckForm.zone||"").trim()),
-        estTotal:(()=>{ const e=cartEstimate(); return (typeof e==="number"&&isFinite(e))?e:null; })(),
-        status:"new", created:nowISO() };
+      const row=orderRow(cart, ckForm);
       _ckPending = { sig, kind:"order", row };
     }
     const row = _ckPending.row;
     await ckInsertOnce("portal_orders", row);
     _ckPending = null;
-    if(row.delivery!=="pickup" && row.zone){ rememberAddress(row.zone, row.client_phone).catch(()=>{}); }
-    cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; acctTab="orders"; render();
-    openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-      <h3 style="color:var(--bleu)">${t("ord_sent_title")}</h3><p style="font-weight:800;color:var(--terra);margin:6px 0">${esc(row.ref)}</p><p class="muted">${t("ord_sent_body")}</p>
-      <button class="btn full" style="margin-top:16px" onclick="closeModal()">OK</button></div>`);
+    cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; orderSent(row);
   }catch(e){
     ckError = { kind:"order", msg: (navigator.onLine===false) ? "Vous êtes hors connexion. Réessayez dès le retour du réseau : la même commande sera envoyée, sans doublon." : ("Erreur : "+((e&&e.message)||"envoi impossible")+". Vous pouvez réessayer sans risque de doublon.") };
     toast("La commande n'a pas pu être envoyée");
@@ -4322,7 +4588,7 @@ async function _doSubmitOrder(){
 let _devisSubmitting=false;
 function submitDevis(){
   if(!cart.length || _devisSubmitting || ckBusy) return;
-  if(!requireVerified()) return;
+  if(!requireVerified(submitDevis)) return;
   confirmModal({ title:t("devis_send_q"), body:cartRecapHTML(), okLabel:t("devis_request") }, ()=>_doSubmitDevis());
 }
 async function _doSubmitDevis(){
@@ -4331,7 +4597,7 @@ async function _doSubmitDevis(){
   try{
     const sig = ckSig();
     if(!_ckPending || _ckPending.sig!==sig || _ckPending.kind!=="devis"){
-      const ref="DEV-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+      const ref="DEV-"+new Date().getFullYear()+"-"+refCode();
       const est=cartEstimate();
       const row={ id:uid(), ref, kind:"devis",
         client_id: session.id||"", client_name: session.name||"", client_email: session.email||"",
@@ -4489,7 +4755,7 @@ async function _doConvertDevis(docId){
       try{ await fbReady(); const fresh=await fdb.collection("portal_devis").doc(docId).get({source:"server"});
         if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; } }catch(e){}
     }
-    const ref="WEB-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+    const ref="WEB-"+new Date().getFullYear()+"-"+refCode();
     const items=(d.quoteLines&&d.quoteLines.length)
       ? d.quoteLines.map(l=>({name:l.name||"",family:"",qty:+l.qty||1}))
       : (d.items||[]).map(l=>({name:l.name||"",family:l.family||"",qty:+l.qty||1}));
@@ -4559,7 +4825,7 @@ let _liveUnsubs = [], _liveSid = null;
 function detachOrdersLive(){
   _liveUnsubs.forEach(u=>{ try{ u(); }catch(e){} });
   _liveUnsubs = []; _liveSid = null; _ordersLiveAttached = false;
-  _myDataCache = null; _stageSeen = null; myAddresses = null; _csCache = null; _profDoc = null; _notifCount = 0; finTab = "situation"; notifFilter = "all"; ordFilter = "all"; window.__stFrom = window.__stTo = undefined;
+  _myDataCache = null; _stageSeen = null; myAddresses = null; _csCache = null; _profDoc = null; _ordersCache = {}; rn = null; _rnPend = null; _notifCount = 0; finTab = "situation"; notifFilter = "all"; ordFilter = "all"; window.__stFrom = window.__stTo = undefined;
 }
 function attachOrdersLive(){
   if(!CONFIGURED || !session || session.kind!=="client") return;
@@ -4795,7 +5061,7 @@ async function submitQuote(){
   if(!product||!price){ el("q-fb").innerHTML=`<div class="err">Produit et prix sont requis.</div>`; return; }
   _quoteSubmitting=true;
   try{
-  const ref="COT-"+new Date().getFullYear()+"-"+uid().slice(0,5).toUpperCase();
+  const ref="COT-"+new Date().getFullYear()+"-"+refCode();
   const row={ id:uid(), ref, supplier_id:session.id||"", supplier_name:session.name||"", product, moq:el("q-moq").value.trim()||"",
     price, delay:el("q-delay").value.trim()||"", terms:el("q-terms").value.trim()||"", status:"pending", created:nowISO() };
   try{ await dbInsert("portal_quotes", row); acctTab="quotes"; render(); toast("Cotation "+ref+" envoyée ✓"); }
@@ -4806,12 +5072,21 @@ async function submitQuote(){
 /* ----- Profile ----- */
 /* ===== Phase 3 — carnet d'adresses de livraison (stocké dans le compte du client, portal_clients/{uid}) ===== */
 let myAddresses = null;
-async function loadAddresses(force){
-  if(myAddresses && !force) return myAddresses;
-  myAddresses = [];
-  if(!CONFIGURED || !session || session.kind!=="client") return myAddresses;
-  try{ await fbReady(); const d = await fdb.collection("portal_clients").doc(session.id).get(); myAddresses = (d.exists && Array.isArray(d.data().addresses)) ? d.data().addresses : []; }catch(e){ console.warn("adresses:", e); }
-  return myAddresses;
+/* Une seule lecture à la fois : un second affichage pendant la lecture voyait une liste vide et laissait l'adresse à retaper. */
+let _addrLoad=null;
+function loadAddresses(force){
+  if(myAddresses && !force) return Promise.resolve(myAddresses);
+  const sid=session&&session.id;
+  if(_addrLoad && _addrLoad.sid===sid) return _addrLoad.p;
+  const me=_addrLoad={ sid, p:null }; me.p=readAddresses(sid).finally(()=>{ if(_addrLoad===me) _addrLoad=null; });
+  return me.p;
+}
+async function readAddresses(sid){
+  if(!CONFIGURED || !session || session.kind!=="client") return myAddresses=[];
+  let l=null;
+  try{ await fbReady(); const d = await fdb.collection("portal_clients").doc(sid).get(); l = (d.exists && Array.isArray(d.data().addresses)) ? d.data().addresses : []; }catch(e){ console.warn("adresses:", e); }
+  if(!session || session.id!==sid) return [];           // compte changé pendant la lecture
+  return myAddresses = l || myAddresses || [];
 }
 async function saveAddresses(list){
   myAddresses = list.slice(0, 12);
@@ -4853,8 +5128,8 @@ function profileHTML(){
 /* ---------- Modal / nav helpers ---------- */
 function openModal(html){ el("modal").innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`; el("mbg").onclick=e=>{ if(e.target.id==="mbg") closeModal(); }; }
 function closeModal(){ el("modal").innerHTML=""; }
-function go(v){ if(view==="product" && v!=="product") pdLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode="login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
-function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); }
+function go(v){ if(view==="product" && v!=="product") pdLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
+function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
 function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
@@ -4866,7 +5141,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
 
 /* ---------- Boot ---------- */
 (async function boot(){
-  try{ const s=localStorage.getItem("distrivia-portail-session"); if(s){ session=JSON.parse(s); } }catch(e){}
+  try{ const s=localStorage.getItem("distrivia-portail-session"); if(s){ session=JSON.parse(s); knownDevice(true); } }catch(e){}
   // Catalogue depuis le cache : disponible instantanément, avant même Firebase
   try{ const c=localStorage.getItem("distrivia-portail-catalog"); if(c) catalogProducts=JSON.parse(c); }catch(e){}
   try{ const ct=localStorage.getItem("distrivia-portail-tiers"); if(ct) catalogTiers=JSON.parse(ct); }catch(e){}
