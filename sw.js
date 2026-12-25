@@ -10,7 +10,7 @@ const CACHE = PREFIX + VERSION;
 const EXT = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/ajax\/libs\/)/, EXT_CACHE = PREFIX + "bibliotheques-1";
 const ATTENTE_PAGE = 8000;   // serveur muet : la dernière version connue s'affiche après ce délai
 const LEGACY = ["distrivia-ws-v1", "distrivia-ws-v2"];   // ancien cache partagé entre les 3 apps
-const SHELL = ["./", "index.html", "manifest.json", "manifest-essais.json"];
+const SHELL = ["./", "index.html", "manifest.json", "manifest-essais.json", "partage/distrivia-pannes.js"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();

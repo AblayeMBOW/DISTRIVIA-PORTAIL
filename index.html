@@ -1514,6 +1514,18 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 </head>
 <body>
 <div id="app"></div>
+<script>/* Alerte en cas de panne : note les erreurs dès la première seconde, avant toute bibliothèque. partage/distrivia-pannes.js les trie,
+   prévient l'utilisateur et la direction. Les options « ecran », « compte » et « jeton » sont données plus bas par l'application. */
+(function(w){
+  var P=w.PANNES={ app:"portail", racine:"app", q:[], clic:0 };
+  P.noter=function(e,genre,precision){ P.q.push([e,genre,Date.now(),P.clic,precision]); if(P.suite) P.suite(); };
+  function rate(e){ P.noter(e,"ecran"); throw e; }
+  P.proteger=function(f){ return function(){ var r; try{ r=f.apply(this,arguments); }catch(e){ rate(e); } return r&&r.then ? r.then(null,rate) : r; }; };
+  w.addEventListener("error",function(e){ P.noter(e); },true);
+  w.addEventListener("unhandledrejection",function(e){ P.noter(e); });
+  w.addEventListener("click",function(){ P.clic=Date.now(); },true);
+})(window);</script>
+<script async src="partage/distrivia-pannes.js"></script>
 <script>
 /* Ouverture : jamais d'attente muette (même principe que Gestion). Tant que la carte « data-attente » est affichée, on dit
    ce qui se passe (8 s : c'est lent ; 20 s : bouton Réessayer). Placé avant toute bibliothèque pour agir même si l'une
@@ -1531,7 +1543,7 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
     r.innerHTML='<div data-attente style="min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box"><div style="width:100%;max-width:360px;text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;letter-spacing:6px;color:var(--ds-text)">DISTRIVIA</div><div style="width:62px;height:3px;margin:10px auto 0;background:#AD4F1D"></div><p role="status" style="margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--ds-text-2,var(--ds-text))"></p></div></div>';
     clearTimeout(t1); clearTimeout(t2); carte=r.querySelector("[data-attente]"); dire(texte||T.charge);
     t1=setTimeout(function(){ dire(T.lent); }, 8000);
-    t2=setTimeout(function(){ window.ouvertureImpossible(); }, 20000);
+    t2=setTimeout(function(){ if(carte && carte.isConnected && navigator.onLine!==false) window.PANNES&&PANNES.noter({ message:"Le serveur n'a pas répondu en 20 secondes" },"lenteur"); window.ouvertureImpossible(); }, 20000);
   };
   function dire(m){ if(!carte || !carte.isConnected) return false; carte.querySelector("[role=status]").textContent=m; return true; }
   /* sans effet si l'application s'est ouverte entre-temps ; si la réponse finit par arriver, l'ouverture continue */
@@ -2464,7 +2476,7 @@ async function loadCatalog(force){
     // SÉCURITÉ : plus aucun repli sur la base complète de Gestion (distrivia/etat).
     // Si le catalogue public n'est pas encore publié, on garde le cache local de l'appareil.
     catalogLoaded = true; catalogError = false;
-  }catch(e){ console.warn("Catalogue:", e); catalogError = true; }
+  }catch(e){ console.warn("Catalogue:", e); PANNES.noter(e,"envoi","Lecture du catalogue"); catalogError = true; }
 }
 async function loadAnnouncements(){
   // cache instantané
@@ -4566,7 +4578,7 @@ function esReport(key){
     const txt=["Problème sur la commande "+o.ref+" : "+I18N["es_rp_"+k].fr.toLowerCase(),...L.map(l=>"• "+l),...(note?[note]:[])].join("\n"), b=el("rp-ok");
     busy=true; b.disabled=true; b.textContent=t("loading");
     try{ await threadPush({ from:"client", text:txt, date:nowISO() }); closeModal(); toast(t("es_rp_ok")); setTab("claims"); }
-    catch(e){ console.warn("signalement:", e); busy=false; if(el("rp-ok")){ b.disabled=false; b.textContent=t("send"); err(t("es_rp_ko")); } }
+    catch(e){ console.warn("signalement:", e); PANNES.noter(e,"envoi","Signalement d'un problème"); busy=false; if(el("rp-ok")){ b.disabled=false; b.textContent=t("send"); err(t("es_rp_ko")); } }
   };
 }
 /* Ajoute un message en relisant la conversation du serveur : une réponse arrivée entre-temps n'est jamais écrasée. Rejette si rien n'est parti. */
@@ -4757,7 +4769,7 @@ async function openPayDecl(orderNum){
       await dbInsert("portal_payproofs", row);
       _csCache=null; closeModal(); toast("Paiement déclaré — en attente de vérification par DISTRIVIA");
       finTab="proofs"; if(acctTab!=="invoices"){ acctTab="invoices"; render(); } else renderAcctBody();
-    }catch(e){ console.warn("déclaration paiement:", e); busy=false; btn.disabled=false; btn.textContent="Envoyer la déclaration";
+    }catch(e){ console.warn("déclaration paiement:", e); PANNES.noter(e,"envoi","Déclaration d'un paiement"); busy=false; btn.disabled=false; btn.textContent="Envoyer la déclaration";
       err(e && e.message && !/permission|insufficient/i.test(e.message) ? e.message : "Déclaration non envoyée (connexion ou droits). Réessayez — rien n'a été enregistré."); }
   };
 }
@@ -5442,6 +5454,7 @@ async function _doSubmitOrder(){
     _ckPending = null;
     cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; orderSent(row);
   }catch(e){
+    PANNES.noter(e,"envoi","Envoi d'une commande");
     ckError = { kind:"order", msg: (navigator.onLine===false) ? "Vous êtes hors connexion. Réessayez dès le retour du réseau : la même commande sera envoyée, sans doublon." : ("Erreur : "+((e&&e.message)||"envoi impossible")+". Vous pouvez réessayer sans risque de doublon.") };
     toast("La commande n'a pas pu être envoyée");
   }finally{ _orderSubmitting=false; if(ckBusy==="order") ckBusy=null; if(acctTab==="new") ckRefresh(); }
@@ -5478,6 +5491,7 @@ async function _doSubmitDevis(){
     cart=[]; ckMsg={}; ckForm={}; cartSave(); ckBusy=null; acctTab="devis"; render();
     toast(t("devis_sent")+" — "+row.ref+" ✓");
   }catch(e){
+    PANNES.noter(e,"envoi","Demande de devis");
     ckError = { kind:"devis", msg: (navigator.onLine===false) ? "Vous êtes hors connexion." : ("Erreur : "+((e&&e.message)||"envoi impossible")+". Vous pouvez réessayer sans risque de doublon.") };
     toast("La demande de devis n'a pas pu être envoyée");
   }finally{ _devisSubmitting=false; if(ckBusy==="devis") ckBusy=null; if(acctTab==="new") ckRefresh(); }
@@ -5968,6 +5982,14 @@ window.submitOrder=submitOrder; window.cartQty=cartQty; window.cartRemove=cartRe
 window.submitAppt=submitAppt; window.submitQuote=submitQuote; window.sendContact=sendContact;
 window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
 
+/* ---------- Alerte en cas de panne (partage/distrivia-pannes.js) ---------- */
+const ECRANS_P = { home:"Accueil", catalog:"Catalogue", services:"Services", contact:"Contact", track:"Suivi de commande", product:"Fiche produit", advisor:"Conseiller", "client-auth":"Connexion client", "supplier-auth":"Connexion fournisseur", supplier:"Espace fournisseur",
+  client:{ home:"Espace client", orders:"Mes commandes", invoices:"Mes paiements", new:"Panier", devis:"Mes devis", prices:"Mes prix", claims:"Messages", appointments:"Rendez-vous", notifs:"Notifications", profile:"Mon profil" } };
+PANNES.ecran = ()=> view==="client" ? ECRANS_P.client[acctTab] || "Espace client" : ECRANS_P[view] || "";
+PANNES.compte = ()=> session && fbUser() && fbUser().uid===session.id ? { uid:session.id, profil:session.kind==="supplier" ? "fournisseur" : "client" } : {};
+PANNES.jeton = ()=>{ const u = fbUser(); return u && !u.isAnonymous ? u.getIdToken() : null; };
+render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBody);
+
 /* ---------- Boot ---------- */
 (async function boot(){
   try{ const s=localStorage.getItem("distrivia-portail-session"); if(s){ session=JSON.parse(s); knownDevice(true); } }catch(e){}
@@ -6009,7 +6031,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
       if(view==="advisor") cvSync();
     }catch(e){ console.warn("Firebase init:",e); }
   }
-})().catch(e=>{ console.error("ouverture:", e); ouvertureImpossible(); });
+})().catch(e=>{ console.error("ouverture:", e); PANNES.noter(e,"ouverture"); ouvertureImpossible(); });
 if("serviceWorker" in navigator){
   // Enregistrement + mise à jour forcée : évite qu'une PWA installée reste figée sur une ancienne version en cache
   navigator.serviceWorker.register("sw.js").then(reg=>{ try{ const u=reg.update(); if(u&&u.catch) u.catch(()=>{}); }catch(e){} }).catch(()=>{});
