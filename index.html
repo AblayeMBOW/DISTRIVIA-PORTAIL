@@ -1,7 +1,92 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-app="portail">
 <head>
 <meta charset="UTF-8">
+<script>
+/*<<DISTRIVIA-BASE>> ne pas modifier ici : source partage/distrivia-base.js */
+/* DISTRIVIA — deux bases séparées : la base RÉELLE (adresse habituelle) et la base d'ESSAIS (adresse?base=essais).
+   SOURCE UNIQUE : partage/distrivia-base.js du dépôt DISTRIVIA-Gestion ; copié dans les trois index.html par
+   tools/sync-base.mjs. Écrit dans la page (jamais un fichier à part) : une page ne peut pas s'ouvrir sans lui,
+   donc jamais sur la mauvaise base. Doit rester le PREMIER script de la page.
+   - deux projets Firebase : comptes, données et règles n'ont rien en commun ;
+   - sur l'appareil aussi : saisies en attente, paniers, brouillons et copies hors connexion sont rangés par base.
+     La base d'essais garde les noms d'origine (tout ce qui existait avant l'ouverture est un essai) ; la base réelle
+     ajoute « reelle: » à chaque nom, sans que l'application ait à y penser ;
+   - tant que « reelle » vaut null, rien ne change : l'adresse habituelle ouvre la base d'essais, sans bandeau. */
+(function () {
+  "use strict";
+  var BASES = {
+    reelle: null,
+    essais: {
+      apiKey: "AIzaSyCcl7rBRT1jiDwVR30_1dUND9HCKkq8sgg",
+      authDomain: "distrivia-group.firebaseapp.com",
+      projectId: "distrivia-group",
+      storageBucket: "distrivia-group.firebasestorage.app",
+      messagingSenderId: "379306867104",
+      appId: "1:379306867104:web:08d849ee32095d67a88cc5"
+    }
+  };
+  var prete = !!BASES.reelle, CLE = "distrivia-base", P = "reelle:", demande = null, retenue = null;
+  var m = /[?&]base=(essais|reelle)(?=&|$)/.exec(location.search); if (m) demande = m[1];
+  // l'onglet garde sa base : un lien interne ou un rechargement ne fait jamais changer de base
+  try { if (demande) sessionStorage.setItem(CLE, demande); retenue = sessionStorage.getItem(CLE); } catch (e) {}
+  var essais = (demande || retenue) === "essais", nom = essais || !prete ? "essais" : "reelle";
+
+  /* Adresse à partager ou à ouvrir : depuis les essais, elle ramène aux essais */
+  function lien(u) {
+    if (!essais || u === undefined || u === null) return u;
+    var x = new URL(String(u), location.href); x.searchParams.set("base", "essais"); return x.href;
+  }
+  function adresse(b) { return location.pathname + "?base=" + b; }
+  window.DISTRIVIA_FIREBASE = BASES[nom];
+  window.DISTRIVIA_BASE = { nom: nom, prete: prete, essais: essais, lien: lien, adresse: adresse };
+
+  if (nom === "reelle") {
+    // Communs aux deux bases : l'affichage (thème, langue) et ce que Firebase range déjà par projet (« __ » : noms techniques)
+    var COMMUN = /^(firebase|firestore|__|distrivia-base$|distrivia-env$|distrivia-erp-preprod|distrivia-theme$|distrivia-ws-theme$|distrivia-lang$)/;
+    var cle = function (k) { k = String(k); return COMMUN.test(k) ? k : P + k; };
+    ["getItem", "setItem", "removeItem"].forEach(function (f) {
+      var o = Storage.prototype[f];
+      Storage.prototype[f] = function (k) { var a = [].slice.call(arguments); if (a.length) a[0] = cle(k); return o.apply(this, a); };
+    });
+    if (window.IDBFactory) ["open", "deleteDatabase"].forEach(function (f) {
+      var o = IDBFactory.prototype[f];
+      IDBFactory.prototype[f] = function (n) { var a = [].slice.call(arguments); if (/^distrivia-/.test(n) && !/-preprod$/.test(n)) a[0] = P + n; return o.apply(this, a); };
+    });
+    if (demande) try { var u = new URL(location.href); u.searchParams.delete("base"); history.replaceState(history.state, "", u.href); } catch (e) {}
+  }
+
+  if (essais) {
+    // l'adresse garde « base=essais » : copiée, mise en favori ou ouverte dans un autre onglet, elle rouvre les essais
+    ["pushState", "replaceState"].forEach(function (f) {
+      var o = history[f]; history[f] = function (s, t, u) { return arguments.length > 2 && u != null ? o.call(history, s, t, lien(u)) : o.call(history, s, t); };
+    });
+    try { history.replaceState(history.state, "", location.href); } catch (e) {}
+    document.documentElement.setAttribute("data-base", "essais");
+    document.addEventListener("DOMContentLoaded", function () {
+      var portail = /portail/i.test(document.documentElement.getAttribute("data-app") || "");
+      var st = document.createElement("style");
+      st.textContent = "#base-essais{position:relative;z-index:71;background:#8C6A1E;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:8px 14px;display:flex;gap:4px 14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}"
+        + "#base-essais a{color:#fff;text-decoration:underline;padding:4px 0}"
+        + "#base-cadre{position:fixed;inset:0;z-index:99998;border:3px solid #C9962B;pointer-events:none}"
+        + "@media(min-width:901px){[data-base=essais] .sidebar{padding-top:44px}}"   // menu fixe du Workspace, sous le bandeau
+        + "@media print{#base-essais,#base-cadre{display:none}}";
+      document.head.appendChild(st);
+      var b = document.createElement("div"); b.id = "base-essais"; b.setAttribute("role", "status");
+      b.appendChild(document.createTextNode(portail ? "Site d'essai : aucune commande passée ici ne sera livrée." : "Base d'essais : sans effet sur la vraie activité."));
+      if (prete) { var a = document.createElement("a"); a.href = adresse("reelle"); a.textContent = portail ? "Aller sur le vrai site" : "Ouvrir la vraie base"; b.appendChild(a); }
+      document.body.insertBefore(b, document.body.firstChild);
+      var c = document.createElement("div"); c.id = "base-cadre"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
+      // installée sur un téléphone, la version d'essais a son propre nom et sa propre icône à l'écran d'accueil
+      var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.setAttribute("href", "manifest-essais.json");
+      var ti = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (ti) ti.setAttribute("content", "ESSAIS " + ti.getAttribute("content"));
+      var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", "#8C6A1E");
+      document.title = "ESSAIS · " + document.title;
+    });
+  }
+})();
+/*<</DISTRIVIA-BASE>>*/
+</script>
 <script>/* thème appliqué avant l'affichage (pas de flash) */(function(){try{var m=localStorage.getItem("distrivia-theme")||"auto";var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1481,14 +1566,7 @@ document.addEventListener("click", function(e){
 /* ---------- CONFIGURATION FIREBASE ----------
    MÊME bloc que dans DISTRIVIA Gestion (index.html).
    Les commandes des clients arriveront directement dans Gestion. */
-const firebaseConfig = {
-  apiKey: "AIzaSyCcl7rBRT1jiDwVR30_1dUND9HCKkq8sgg",
-  authDomain: "distrivia-group.firebaseapp.com",
-  projectId: "distrivia-group",
-  storageBucket: "distrivia-group.firebasestorage.app",
-  messagingSenderId: "379306867104",
-  appId: "1:379306867104:web:08d849ee32095d67a88cc5"
-};
+const firebaseConfig = window.DISTRIVIA_FIREBASE;   // base réelle ou base d'essais : choisie en tête de page (partage/distrivia-base.js)
 /* -------------------------------------------------------------- */
 
 const CONFIGURED = !!(firebaseConfig.apiKey && firebaseConfig.projectId);
@@ -3481,7 +3559,7 @@ function pdRefresh(){ const r=el("pd-root"); if(r && view==="product"){ const f=
 function pdWa(p){
   const n=String(COMPANY.whatsapp||"").replace(/\D/g,""); if(!n) return "";
   const out=typeof p.stock==="number"&&p.stock<=0;
-  const msg=(out?t("pd_wa_out"):t("pd_wa_msg"))+" "+fullName(p)+(p.sku?" ("+t("pd_ref")+" "+p.sku+")":"")+"\n"+location.origin+location.pathname+pdHref(p);
+  const msg=(out?t("pd_wa_out"):t("pd_wa_msg"))+" "+fullName(p)+(p.sku?" ("+t("pd_ref")+" "+p.sku+")":"")+"\n"+DISTRIVIA_BASE.lien(location.origin+location.pathname+pdHref(p));
   return "https://wa.me/"+n+"?text="+encodeURIComponent(msg);
 }
 function pdAvailHTML(p){
@@ -3589,7 +3667,7 @@ function cartPut(p, n){
 }
 function openCart(){ acctTab="new"; if(session&&session.kind==="client") return go("client"); wantCart=true; go("client-auth"); }
 async function pdShare(){
-  const p=pdFind(pdId); if(!p) return; const url=location.origin+location.pathname+pdHref(p);
+  const p=pdFind(pdId); if(!p) return; const url=DISTRIVIA_BASE.lien(location.origin+location.pathname+pdHref(p));
   if(navigator.share){ try{ await navigator.share({ title:p.name, url }); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(url); toast(t("pd_copied")); }catch(e){ toast(url); }
 }
@@ -3813,7 +3891,7 @@ function cvLineHTML(L){
   </div>`;
 }
 function cvSideHTML(T, LS){
-  const P=CV_P[cv.p], D=cvDays(), wa=String(COMPANY.whatsapp||"").replace(/\D/g,""), msg=()=>t("cv_ask_m")+"\n"+T.on.map(l=>`${l.q} × ${fullName(l.v)}`).join("\n")+"\n"+location.origin+location.pathname+cvQuery();
+  const P=CV_P[cv.p], D=cvDays(), wa=String(COMPANY.whatsapp||"").replace(/\D/g,""), msg=()=>t("cv_ask_m")+"\n"+T.on.map(l=>`${l.q} × ${fullName(l.v)}`).join("\n")+"\n"+DISTRIVIA_BASE.lien(location.origin+location.pathname+cvQuery());
   const cta=cvCta(T);
   return `<div class="es-card cv-sum"><h3>${t("cv_sum")}</h3>
     <div class="cv-tot"><span>${t("cart_estimate")}${T.sans&&T.tot?` <small>(${t("rn_partial")})</small>`:""}</span><b>${T.tot?money(T.tot):"—"}</b></div>
@@ -3847,7 +3925,7 @@ function cvPut(){
   const b=[...document.querySelectorAll("[data-pdcart]")].find(x=>x.offsetParent); if(b) b.focus({preventScroll:true});
 }
 async function cvShare(){
-  const url=location.origin+location.pathname+cvQuery();
+  const url=DISTRIVIA_BASE.lien(location.origin+location.pathname+cvQuery());
   if(navigator.share){ try{ await navigator.share({ title:t("cv_nav"), url }); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(url); toast(t("cv_copied")); }catch(e){ toast(url); }
 }
