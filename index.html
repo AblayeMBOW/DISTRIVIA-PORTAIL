@@ -1598,6 +1598,7 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="partage/distrivia-photos.js"></script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -2512,6 +2513,8 @@ async function loadCatalog(force){
     catalogLoaded = true; catalogError = false;
   }catch(e){ console.warn("Catalogue:", e); PANNES.noter(e,"envoi","Lecture du catalogue"); catalogError = true; }
 }
+/* Photos des produits : un document public chacune, lue une seule fois par appareil quand elle paraît à l'écran */
+PHOTOS.brancher({ lire: async id=>{ if(!CONFIGURED) return null; await fbReady(); const s=await delaiMax(fdb.collection("portal_public").doc(id).get()); return s.exists?s.data():null; } });
 async function loadAnnouncements(){
   // cache instantané
   try{ const c=localStorage.getItem("distrivia-portail-anns"); if(c && !announcements.length) announcements=JSON.parse(c); }catch(e){}
@@ -3158,7 +3161,7 @@ const ART = (function(){
 function artHTML(p){ return ART.draw(ART.kind(p.name||"")); }
 function artTint(fam){ return "tint-"+ART.tint(fam); }
 /* Photo si elle existe, sinon dessin */
-function thumbHTML(p, alt){ return p.img ? `<img src="${esc(p.img)}" alt="${esc(alt||"")}" loading="lazy">` : artHTML(p); }
+function thumbHTML(p, alt){ return p.img ? `<img src="${esc(PHOTOS.src(p.img))}" alt="${esc(alt||"")}" loading="lazy">` : artHTML(p); }
 
 /* Conditionnement : champ « unité » de Gestion, sinon la parenthèse finale du nom (« … (carton de 1000) »). */
 const PACK_RE=/\b(carton|boite|paquet|colis|rouleau|bidon|flacon|sachet|lot|palette|caisse|unite|piece)s?\b|[x×] ?\d/;
@@ -3674,7 +3677,7 @@ function pdBodyHTML(){
   const rel=pdRelated(p), mine=myPricing&&!isMyNegotiated(p)&&!(myPricing.remise>0)?myPricing.tierName:null, fav=isFav(p.name), pu=unitPriceFor(p,pdQty+pdInCart(p)), max=pdMax(p);
   return `<nav class="pd-crumb" aria-label="${t("pd_crumb")}"><a href="./" data-pdcat="">${t("nav_catalog")}</a>${p.family?`<i aria-hidden="true">›</i><a href="./" data-pdcat="${esc(p.family)}">${esc(p.family)}</a>`:""}<i aria-hidden="true">›</i><span aria-current="page">${esc(shortName(p))}</span></nav>
   <div class="pd-grid">
-    <div class="pd-media ${p.img?"":artTint(p.family)}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:artHTML(p)+`<span class="pd-note">${t("art_note")}</span>`}
+    <div class="pd-media ${p.img?"":artTint(p.family)}">${p.img?`<img src="${esc(PHOTOS.src(p.img))}" alt="${esc(p.name)}">`:artHTML(p)+`<span class="pd-note">${t("art_note")}</span>`}
       ${p.promoPct?`<span class="prod-promo-badge">−${esc(p.promoPct)}%</span>`:""}
       <button class="prod-fav ${fav?"on":""}" data-pdfav="1" aria-pressed="${fav}" aria-label="${t("cat_fav_chip")}">${fav?"♥":"♡"}</button></div>
     <div class="pd-info">
