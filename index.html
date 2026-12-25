@@ -1387,6 +1387,37 @@ footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{colo
 }
 @media(max-width:520px){ .fams,.fams.fams{grid-template-columns:repeat(2,minmax(0,1fr))!important;} }
 @media(min-width:761px) and (max-width:1000px){ .topbar{gap:8px;} .navlinks{gap:2px;} .navlinks button{padding:0 7px; font-size:13px;} .navlinks .cta{padding:0 10px; margin-left:2px;} .nav-sep{display:none;} .navlinks .langsel{width:44px; margin:0; padding:0 4px; text-overflow:clip;} }
+/* Conseiller */
+.cv-band .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:16px 48px; align-items:center;} .cv-band{padding:32px 0 0;} .cv-band p{color:var(--ds-text-2); max-width:52ch;}
+.cv-ch{display:flex; flex-wrap:wrap; gap:8px;} .cv-ch button{min-height:40px; padding:0 15px; border:1px solid var(--ds-border-strong); border-radius:var(--ds-btn-r-md); background:var(--ds-surface); color:var(--ds-text); font:500 14px var(--ds-font-ui); cursor:pointer;} .cv-ch button:hover{border-color:var(--ds-info); background:var(--ds-primary-soft);} .cv-ch .on{border-color:var(--ds-primary); background:var(--ds-primary); color:var(--ds-on-primary);} .cv-ch .on:hover{background:var(--ds-primary); filter:brightness(1.15);}
+.cv-band.soon .wrap{grid-template-columns:minmax(0,1fr) auto;} .cv-band.soon ul{margin:6px 0; padding-left:18px;} .cv-band.soon li{font-weight:500;} .cv-band.soon p{font-size:13px;}
+section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page); font-weight:600; color:var(--ds-text); outline:none;} .cv-tiles .fam .art{height:84px;}
+.cv-g{display:grid; grid-template-columns:minmax(0,1fr) 348px; gap:32px; align-items:start;} #cv-side{position:sticky; top:84px;} .cv-main{min-width:0;}
+.cv-hd{display:flex; align-items:baseline; gap:16px;} .cv-q{display:flex; flex-wrap:wrap; gap:18px 28px; margin-top:12px;} .cv-f{min-width:0; margin:0; padding:0; border:0;} .cv-f legend,.cv-f>label{display:block; margin:0 0 6px; padding:0; font-size:13px; font-weight:500; color:var(--ds-text-2);}
+.cv .rn-q{width:max-content; background:var(--ds-surface);} .cv .rn-q input{width:100%; height:42px; min-height:0; margin:0; padding:0; border:0; border-radius:0; background:none; color:var(--ds-text); text-align:center; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums;} .cv-num .rn-q{grid-template-columns:44px 72px 44px;}
+.cv-seg{display:flex; width:max-content; max-width:100%; border:1px solid var(--ds-border); border-radius:var(--ds-btn-r-md); background:var(--ds-surface); overflow:hidden;} .cv-seg label{position:relative; display:flex; align-items:center; justify-content:center; min-width:44px; min-height:42px; margin:0; padding:0 13px; font-size:13.5px; font-weight:400; color:var(--ds-text); cursor:pointer;} .cv-seg label+label{border-left:1px solid var(--ds-border);}
+.cv-seg input{position:absolute; inset:0; width:100%; height:100%; min-height:0; margin:0; opacity:0; cursor:pointer;} .cv-seg label:hover{background:var(--ds-sunken);} .cv-seg label.on{background:var(--ds-primary); color:var(--ds-on-primary); font-weight:500;} .cv-seg label:has(:focus-visible){outline:2px solid var(--ds-info); outline-offset:-3px;}
+.cv-ex{margin:12px 0 0; font-size:13.5px; color:var(--ds-accent-text);} #cv-l .es-h{margin-top:26px; font-size:17px;} .cv-list{padding:2px 18px;}
+.cv-l{display:grid; grid-template-columns:24px 56px minmax(0,1fr) auto; gap:4px 14px; align-items:center; padding:14px 0;} .cv-l+.cv-l{border-top:1px solid var(--ds-border);} .cv-l .ck-th{width:56px; height:56px;} .cv-c{display:flex; align-items:center; justify-content:center; min-height:44px; margin:0; cursor:pointer;} .cv-c input{width:19px; height:19px; min-height:0; margin:0; accent-color:var(--ds-info);}
+.cv-n b{display:block; font-size:14.5px; font-weight:600; color:var(--ds-text);} .cv-n span{display:block; font-size:13.5px; color:var(--ds-text);} .cv-n small{display:block; font-size:13px; color:var(--ds-text-2);} .cv-n em{display:block; font-style:normal; font-size:12.5px; color:var(--ds-accent-text);} .cv-n em.n{color:var(--ds-text-3);} .cv-n em.t{color:var(--ds-success);} .cv-l.off .ck-th{opacity:.6;} .cv-l.off .cv-n b{font-weight:500;}
+.cv-r{display:grid; grid-template-columns:auto 96px; gap:0 14px; align-items:center; text-align:right;} .cv-r .cv-p{grid-column:2; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;} .cv-l.off .cv-p{font-weight:400; color:var(--ds-text-2);} .cv-r .more{grid-column:1/-1; justify-self:end; min-height:30px; font-size:13px;}
+.cv-adj{grid-column:3/-1; display:flex; flex-wrap:wrap; gap:14px 24px; padding:12px 14px; border-radius:var(--ds-r-sm); background:var(--ds-sunken);} .cv-adj>div{min-width:0;} .cv-adj>div>span,.cv-adj label{display:block; margin:0 0 6px; font-size:13px; font-weight:500; color:var(--ds-text-2);} .cv-adj select{max-width:100%; min-height:42px; margin:0;}
+.cv-rt{display:flex; align-items:center; border:1px solid var(--ds-border); border-radius:var(--ds-btn-r-md); background:var(--ds-surface); overflow:hidden;} .cv-rt button{width:44px; height:42px; border:0; background:none; color:var(--ds-text); display:flex; align-items:center; justify-content:center; cursor:pointer;} .cv-rt button:hover{background:var(--ds-sunken);} .cv-rt b{min-width:150px; text-align:center; font-size:13.5px; font-weight:500; color:var(--ds-text);}
+.cv .ck-bar{background:var(--ds-surface); border-color:var(--ds-border);} .cv .ck-bar-l span{color:var(--ds-text-2);} .cv .ck-bar-l b{color:var(--ds-text);} .cv-band.soon .btn{background:var(--ds-primary); border-color:var(--ds-primary); color:var(--ds-on-primary);}
+.cv-tot,.cv-unit{display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:var(--ds-text-2);} .cv-tot{margin-top:10px;} .cv-tot b{font-size:24px; font-weight:600; color:var(--ds-text); white-space:nowrap; font-variant-numeric:tabular-nums;} .cv-unit{margin-top:6px; padding-top:8px; border-top:1px solid var(--ds-border); font-size:13.5px;} .cv-unit b{color:var(--ds-text); white-space:nowrap; font-weight:600;} .cv-sum small{font-size:12px;}
+.cv-sum h4{letter-spacing:0; text-transform:none; margin:18px 0 8px; font-size:13.5px; font-weight:600; color:var(--ds-text);} .cv-h-l{list-style:none; margin:0; padding:0; display:grid; gap:9px;} .cv-h-l li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; font-size:13px; color:var(--ds-text-2);} .cv-h-l b{font-weight:500; color:var(--ds-text);}
+.cv-h-l i{position:relative; grid-column:1/-1; height:7px; border-radius:2px; background:var(--ds-border);} .cv-h-l i::after{content:""; position:absolute; left:40%; top:-3px; bottom:-3px; width:2px; background:var(--ds-text);} .cv-h-l u{display:block; height:100%; border-radius:2px; background:var(--ds-chart-5,#5E93CC);} .cv-h-l .warn u{background:var(--ds-warning);} .cv-h-l .warn b{color:var(--ds-warning);} html[data-theme="dark"] .cv-h-l u{background:#5E93CC;}
+.cv-note,.es-card .cv-note{margin-top:10px; font-size:13px; line-height:1.5; color:var(--ds-text-2);} .cv-act{margin-top:16px;} .cv .ck-cta{width:100%; height:48px; background:var(--ds-accent); color:#fff;} .es-card .cv-ok{display:flex; align-items:center; gap:6px; margin-top:8px; font-size:13.5px; color:var(--ds-success);} .cv-lk{display:flex; flex-wrap:wrap; gap:0 18px; margin-top:8px;} .cv-lk .more{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; text-decoration:none;} .cv-foot{margin:12px 4px 0; font-size:12.5px; line-height:1.5; color:var(--ds-text-3);}
+@media(max-width:1000px){ .cv-g{grid-template-columns:minmax(0,1fr); gap:20px;} #cv-side{position:static;} .cv-sum .cv-act{display:none;} section.cv{padding-bottom:110px;} .cv-band .wrap{grid-template-columns:minmax(0,1fr);} }
+@media(min-width:901px) and (max-width:1000px){ .cv .ck-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:55; align-items:center; gap:14px; padding:10px 24px; background:var(--ds-surface); border-top:1px solid var(--ds-border);} .cv .ck-bar .ck-cta{max-width:320px; margin-left:auto;} .cv .ck-bar-l span{display:block; font-size:12px;} .cv .ck-bar-l b{font-size:19px;} }
+@media(min-width:1001px){ .cv .ck-bar{display:none;} }
+@media(max-width:760px){
+  .cv-band{padding:20px 0 0;} .cv-band.soon .wrap{grid-template-columns:minmax(0,1fr);} .cv-ch button{min-height:44px;} .mp-view section.cv{padding:16px 0 110px;}
+  .cv-q{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px;} .cv-q fieldset{grid-column:1/-1;} .cv-num .rn-q{width:100%; grid-template-columns:44px minmax(0,1fr) 44px;} .cv-num{display:flex; flex-direction:column; justify-content:flex-end;} .cv-num:only-of-type{grid-column:1/-1;}
+  .cv-seg{width:100%;} .cv-seg label{flex:1 1 auto; min-height:44px; padding:0 6px; text-align:center;} .cv .rn-q input{font-size:16px;}
+  .cv-list{padding:0 14px;} .cv-l{grid-template-columns:24px 48px minmax(0,1fr); gap:6px 12px; align-items:start;} .cv-l .ck-th{width:48px; height:48px;} .cv-r{grid-column:2/-1; grid-template-columns:auto auto minmax(0,1fr); align-items:center;} .cv-r .cv-p{grid-column:3; grid-row:1;} .cv-r .more{grid-column:2; grid-row:1; min-height:44px;} .cv-l.off{align-items:center;} .cv-l.off .cv-r{grid-column:3;} .cv-l.off .cv-p{grid-column:1/-1; justify-self:start;}
+  .cv-adj{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr);} .cv-rt b{flex:1; min-width:0;} .cv-adj select{width:100%;} .cv-lk .more{min-height:44px;}
+}
 </style>
 </head>
 <body>
@@ -1941,6 +1972,68 @@ const I18N = {
   pd_err:{fr:"Le catalogue n'a pas pu être chargé",en:"The catalog could not be loaded",zh:"目录加载失败",es:"No se pudo cargar el catálogo"},
   pd_err2:{fr:"Vérifiez votre connexion, puis réessayez.",en:"Check your connection, then try again.",zh:"请检查网络后重试。",es:"Compruebe su conexión e inténtelo de nuevo."},
   pd_retry:{fr:"Réessayer",en:"Try again",zh:"重试",es:"Reintentar"},
+  // Conseiller : commande adaptée à l'activité (25/12/2026)
+  cv_nav:{fr:"Composer ma commande",en:"Build my order",zh:"为我配单",es:"Preparar mi pedido"},
+  cv_nav_s:{fr:"Conseiller",en:"Advisor",zh:"配单助手",es:"Asesor"},
+  cv_t:{fr:"Quelle commande pour votre activité ?",en:"What should your business order?",zh:"您的行业该订多少？",es:"¿Qué pedido necesita su negocio?"},
+  cv_lead:{fr:"Dites-nous combien de personnes vous servez. Nous calculons les produits, les quantités, et le temps qu'elles tiendront.",en:"Tell us how many people you serve. We work out the products, the quantities and how long they will last.",zh:"告诉我们您服务多少人，我们为您计算所需商品、数量以及可用时长。",es:"Díganos a cuántas personas atiende. Calculamos los productos, las cantidades y cuánto durarán."},
+  cv_resume:{fr:"Reprendre : {p}",en:"Resume: {p}",zh:"继续：{p}",es:"Continuar: {p}"},
+  cv_change:{fr:"Changer d'activité",en:"Change business",zh:"更换行业",es:"Cambiar de actividad"},
+  cv_start:{fr:"Ces chiffres sont un exemple : mettez les vôtres.",en:"These figures are an example: enter your own.",zh:"以上数字仅为示例，请填写您自己的数据。",es:"Estas cifras son un ejemplo: ponga las suyas."},
+  cv_for:{fr:"Commander pour",en:"Order for",zh:"订购周期",es:"Pedir para"},
+  cv_open:{fr:"Jours d'ouverture par semaine",en:"Days open per week",zh:"每周营业天数",es:"Días abiertos por semana"},
+  cv_mode:{fr:"Je préfère",en:"I prefer",zh:"我更看重",es:"Prefiero"},
+  cv_m_prix:{fr:"Le moins cher",en:"Lowest cost",zh:"价格最低",es:"Lo más barato"},
+  cv_m_vert:{fr:"Kraft, bambou, canne",en:"Kraft, bamboo, cane",zh:"牛皮纸、竹、甘蔗",es:"Kraft, bambú, caña"},
+  cv_d7:{fr:"1 semaine",en:"1 week",zh:"1 周",es:"1 semana"},
+  cv_d14:{fr:"2 semaines",en:"2 weeks",zh:"2 周",es:"2 semanas"},
+  cv_d30:{fr:"1 mois",en:"1 month",zh:"1 个月",es:"1 mes"},
+  cv_d60:{fr:"2 mois",en:"2 months",zh:"2 个月",es:"2 meses"},
+  cv_day1:{fr:"1 jour",en:"1 day",zh:"1 天",es:"1 día"},
+  cv_dayn:{fr:"{n} jours",en:"{n} days",zh:"{n} 天",es:"{n} días"},
+  cv_weekn:{fr:"{n} semaines",en:"{n} weeks",zh:"{n} 周",es:"{n} semanas"},
+  cv_monthn:{fr:"{n} mois",en:"{n} months",zh:"{n} 个月",es:"{n} meses"},
+  cv_year:{fr:"plus d'un an",en:"over a year",zh:"一年以上",es:"más de un año"},
+  cv_guests:{fr:"{n} invités",en:"{n} guests",zh:"{n} 位宾客",es:"{n} invitados"},
+  cv_core:{fr:"L'essentiel",en:"The essentials",zh:"必备品",es:"Lo esencial"},
+  cv_more:{fr:"À ajouter si besoin",en:"Add if you need it",zh:"按需添加",es:"Añadir si lo necesita"},
+  cv_need:{fr:"Il vous en faut {n}",en:"You need {n}",zh:"需要 {n}",es:"Necesita {n}"},
+  cv_r1:{fr:"{n} par {u}",en:"{n} per {u}",zh:"每{u} {n}",es:"{n} por {u}"},
+  cv_r2:{fr:"1 pour {n} {u}",en:"1 for every {n} {u}",zh:"每 {n} {u} 1",es:"1 por cada {n} {u}"},
+  cv_rj:{fr:"{n} par jour",en:"{n} per day",zh:"每天 {n}",es:"{n} al día"},
+  cv_rj2:{fr:"1 tous les {n} jours",en:"1 every {n} days",zh:"每 {n} 天 1",es:"1 cada {n} días"},
+  cv_adjust:{fr:"Ajuster",en:"Adjust",zh:"调整",es:"Ajustar"},
+  cv_use:{fr:"Votre consommation",en:"Your usage",zh:"您的用量",es:"Su consumo"},
+  cv_less:{fr:"Consommer moins",en:"Use less",zh:"减少用量",es:"Consumir menos"},
+  cv_plus:{fr:"Consommer plus",en:"Use more",zh:"增加用量",es:"Consumir más"},
+  cv_prod:{fr:"Produit",en:"Product",zh:"商品",es:"Producto"},
+  cv_free:{fr:"Contenu du colis non précisé : fixez vous-même la quantité.",en:"Pack contents not stated: set the quantity yourself.",zh:"包装数量未注明，请自行填写数量。",es:"Contenido del paquete sin indicar: fije usted la cantidad."},
+  cv_short:{fr:"Il en reste {n} : pas assez pour toute la période.",en:"Only {n} left: not enough for the whole period.",zh:"仅剩 {n}，不足以覆盖整个周期。",es:"Quedan {n}: no alcanza para todo el periodo."},
+  cv_long:{fr:"C'est le plus petit format proposé.",en:"This is the smallest pack available.",zh:"这是现有的最小规格。",es:"Es el formato más pequeño disponible."},
+  cv_out:{fr:"En rupture de stock",en:"Out of stock",zh:"缺货",es:"Agotado"},
+  cv_sum:{fr:"Votre commande",en:"Your order",zh:"您的订单",es:"Su pedido"},
+  cv_holds:{fr:"Combien de temps ça tient",en:"How long it lasts",zh:"可用多久",es:"Cuánto dura"},
+  cv_holds_e:{fr:"Pour combien d'invités",en:"For how many guests",zh:"可供多少宾客",es:"Para cuántos invitados"},
+  cv_goal:{fr:"Le trait marque votre besoin : {d}.",en:"The line marks your target: {d}.",zh:"竖线表示您的目标：{d}。",es:"La línea marca su necesidad: {d}."},
+  cv_first:{fr:"À recommander en premier : {p}, dans {d}.",en:"First to reorder: {p}, in {d}.",zh:"最先需要补货：{p}，{d}后。",es:"Lo primero que habrá que reponer: {p}, en {d}."},
+  cv_unit:{fr:"Coût réel par {u}",en:"Real cost per {u}",zh:"每{u}实际成本",es:"Coste real por {u}"},
+  cv_unit_p:{fr:"hors produits sans contenu précisé",en:"excluding products with no stated contents",zh:"不含未注明数量的商品",es:"sin productos de contenido no indicado"},
+  cv_put:{fr:"Mettre au panier",en:"Add to cart",zh:"加入购物车",es:"Añadir al carrito"},
+  cv_putrest:{fr:"Compléter mon panier",en:"Top up my cart",zh:"补齐购物车",es:"Completar mi carrito"},
+  cv_done:{fr:"C'est dans votre panier.",en:"It's in your cart.",zh:"已加入购物车。",es:"Ya está en su carrito."},
+  cv_none:{fr:"Cochez au moins un produit.",en:"Tick at least one product.",zh:"请至少勾选一种商品。",es:"Marque al menos un producto."},
+  cv_nores:{fr:"Aucun produit du catalogue ne correspond pour l'instant.",en:"No product in the catalog matches for now.",zh:"目录中暂无匹配商品。",es:"Por ahora ningún producto del catálogo corresponde."},
+  cv_fill:{fr:"Indiquez au moins une personne à servir.",en:"Enter at least one person to serve.",zh:"请填写至少一位服务人数。",es:"Indique al menos una persona."},
+  cv_foot:{fr:"Quantités indicatives, calculées à partir de vos chiffres. Rien n'est commandé tant que vous ne validez pas le panier.",en:"Indicative quantities based on your figures. Nothing is ordered until you confirm the cart.",zh:"数量仅供参考，根据您的数据计算。确认购物车前不会下单。",es:"Cantidades orientativas según sus cifras. No se pide nada hasta que confirme el carrito."},
+  cv_event:{fr:"Avec 10 % de marge pour les imprévus.",en:"Includes a 10% safety margin.",zh:"已含 10% 余量。",es:"Con un 10 % de margen para imprevistos."},
+  cv_ask:{fr:"Demander l'avis de DISTRIVIA",en:"Ask DISTRIVIA's advice",zh:"咨询 DISTRIVIA",es:"Pedir consejo a DISTRIVIA"},
+  cv_ask_m:{fr:"Bonjour, que pensez-vous de cette commande ?",en:"Hello, what do you think of this order?",zh:"您好，您觉得这份订单如何？",es:"Hola, ¿qué opina de este pedido?"},
+  cv_copied:{fr:"Lien copié",en:"Link copied",zh:"链接已复制",es:"Enlace copiado"},
+  cv_soon:{fr:"Bientôt à recommander",en:"Time to reorder soon",zh:"即将需要补货",es:"Pronto habrá que reponer"},
+  cv_soon_l:{fr:"{p} : fin prévue vers le {d}",en:"{p}: should run out around {d}",zh:"{p}：预计 {d} 前后用完",es:"{p}: se acabará hacia el {d}"},
+  cv_soon_p:{fr:"{p} : sans doute terminé",en:"{p}: probably used up",zh:"{p}：可能已用完",es:"{p}: probablemente agotado"},
+  cv_soon_n:{fr:"Estimation d'après vos livraisons et votre activité ({p}).",en:"Estimate based on your deliveries and business ({p}).",zh:"根据您的到货记录和行业（{p}）估算。",es:"Estimación según sus entregas y su actividad ({p})."},
+  cv_soon_b:{fr:"Préparer la commande",en:"Prepare the order",zh:"准备订单",es:"Preparar el pedido"},
   // Espace client (25/12/2026)
   es_home:{fr:"Accueil",en:"Overview",zh:"概览",es:"Inicio"},
   es_pay:{fr:"Paiements",en:"Payments",zh:"付款",es:"Pagos"},
@@ -2343,7 +2436,7 @@ function render(){
   const v = {
     home:vHome, "client-auth":()=>vAuth("client"), client:vClientSpace,
     "supplier-auth":()=>vAuth("supplier"), supplier:vSupplierSpace,
-    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct,
+    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct, advisor:vAdvisor,
   }[view] || vHome;
   const p = view==="product" ? pdFind(pdId) : null;
   document.title = p ? p.name+" — "+(COMPANY.name||"DISTRIVIA") : BASE_TITLE;
@@ -2364,13 +2457,13 @@ window.addEventListener("resize", ()=>{ clearTimeout(window.__mrszP); window.__m
 window.addEventListener("orientationchange", ()=>{ setTimeout(()=>{ const m=isMobileP(); if(m!==_lastMobileModeP){ _lastMobileModeP=m; try{ render(); }catch(e){} } }, 350); });
 function renderMobileP(vfn){
   const onHome = view==="home";
-  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
+  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), advisor:t("cv_nav_s"), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
   el("app").innerHTML = `
   <div class="mp-app">
     <header class="mp-top">
       ${onHome
         ? `<span class="mp-logo">${COMPANY.logo?`<img src="${COMPANY.logo}" style="height:30px">`:mpLogo()}</span><div class="mp-ttl"><b>DISTRIVIA</b></div>`
-        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
+        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":view==="advisor"&&cvBack?"history.back()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
       ${themeBtn("mp-theme")}<select class="mp-lang" onchange="setLang(this.value)" title="Langue">${Object.entries(LANGS).map(([code,label])=>`<option value="${code}" ${lang===code?"selected":""}>${code.toUpperCase()}</option>`).join("")}</select>
     </header>
     <div class="mp-content" id="mp-content">${onHome? vMobileHomeP() : `<div class="mp-view">${vfn()}</div>`}</div>
@@ -2394,6 +2487,7 @@ function vMobileHomeP(){
     ${heroSceneHTML()}
   </div>
   <div id="ann-box">${announcementsHTML()}</div>
+  <div class="cv-slot">${cvBandHTML()}</div>
   <div class="usual-slot">${usualHTML()}</div>
   <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
   ${homeRowsHTML()}
@@ -2573,6 +2667,7 @@ function vHome(){
     ${heroSceneHTML()}
   </div></div>
   <div id="ann-box">${announcementsHTML()}</div>
+  <div class="cv-slot">${cvBandHTML()}</div>
   <div class="usual-slot">${usualHTML()}</div>
   <section class="hfam"><div class="wrap"><div class="hrow-h"><h2 class="title">${t("fam_title")}</h2></div>${famTilesHTML()}</div></section>
   ${homeRowsHTML()}${whyHTML()}${supBandHTML()}`;
@@ -2735,6 +2830,7 @@ async function rnHome(){
   try{ await loadClientSnapshot(); }catch(e){ return; }
   if(view!=="home") return;
   document.querySelectorAll(".rn-slot").forEach(x=>x.innerHTML=rnCardHTML());
+  document.querySelectorAll(".cv-slot").forEach(x=>x.innerHTML=cvBandHTML());
   document.querySelectorAll(".usual-slot").forEach(x=>x.innerHTML=usualHTML());
 }
 /* Coordonnées déjà connues : commande passée, adresse enregistrée, puis inscription. Rien n'est à retaper. */
@@ -3368,6 +3464,7 @@ function pdBack(){ if(pdDepth>0) history.back(); else go("catalog"); }
 window.addEventListener("popstate", ()=>{
   if(esPop()) return;
   const k=pdParam();
+  if(!k && cvPop()) return;
   if(k){ if(view!=="product") pdFrom={ view, scroll:window.scrollY }; pdDepth=Math.max(0,pdDepth-1); pdSet(k); render(); pdFocus(); pdSync(); return; }
   if(view!=="product") return;
   const f=pdFrom||{ view:"catalog", scroll:0 }; pdDepth=0; pdFrom=null;
@@ -3523,6 +3620,285 @@ document.addEventListener("pointerdown", ()=>{ _pdDown=true; }, true);
 document.addEventListener("change", e=>{ if(e.target.id!=="pd-qty") return; if(_pdDown) _pdWait=true; else pdSetQty(e.target.value); });
 document.addEventListener("keydown", e=>{ if(e.target.id==="pd-qty" && e.key==="Enter"){ e.preventDefault(); pdSetQty(e.target.value); } });
 window.openProduct=openProduct; window.pdBack=pdBack;
+
+/* ============================================================
+   CONSEILLER (25/12/2026) — adresse partageable : ?conseil=resto&a=60&b=20&s=30&j=6
+   L'activité et le nombre de personnes servies donnent les besoins ; les besoins donnent des produits du catalogue, au tarif et au
+   stock du jour. Des règles fixes, écrites ici : aucun appel réseau, aucune IA.
+   Contenu d'un colis : lu dans l'unité ou le nom, jamais supposé. Inconnu : 1 colis proposé, sans calcul ni durée.
+   La vaisselle plastique à usage unique (loi 2020-04, art. 4 : gobelets, verres et leurs couvercles, couverts, assiettes, pailles)
+   n'est jamais proposée, ni les produits dont la matière n'est pas claire (couvercles, kits).
+   ============================================================ */
+const L4=(fr,en,zh,es)=>({fr,en,zh,es}), l4=o=>o[lang]||o.fr;
+/* Besoin : rx = produits qui y répondent, no = à écarter, un = conditionnements qui comptent pour une unité, pref = à prendre d'abord */
+const CV_PLAST=/plast|\bpla\b|polystyr/;
+const CV_N={
+  boite:{ l:L4("Boîtes et barquettes","Boxes and trays","餐盒","Cajas y bandejas"), rx:/boite.*(kraft|repas|carton)|bar[qg]uet/, no:/mouchoir/ },
+  sac:{ l:L4("Sacs à emporter","Carrier bags","外带袋","Bolsas para llevar"), rx:/\bsacs?\b.*(kraft|papier)/ },
+  couvert:{ l:L4("Couverts","Cutlery","餐具","Cubiertos"), rx:/couvert|fourchette/, no:/couvercle|\bkits?\b/ },
+  serviette:{ l:L4("Serviettes","Napkins","餐巾纸","Servilletas"), rx:/serviette/, no:/hygieni|periodi/ },
+  chaud:{ l:L4("Gobelets boissons chaudes","Hot drink cups","热饮杯","Vasos bebida caliente"), rx:/gobelet/, no:/couvercle/, pref:/cafe|\b(10|12|15|18|20) ?cl/ },
+  froid:{ l:L4("Gobelets","Cups","杯子","Vasos"), rx:/gobelet/, no:/couvercle|cafe/, pref:/\b(25|30|33|35|40|50) ?cl/ },
+  paille:{ l:L4("Pailles","Straws","吸管","Pajitas"), rx:/paille/, no:/reutilis/ },
+  assiette:{ l:L4("Assiettes","Plates","盘子","Platos"), rx:/assiette/ },
+  bol:{ l:L4("Bols","Bowls","碗","Cuencos"), rx:/\bbols?\b/ },
+  nappe:{ l:L4("Nappes","Tablecloths","桌布","Manteles"), rx:/nappe/, libre:1 },
+  poubelle:{ l:L4("Sacs poubelle","Bin bags","垃圾袋","Bolsas de basura"), rx:/poubelle/, plast:1 },
+  wc:{ l:L4("Papier hygiénique","Toilet paper","卫生纸","Papel higiénico"), rx:/hygienique|papier toilette/, no:/jumbo/, un:/^rouleaux?\b/ },
+  mains:{ l:L4("Essuie-mains","Hand towels","擦手纸","Toallas de manos"), rx:/essuie.?mains?/, un:/^(rouleau|bobine)x?s?\b/ },
+  tout:{ l:L4("Essuie-tout","Kitchen roll","厨房纸","Papel de cocina"), rx:/essuie.?tout/, un:/^rouleaux?\b/ },
+  savon:{ l:L4("Savon pour les mains","Hand soap","洗手液","Jabón de manos"), rx:/savon.*main|savon liquide/, un:/^bidons?\b/, vol:/\b5 ?l\b/ },
+  gant:{ l:L4("Gants jetables","Disposable gloves","一次性手套","Guantes desechables"), rx:/\bgants?\b/ },
+  masque:{ l:L4("Masques","Masks","口罩","Mascarillas"), rx:/masque/, no:/ffp/ },
+  charlotte:{ l:L4("Charlottes","Hair nets","发帽","Gorros"), rx:/charlotte/ },
+  lingette:{ l:L4("Lingettes (paquets)","Wipes (packs)","湿巾（包）","Toallitas (paquetes)"), rx:/lingette/, no:/bebe/, un:/^(paquet|sachet|boite)s?\b/ },
+  alcool:{ l:L4("Alcool","Alcohol","酒精","Alcohol"), rx:/\balcool\b/, un:/^flacons?\b/, vol:/\b1 ?l\b/ },
+  mouchoir:{ l:L4("Mouchoirs (boîtes)","Tissues (boxes)","纸巾（盒）","Pañuelos (cajas)"), rx:/mouchoir/, un:/^boites?\b/ },
+  papier:{ l:L4("Papier A4 (rames)","A4 paper (reams)","A4 纸（包）","Papel A4 (resmas)"), rx:/rame|papier a4/, un:/^(rame|ramette)s?\b/ },
+  stylo:{ l:L4("Stylos","Pens","圆珠笔","Bolígrafos"), rx:/stylo/ },
+  ruban:{ l:L4("Ruban adhésif (rouleaux)","Packing tape (rolls)","胶带（卷）","Cinta adhesiva (rollos)"), rx:/ruban|scotch/, un:/^rouleaux?\b/ },
+};
+const U_CLI=[L4("client","customer","位顾客","cliente"),L4("clients","customers","位顾客","clientes")], U_CMD=[L4("commande","order","份订单","pedido"),L4("commandes","orders","份订单","pedidos")];
+const Q_TOGO=L4("Commandes à emporter par jour","Takeaway orders per day","每天外带订单数","Pedidos para llevar al día");
+/* Activité : q = questions (a, b), ex = valeurs d'exemple, per = ce qui sert à compter le coût par personne,
+   n = besoins [besoin, compté sur (a, b, ab, j = jour), quantité, pour combien, essentiel, à prendre d'abord] */
+const CV_P={
+  resto:{ art:"assiettekraft", l:L4("Restaurant","Restaurant","餐厅","Restaurante"), q:[L4("Clients sur place par jour","Dine-in customers per day","每天堂食顾客","Clientes en sala al día"),Q_TOGO], ex:[60,20], per:"ab", u:{ a:U_CLI, b:U_CMD, ab:U_CLI },
+    n:[["boite","b",1,1,1],["sac","b",1,1,1],["couvert","b",2,1,1],["serviette","ab",1,1,1],["froid","b",1,1],["wc","a",1,20],["mains","j",1,3],["poubelle","j",3,1,0,/\b100 ?l\b/],["savon","j",1,20],["gant","j",6,1]] },
+  fast:{ art:"boite", l:L4("Fast-food, livraison","Fast food, delivery","快餐外卖","Comida rápida, reparto"), q:[Q_TOGO], ex:[80], per:"a", u:{ a:U_CMD },
+    n:[["boite","a",1,1,1],["sac","a",1,1,1],["couvert","a",2,1,1],["serviette","a",2,1,1],["froid","a",1,1,1],["paille","a",1,1],["gant","j",8,1],["charlotte","j",2,1],["poubelle","j",3,1,0,/\b100 ?l\b/],["tout","j",1,2]] },
+  cafe:{ art:"gobelet", l:L4("Café, pâtisserie","Café, bakery","咖啡馆、糕点店","Cafetería, pastelería"), q:[L4("Boissons chaudes par jour","Hot drinks per day","每天热饮","Bebidas calientes al día"),L4("Boissons froides par jour","Cold drinks per day","每天冷饮","Bebidas frías al día")], ex:[80,30], per:"ab",
+    u:{ a:[L4("boisson","drink","杯饮料","bebida"),L4("boissons","drinks","杯饮料","bebidas")] },
+    n:[["chaud","a",1,1,1],["froid","b",1,1,1],["paille","b",1,1,1],["serviette","ab",1,1,1],["sac","ab",1,4],["tout","j",1,2],["poubelle","j",2,1,0,/\b50 ?l\b/],["wc","ab",1,30],["savon","j",1,20]] },
+  event:{ art:"kit", l:L4("Traiteur, cérémonie","Catering, ceremony","宴席、庆典","Catering, ceremonia"), ev:1, q:[L4("Nombre d'invités","Number of guests","宾客人数","Número de invitados")], ex:[150], per:"a", u:{ a:[L4("invité","guest","位宾客","invitado"),L4("invités","guests","位宾客","invitados")] },
+    n:[["assiette","a",2,1,1],["couvert","a",2,1,1],["froid","a",3,1,1],["serviette","a",2,1,1],["poubelle","a",1,15,0,/\b100 ?l\b/],["nappe","a",1,50],["bol","a",1,1],["boite","a",1,3],["sac","a",1,3],["gant","a",1,10],["tout","a",1,30]] },
+  hotel:{ art:"papierwc", l:L4("Hôtel, résidence","Hotel, guesthouse","酒店、公寓","Hotel, residencia"), q:[L4("Chambres occupées par jour","Occupied rooms per day","每天入住客房","Habitaciones ocupadas al día"),L4("Petits-déjeuners par jour","Breakfasts per day","每天早餐","Desayunos al día")], ex:[20,25], per:"a",
+    u:{ a:[L4("chambre","room","间客房","habitación"),L4("chambres","rooms","间客房","habitaciones")], b:[L4("petit-déjeuner","breakfast","份早餐","desayuno"),L4("petits-déjeuners","breakfasts","份早餐","desayunos")] },
+    n:[["wc","a",1,2,1],["poubelle","a",1,1,1,/\b30 ?l\b/],["savon","a",1,200,1],["serviette","b",1,1,1],["mouchoir","a",1,10],["chaud","b",1,1],["lingette","a",1,20],["tout","j",1,1],["mains","j",1,3],["gant","a",2,1]] },
+  sante:{ art:"gant", l:L4("Clinique, cabinet","Clinic, practice","诊所","Clínica, consulta"), q:[L4("Patients par jour","Patients per day","每天病人","Pacientes al día"),L4("Soignants présents par jour","Care staff per day","每天医护人员","Personal sanitario al día")], ex:[40,6], per:"a",
+    u:{ a:[L4("patient","patient","位病人","paciente"),L4("patients","patients","位病人","pacientes")], b:[L4("soignant","carer","位医护","sanitario"),L4("soignants","carers","位医护","sanitarios")] },
+    n:[["gant","a",2,1,1,/nitrile/],["masque","b",2,1,1],["mains","a",1,60,1],["lingette","a",1,40,1],["poubelle","j",3,1,1,/\b50 ?l\b/],["alcool","a",1,100],["savon","a",1,300],["charlotte","b",1,1],["wc","a",1,20],["mouchoir","a",1,50]] },
+  bureau:{ art:"papier", l:L4("Bureau, école","Office, school","办公室、学校","Oficina, escuela"), q:[L4("Personnes présentes par jour","People on site per day","每天在场人数","Personas presentes al día")], ex:[25], per:"a", u:{ a:[L4("personne","person","人","persona"),L4("personnes","people","人","personas")] },
+    n:[["wc","a",1,20,1],["mains","j",1,4,1],["papier","a",1,50,1],["chaud","a",1,1,1],["poubelle","j",1,1,1,/\b50 ?l\b/],["savon","j",1,25],["mouchoir","j",1,3],["tout","j",1,4],["stylo","a",1,50],["lingette","j",1,10]] },
+  shop:{ art:"sacbrun", l:L4("Boutique, commerce","Shop, retail","商店、零售","Tienda, comercio"), q:[L4("Clients par jour","Customers per day","每天顾客","Clientes al día")], ex:[60], per:"a", u:{ a:U_CLI },
+    n:[["sac","a",1,1,1],["ruban","j",1,10],["tout","j",1,5],["poubelle","j",1,1,0,/\b50 ?l\b/],["wc","j",1,2],["savon","j",1,30],["papier","j",1,20]] },
+};
+const CV_S=[7,14,30,60], CV_PER=[1,2,3,4,5,8,10,15,20,25,30,40,50,60,75,100,150,200,300,400,500];
+let cv=null, cvBack=null;           // cv : { p, a, b, s, o, m, on:{}, qty:{}, pick:{}, rate:{}, open } ; cvBack : page d'où l'on vient
+const cvKey=()=>"dv-conseil-"+(session&&session.kind==="client"?session.id:"anon");
+const cvNew=(p,x)=>Object.assign({ p, a:CV_P[p].ex[0], b:CV_P[p].ex[1]||0, s:30, o:6, m:"prix", on:{}, qty:{}, pick:{}, rate:{}, mien:false }, x||{});
+/* mien : le client a mis ses propres chiffres. Seulement alors ses réponses sont gardées et servent aux rappels. */
+function cvSaved(){ try{ const x=JSON.parse(localStorage.getItem(cvKey())||localStorage.getItem("dv-conseil-anon")||"null"); return x&&CV_P[x.p]?cvNew(x.p,x):null; }catch(e){ return null; } }
+function cvSave(){ if(cv && cv.mien) try{ const { p,a,b,s,o,m,rate,mien }=cv; localStorage.setItem(cvKey(), JSON.stringify({ p,a,b,s,o,m,rate,mien })); }catch(e){} }
+const cvInt=(v,max)=>{ const n=/^\s*\d+\s*$/.test(String(v))?+v:0; return Math.min(max||99999, n); };
+const cvQuery=()=>cv?`?conseil=${cv.p}&a=${cv.a}${CV_P[cv.p].q[1]?"&b="+cv.b:""}${CV_P[cv.p].ev?"":`&s=${cv.s}&j=${cv.o}`}${cv.m==="vert"?"&m=vert":""}`:"?conseil=1";
+/* Lecture de l'adresse : null si elle ne parle pas du conseiller ; valeurs hors bornes ramenées à l'exemple */
+function cvFromUrl(){
+  let u; try{ u=new URLSearchParams(location.search); }catch(e){ return null; }
+  const p=u.get("conseil"); if(!p) return null; if(!Object.prototype.hasOwnProperty.call(CV_P,p)) return { cv:null };
+  const s=cvSaved(), x=cvNew(p, s&&s.p===p?s:null), n=k=>u.has(k)?cvInt(u.get(k)):null;
+  if(n("a")!=null){ x.a=n("a"); x.b=CV_P[p].q[1]?n("b")||0:0; } if(CV_S.includes(n("s"))) x.s=n("s"); if(n("j")>=1&&n("j")<=7) x.o=n("j"); x.m=u.get("m")==="vert"?"vert":"prix";
+  return { cv:x };
+}
+function cvOpen(p){
+  if(view!=="advisor") cvBack={ view, scroll:window.scrollY };
+  const s=cvSaved(); cv = p===undefined ? s : p ? (s&&s.p===p?s:cvNew(p)) : null;
+  if(view==="product") pdLeave(); view="advisor"; srText="";
+  try{ history.pushState({ cv:1 }, "", cvQuery()); }catch(e){}
+  render(); cvFocus(); cvSync();
+}
+const cvFocus=()=>{ const h=el("cv-t"); if(h) h.focus({preventScroll:true}); };
+function cvUrl(){ try{ history.replaceState(history.state, "", cvQuery()); }catch(e){} }
+function cvLeave(){ try{ history.replaceState(null, "", location.pathname); }catch(e){} }
+/* Retour du navigateur : vrai si le conseiller s'en est chargé */
+function cvPop(){
+  const u=cvFromUrl();
+  if(u){ const same=cv&&u.cv&&cv.p===u.cv.p; if(!same) cv=u.cv; view="advisor"; pdDepth=0; pdFrom=null; render(); cvSync(); return true; }
+  if(view!=="advisor") return false;
+  const f=cvBack||{ view:"home", scroll:0 }; cvBack=null; view=/-auth$/.test(f.view)&&session?session.kind:f.view==="advisor"?"home":f.view; render(); window.scrollTo(0, f.scroll||0); return true;
+}
+function cvSync(){
+  if(session&&session.kind==="client"&&CONFIGURED&&!myPricingTried) loadMyPricing().then(cvOut);
+  ckRefreshCatalog().then(()=>{ if(view==="advisor" && !(document.activeElement&&document.activeElement.dataset.cvq!=null)) cvOut(); });
+}
+
+/* Nombre d'unités utiles dans un format : null si rien ne le dit */
+function cvCount1(label, N){
+  const n=srNorm(label).replace(/^a l./,"").trim(); if(!n) return null;
+  if(N.un && N.un.test(n)) return 1;                         // « boîte de 100 » mouchoirs : une boîte
+  const k=pdPack({ name:"", unit:label }); if(k) return k;
+  return /^(piece|unite)s?\b/.test(n) ? 1 : null;
+}
+function cvCount(v, N){
+  if(N.libre || (N.vol && !N.vol.test(srNorm(v.name+" "+(v.unit||""))))) return null;     // vol : la contenance sur laquelle repose le calcul
+  if(v.packId==null) return cvCount1(packLabel(v), N) || (pdPack(v)||null);
+  const base=cvCount1(fmtBaseName(v), N); return base ? base*(v.size||1) : v.packId ? cvCount1(v.unit, N) : null;
+}
+function cvCands(N){
+  return catalogProducts.filter(p=>{ const n=srNorm(p.name); return N.rx.test(n) && !(N.no&&N.no.test(n)) && (N.plast||!CV_PLAST.test(n)) && !(N.plast===undefined&&CV_PLAST.test(srNorm(p.desc||""))&&/gobelet|assiette|couvert|paille/.test(n)); });
+}
+/* Meilleur format d'un produit pour un besoin : couvrir la période, puis coûter le moins ; à prix égal, le moins de colis */
+function cvBest(p, N, total, used){
+  const F=fmts(p), V=F.length?F.map(k=>fv(p,k.id)):[p], out=[];
+  V.forEach(v=>{
+    const c=cvCount(v,N), b=fmtBase(v), size=v.size||1, left=b==null?null:Math.max(0,Math.floor((b-usedU(v.name,lineOf(v))-(used[v.name]||0))/size));
+    if(left!=null && left<1) return;
+    let q=c?Math.max(1,Math.ceil(total/c)):1; const short=left!=null&&q>left; if(short) q=left;
+    const pu=unitPriceFor(v,q); out.push({ v, c, left, q, short, pu, cost:pu>0?pu*q:Infinity, reste:c?q*c:0 });
+  });
+  return out.sort(cvRank)[0]||null;
+}
+const cvRank=(a,b)=>(!a.c-!b.c) || (a.short-b.short) || (a.short?b.reste-a.reste:0) || (a.cost===b.cost?(a.c?a.q-b.q:0):a.cost-b.cost);
+function cvDays(){ return CV_P[cv.p].ev?1:Math.max(1,Math.round(cv.o*cv.s/7)); }
+function cvLines(){
+  const P=CV_P[cv.p], D=cvDays(), used={}, base={ a:cv.a, b:cv.b, ab:cv.a+cv.b, j:cv.a+cv.b>0?1:0 };
+  return P.n.map(([id,d,n0,per0,core,pf])=>{
+    const N=CV_N[id], pref=pf||N.pref, [n,per]=cv.rate[id]||[n0,per0], day=n/per*base[d], total=Math.ceil(day*D*(P.ev?1.1:1)-1e-9);
+    if(!(total>0)) return null;
+    const all=cvCands(N), L={ id, N, d, n, per, core:!!core, day, total, on:cv.on[id]!=null?cv.on[id]:!!core };
+    if(!all.length) return null;
+    let pool=all.filter(p=>!outP(p)); if(!pool.length) return Object.assign(L,{ out:true, on:false, p:all[0], alts:[] });
+    L.alts=pool.map(p=>cvBest(p,N,total,used)).filter(Boolean); if(!L.alts.length) return Object.assign(L,{ out:true, on:false, p:all[0], alts:[] });
+    const nm=x=>srNorm(x.v.name), vert=cv.m==="vert"?L.alts.filter(x=>/kraft|bambou|canne|bagasse/.test(nm(x))):[], src=vert.length?vert:L.alts, pr=pref?src.filter(x=>pref.test(nm(x))):[];
+    const b=L.alts.find(x=>pdKey(x.v)===cv.pick[id]) || (pr.length?pr:src).slice().sort(cvRank)[0];
+    Object.assign(L,b); const u=cv.qty[id]; if(u!=null){ L.q=L.left!=null?Math.min(L.left,u):u; L.short=!!L.c&&L.q*L.c<total&&L.left!=null&&u>L.left; L.pu=unitPriceFor(L.v,L.q); }
+    L.p=pdFind(pdKey(L.v)); L.amt=L.pu>0?L.pu*L.q:null; L.cover=L.c?L.q*L.c/L.day:null;                // jours d'ouverture ; fête : 1 = tous les invités
+    if(L.on) used[L.v.name]=(used[L.v.name]||0)+L.q*(L.v.size||1);
+    return L;
+  }).filter(Boolean);
+}
+const cvCal=x=>CV_P[cv.p].ev?x:x/cv.o*7;                      // jours d'ouverture → jours du calendrier
+function cvDur(cal){
+  if(CV_P[cv.p].ev) return tx("cv_guests",{ n:nb(Math.floor(cal*cv.a+1e-9)) });
+  const d=Math.floor(cal+1e-9); return d<=1?t("cv_day1"):d<14?tx("cv_dayn",{ n:d }):d>27&&d<35?t("cv_d30"):d<61?tx("cv_weekn",{ n:Math.floor(d/7) }):d<366?tx("cv_monthn",{ n:Math.floor(d/30.4) }):t("cv_year");
+}
+const cvU=(d,many)=>{ const u=CV_P[cv.p].u; return l4((u[d]||u.a)[many?1:0]); };
+const cvRate=L=>L.d==="j" ? (L.per>1?tx("cv_rj2",{ n:nb(L.per) }):tx("cv_rj",{ n:nb(L.n) })) : L.per>1 ? tx("cv_r2",{ n:nb(L.per), u:cvU(L.d,1) }) : tx("cv_r1",{ n:nb(L.n), u:cvU(L.d) });
+/* Total, coût par personne servie (ce qui est consommé, pas ce qui est acheté) et part déjà au panier */
+function cvTotals(LS){
+  const on=LS.filter(l=>l.on&&l.q>0), T={ on, tot:0, sans:false, unit:0, part:false, want:new Map(), miss:0 };
+  const P=CV_P[cv.p], who=P.per==="ab"?cv.a+cv.b:cv.a;
+  on.forEach(l=>{ if(l.amt!=null) T.tot+=l.amt; else T.sans=true; if(l.c&&l.pu>0) T.unit+=P.ev?l.amt:l.day*l.pu/l.c; else T.part=true; const k=lk(l.v), w=T.want.get(k)||{ v:l.v, q:0 }; w.q+=l.q; T.want.set(k,w); });
+  T.unit=who>0?T.unit/who:0; T.want.forEach(w=>{ w.n=Math.max(0,w.q-pdInCart(w.v)); if(w.n) T.miss++; });
+  const c=on.filter(l=>l.cover!=null).sort((a,b)=>a.cover-b.cover); T.first=c[0]||null; T.cov=c;
+  return T;
+}
+
+function vAdvisor(){
+  return `<section class="cv"><div class="wrap">${cv?`<div class="cv-g"><div class="cv-main"><div id="cv-ask">${cvAskHTML()}</div><div id="cv-l"></div></div><aside id="cv-side"></aside></div><div id="cv-bar"></div>`
+    : `<h1 class="cv-h" id="cv-t" tabindex="-1">${t("cv_t")}</h1><p class="lead">${t("cv_lead")}</p>${cvTiles()}`}</div></section>`;
+}
+const cvTiles=()=>`<div class="fams cv-tiles">${Object.entries(CV_P).map(([k,P],i)=>`<button class="fam tint-${"adabbcfe"[i]}" data-cv="${k}"><span><b>${l4(P.l)}</b></span>${ART.draw(P.art)}</button>`).join("")}</div>`;
+const cvSeg=(name,lab,opts,val)=>`<fieldset class="cv-f"><legend>${lab}</legend><div class="cv-seg">${opts.map(([v,l])=>`<label class="${String(v)===String(val)?"on":""}"><input type="radio" name="${name}" value="${v}" ${String(v)===String(val)?"checked":""}><span>${l}</span></label>`).join("")}</div></fieldset>`;
+function cvAskHTML(){
+  const P=CV_P[cv.p];
+  return `<div class="cv-hd"><h1 class="cv-h" id="cv-t" tabindex="-1">${l4(P.l)}</h1><button class="more" data-cv="">${t("cv_change")}</button></div>
+    <div class="cv-q">${P.q.map((q,i)=>{ const k=i?"b":"a"; return `<div class="cv-f cv-num"><label for="cv-${k}">${l4(q)}</label><div class="rn-q"><button data-cvn="${k}|-1" aria-label="${t("pd_less")} : ${l4(q)}">${ckI("minus",15)}</button><input id="cv-${k}" data-cvq="${k}" type="text" inputmode="numeric" maxlength="5" value="${cv[k]}"><button data-cvn="${k}|1" aria-label="${t("pd_more")} : ${l4(q)}">${ckI("plus",15)}</button></div></div>`; }).join("")}
+    ${P.ev?"":cvSeg("cv-s",t("cv_for"),CV_S.map(d=>[d,t("cv_d"+d)]),cv.s)+cvSeg("cv-o",t("cv_open"),[5,6,7].map(d=>[d,d]),cv.o)}
+    ${cvSeg("cv-m",t("cv_mode"),[["prix",t("cv_m_prix")],["vert",t("cv_m_vert")]],cv.m)}</div>
+    <p class="cv-ex" id="cv-ex" ${cv.mien?"hidden":""}>${t("cv_start")}</p>`;
+}
+function cvLineHTML(L){
+  const n=l4(L.N.l), id=L.id;
+  if(L.out) return `<div class="cv-l off"><span class="cv-c"></span><span class="ck-th ${artTint(L.p.family)}">${thumbHTML(L.p)}</span><div class="cv-n"><b>${n}</b><span>${esc(shortName(L.p))}</span><em>${t("cv_out")}</em></div></div>`;
+  const pack=L.v.packId!=null?fmtLabel(L.v):packLabel(L.v), T=L.on&&tierNext(L.v,L.q), inC=pdInCart(L.v), op=cv.open===id, notes=[]; let long=false;
+  if(L.on){ if(!L.c) notes.push(t("cv_free")); if(L.short) notes.push(tx("cv_short",{ n:nb(L.left) })); if(L.c&&L.q===1&&L.cover>3*cvDays()&&cv.qty[id]==null) long=true; if(inC) notes.push(tx("pd_incart",{ n:nb(inC) })); }
+  return `<div class="cv-l${L.on?"":" off"}" data-cvl="${id}"><label class="cv-c"><input type="checkbox" data-cvon="${id}" ${L.on?"checked":""} aria-label="${esc(n+" : "+shortName(L.v))}"></label>
+    <a class="ck-th ${artTint(L.v.family)}" href="${pdHref(L.v)}" data-pd="${esc(pdKey(L.v))}" tabindex="-1" aria-hidden="true">${thumbHTML(L.v)}</a>
+    <div class="cv-n"><b>${n}</b><span>${esc(shortName(L.v))}${pack?" · "+esc(cap1(pack)):""}</span>${L.c?`<small>${tx("cv_need",{ n:nb(L.total) })} · ${cvRate(L)}</small>`:""}${notes.map(x=>`<em>${esc(x)}</em>`).join("")}${long?`<em class="n">${t("cv_long")}</em>`:""}${T&&(L.left==null||T.min<=L.left)?`<em class="t">${fmtFrom(T)}</em>`:""}</div>
+    <div class="cv-r">${L.on?`<div class="rn-q" role="group" aria-label="${t("pd_qty")}"><button data-cvs="${id}|-1" ${L.q<=1?"disabled":""} aria-label="${t("pd_less")} : ${n}">${ckI("minus",15)}</button><input data-cvqty="${id}" type="text" inputmode="numeric" maxlength="5" value="${L.q}" aria-label="${t("pd_qty")} : ${n}"><button data-cvs="${id}|1" ${L.left!=null&&L.q>=L.left?"disabled":""} aria-label="${t("pd_more")} : ${n}">${ckI("plus",15)}</button></div>`:""}
+      <b class="cv-p">${L.amt!=null?money(L.amt):t("cat_price_demand")}</b>${L.on&&(L.c||L.alts.length>1)?`<button class="more" data-cvop="${id}" aria-expanded="${op}">${t("cv_adjust")}</button>`:""}</div>
+    ${op&&L.on?`<div class="cv-adj">${L.c?`<div><span>${t("cv_use")}</span><div class="cv-rt"><button data-cvr="${id}|-1" aria-label="${t("cv_less")}">${ckI("minus",15)}</button><b>${cvRate(L)}</b><button data-cvr="${id}|1" aria-label="${t("cv_plus")}">${ckI("plus",15)}</button></div></div>`:""}
+      ${L.alts.length>1?`<div><label for="cv-pk-${id}">${t("cv_prod")}</label><select id="cv-pk-${id}" data-cvpick="${id}">${L.alts.slice().sort(cvRank).map(x=>`<option value="${esc(pdKey(x.v))}" ${pdKey(x.v)===pdKey(L.v)?"selected":""}>${esc(shortName(x.v))}${x.c&&x.pu>0?" · "+money(x.pu*x.q):""}</option>`).join("")}</select></div>`:""}</div>`:""}
+  </div>`;
+}
+function cvSideHTML(T, LS){
+  const P=CV_P[cv.p], D=cvDays(), wa=String(COMPANY.whatsapp||"").replace(/\D/g,""), msg=()=>t("cv_ask_m")+"\n"+T.on.map(l=>`${l.q} × ${fullName(l.v)}`).join("\n")+"\n"+location.origin+location.pathname+cvQuery();
+  const cta=cvCta(T);
+  return `<div class="es-card cv-sum"><h3>${t("cv_sum")}</h3>
+    <div class="cv-tot"><span>${t("cart_estimate")}${T.sans&&T.tot?` <small>(${t("rn_partial")})</small>`:""}</span><b>${T.tot?money(T.tot):"—"}</b></div>
+    ${T.unit>0?`<div class="cv-unit"><span>${tx("cv_unit",{ u:cvU(P.per) })}${T.part?` <small>(${t("cv_unit_p")})</small>`:""}</span><b>${T.unit<100?(Math.round(T.unit*10)/10).toLocaleString("fr-FR")+" F":money(T.unit)}</b></div>`:""}
+    ${T.cov.length?`<h4>${t(P.ev?"cv_holds_e":"cv_holds")}</h4><ul class="cv-h-l">${T.cov.map(l=>{ const r=l.cover/D; return `<li class="${r<.995?"warn":""}"><span>${l4(l.N.l)}</span><b>${cvDur(cvCal(l.cover))}</b><i><u style="width:${Math.max(3,Math.min(100,r*40)).toFixed(1)}%"></u></i></li>`; }).join("")}</ul>
+      <p class="cv-note">${tx("cv_goal",{ d:P.ev?tx("cv_guests",{ n:nb(cv.a) }):t("cv_d"+cv.s) })}${P.ev?" "+t("cv_event"):T.cov.length>1?" "+tx("cv_first",{ p:l4(T.first.N.l), d:cvDur(cvCal(T.first.cover)) }):""}</p>`:""}
+    ${!T.on.length?`<p class="cv-note">${t("cv_none")}</p>`:""}
+    <div class="cv-act">${cta}</div>${T.on.length&&!T.miss?`<p class="cv-ok">${ckI("check",15)}${t("cv_done")}</p>`:""}
+    <div class="cv-lk"><button class="more" data-cvshare="1">${ckI("share",15)}${t("pd_share")}</button>${wa&&T.on.length?`<a class="more" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg())}">${ckI("chat",15)}${t("cv_ask")}</a>`:""}</div>
+  </div><p class="cv-foot">${t("cv_foot")}</p>`;
+}
+const cvCta=T=>T.on.length&&!T.miss?`<button class="ck-cta" data-pdcart="1">${ckI("cart",18)}${t("pd_see_cart")}</button>`:`<button class="ck-cta" data-cvput="1" ${T.on.length?"":"disabled"}>${ckI("cart",18)}${[...T.want.values()].some(w=>w.n<w.q)?t("cv_putrest"):t("cv_put")}</button>`;
+function cvOut(){
+  const box=el("cv-l"); if(!box || view!=="advisor" || !cv) return;
+  const st=ckCatalogState(), side=el("cv-side"), bar=el("cv-bar");
+  if(st!=="ok"){ box.innerHTML=st==="loading"?`<div class="es-sk" role="status" aria-label="${t("es_loading")}"><i></i><i></i><i></i></div>`:`<div class="card empty"><h3>${t("pd_err")}</h3><p>${t("pd_err2")}</p><button class="btn" data-cvretry="1">${t("pd_retry")}</button></div>`; side.innerHTML=bar.innerHTML=""; return; }
+  const LS=cvLines(), core=LS.filter(l=>l.core), more=LS.filter(l=>!l.core);
+  if(!LS.length){ box.innerHTML=`<div class="card empty"><p>${t(cv.a+cv.b>0?"cv_nores":"cv_fill")}</p></div>`; side.innerHTML=bar.innerHTML=""; return; }
+  const T=cvTotals(LS);
+  box.innerHTML=(core.length?`<h2 class="es-h">${t("cv_core")}</h2><div class="es-card cv-list">${core.map(cvLineHTML).join("")}</div>`:"")+(more.length?`<h2 class="es-h">${t("cv_more")}</h2><div class="es-card cv-list">${more.map(cvLineHTML).join("")}</div>`:"");
+  side.innerHTML=cvSideHTML(T,LS);
+  bar.innerHTML=`<div class="ck-bar"><div class="ck-bar-l"><span>${t("cart_estimate")}</span><b>${T.tot?money(T.tot):"—"}</b></div>${cvCta(T)}</div>`;
+}
+/* Les réponses changent : les quantités saisies à la main ne valent plus */
+function cvSet(k, v){ cv[k]=v; cv.qty={}; cv.mien=true; const e=el("cv-ex"); if(e) e.hidden=true; cvSave(); cvUrl(); cvOut(); }
+function cvAsk(focus){ el("cv-ask").innerHTML=cvAskHTML(); const f=focus&&document.querySelector(focus); if(f) f.focus({preventScroll:true}); }
+function cvPut(){
+  const T=cvTotals(cvLines()); let court=false;
+  T.want.forEach(w=>{ if(!w.n) return; const a=pdInCart(w.v); cartPut(w.v, w.n); if(pdInCart(w.v)<a+w.n) court=true; });
+  cvSave(); cvOut(); toast(court?t("pd_maxed"):t("cv_done"));
+  const b=[...document.querySelectorAll("[data-pdcart]")].find(x=>x.offsetParent); if(b) b.focus({preventScroll:true});
+}
+async function cvShare(){
+  const url=location.origin+location.pathname+cvQuery();
+  if(navigator.share){ try{ await navigator.share({ title:t("cv_nav"), url }); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(url); toast(t("cv_copied")); }catch(e){ toast(url); }
+}
+document.addEventListener("click", e=>{
+  const x=e.target.closest && e.target.closest("[data-cv],[data-cvn],[data-cvs],[data-cvr],[data-cvop],[data-cvput],[data-cvshare],[data-cvretry]"); if(!x || x.disabled) return;
+  const d=x.dataset;
+  if(d.cv!==undefined){ if(view!=="advisor") return cvOpen(d.cv==="+"?undefined:d.cv); const s=cvSaved(); cv=d.cv?(s&&s.p===d.cv?s:cvNew(d.cv)):null; cvUrl(); render(); cvFocus(); return; }
+  if(d.cvretry){ catalogError=false; cvOut(); ckRefreshCatalog(true).then(cvOut); return; }
+  if(!cv) return;
+  if(d.cvn){ const [k,s]=d.cvn.split("|"), v=cv[k], pas=v+(s>0?0:-1)>=100?10:v+(s>0?0:-1)>=20?5:1; cvSet(k, Math.max(0,Math.min(99999,s>0?(Math.floor(v/pas)+1)*pas:(Math.ceil(v/pas)-1)*pas))); cvAsk(`[data-cvn="${d.cvn}"]`); return; }
+  if(d.cvs){ const [id,s]=d.cvs.split("|"), L=cvLines().find(l=>l.id===id); if(L) cv.qty[id]=Math.max(1,L.q+ +s); }
+  if(d.cvr){ const [id,s]=d.cvr.split("|"), L=cvLines().find(l=>l.id===id); if(L){ let { n, per }=L; const i=CV_PER.indexOf(per);
+    if(s>0) per>1?per=CV_PER[i-1]:n=Math.min(99,n+1); else if(n>1) n--; else per=CV_PER[Math.min(CV_PER.length-1,i+1)];
+    cv.rate[id]=[n,per]; delete cv.qty[id]; cv.mien=true; cvSave(); } }
+  if(d.cvop) cv.open=cv.open===d.cvop?null:d.cvop;
+  if(d.cvput) return cvPut();
+  if(d.cvshare) cvShare();
+  cvOut(); const k=["cvs","cvr","cvop"].find(k=>d[k]), f=k&&(document.querySelector(`[data-${k}="${d[k]}"]:not(:disabled)`)||document.querySelector(`[data-cvqty="${d[k].split("|")[0]}"]`)); if(f) f.focus({preventScroll:true});
+});
+document.addEventListener("input", e=>{ const k=e.target.dataset&&e.target.dataset.cvq; if(k && cv) cvSet(k, cvInt(e.target.value)); });
+document.addEventListener("change", e=>{
+  const x=e.target, d=x.dataset||{}; if(!cv || view!=="advisor") return;
+  if(d.cvq){ x.value=cv[d.cvq]; return; }
+  if(/^cv-[som]$/.test(x.name||"")){ const k=x.name.slice(3); cvSet(k, k==="m"?x.value:+x.value); cvAsk(`[name="${x.name}"]:checked`); return; }
+  if(d.cvon){ cv.on[d.cvon]=x.checked; cvOut(); const f=document.querySelector(`[data-cvon="${d.cvon}"]`); if(f) f.focus({preventScroll:true}); return; }
+  if(d.cvpick){ cv.pick[d.cvpick]=x.value; delete cv.qty[d.cvpick]; cvOut(); const f=document.querySelector(`[data-cvpick="${d.cvpick}"]`); if(f) f.focus({preventScroll:true}); return; }
+  if(d.cvqty){ const n=cvInt(x.value); if(n>0) cv.qty[d.cvqty]=n; setTimeout(()=>{ if(!(document.activeElement&&document.activeElement.dataset.cvqty)) cvOut(); }, 250); }   // différé : ne pas perdre l'appui en cours sur un autre bouton
+});
+document.addEventListener("keydown", e=>{ const d=e.target.dataset; if(e.key==="Enter" && d && (d.cvqty||d.cvq)) e.target.blur(); });
+
+/* ----- Rappel : ce qui a été livré, usé au rythme de l'activité déclarée ----- */
+function cvSoon(){
+  const s=cvSaved(); if(!s || !s.mien || CV_P[s.p].ev || !catalogProducts.length) return [];
+  const now=Date.now(), J=864e5, base={ a:s.a, b:s.b, ab:s.a+s.b, j:1 }, L=[];
+  const cmd=clientOrders().filter(o=>/^(delivered|paid)$/.test(o.stage)&&o.deliveredAt).map(o=>({ o, at:esDate(o.deliveredAt) })).filter(x=>x.at&&!isNaN(x.at)).sort((a,b)=>a.at-b.at);
+  CV_P[s.p].n.forEach(([id,d,n0,per0])=>{
+    const N=CV_N[id], [n,per]=s.rate[id]||[n0,per0], day=n/per*base[d]; if(!(day>0)) return;
+    let fin=0, nom="";
+    cmd.forEach(({o,at})=>(o.items||[]).forEach(i=>{ if(!i.name) return; const v=rnProd(i), m=srNorm(v?v.name:i.name); if(!v || !N.rx.test(m) || (N.no&&N.no.test(m))) return; const c=cvCount(v,N); if(!c) return;
+      fin=Math.max(fin,+at)+(+i.qty||0)*c/day/s.o*7*J; nom=l4(N.l); }));
+    if(fin && fin-now<10*J && now-fin<45*J) L.push({ id, nom, fin });
+  });
+  return L.filter((x,i)=>L.findIndex(y=>y.nom===x.nom)===i).sort((a,b)=>a.fin-b.fin).slice(0,3);
+}
+/* Bandeau de l'accueil : un produit bientôt fini, sinon le choix de l'activité */
+function cvBandHTML(){
+  if(session&&session.kind!=="client") return "";
+  const s=cvSaved(), L=cvSoon();
+  if(L.length) return `<section class="cv-band soon"><div class="wrap"><div><h2 class="title">${t("cv_soon")}</h2><ul>${L.map(x=>`<li>${x.fin<Date.now()?tx("cv_soon_p",{ p:x.nom }):tx("cv_soon_l",{ p:x.nom, d:new Date(x.fin).toLocaleDateString(ES_LOC[lang]||"fr-FR",{ day:"numeric", month:"long" }) })}</li>`).join("")}</ul><p>${tx("cv_soon_n",{ p:l4(CV_P[s.p].l) })}</p></div><button class="btn" data-cv="+">${t("cv_soon_b")}</button></div></section>`;
+  return `<section class="cv-band"><div class="wrap"><div><h2 class="title">${t("cv_t")}</h2><p>${t("cv_lead")}</p></div><div class="cv-ch">${s&&s.mien?`<button class="on" data-cv="+">${tx("cv_resume",{ p:l4(CV_P[s.p].l) })}</button>`:""}${Object.entries(CV_P).filter(([k])=>!(s&&s.mien&&s.p===k)).map(([k,P])=>`<button data-cv="${k}">${l4(P.l)}</button>`).join("")}</div></div></section>`;
+}
 
 /* ---------- SERVICES ---------- */
 function vServices(){
@@ -4759,7 +5135,7 @@ function clientNewOrderHTML(){
         ${rnCardHTML()||`<div class="ck-empty-ico">${ckI("cart",34)}</div>`}
         <h3>Votre panier est vide</h3>
         <p>Ajoutez des produits ci-dessous ou reprenez une commande passée depuis « ${t("tab_orders")} ».</p>
-        <div class="ck-empty-a"><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
+        <div class="ck-empty-a"><button class="ck-cta2" data-cv="+" style="width:auto">${ckI("tag",16)}${t("cv_nav")}</button><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
       </div>
       ${ckShopHTML(fams)}
     </div>`;
@@ -5496,8 +5872,8 @@ function profileHTML(){
 /* ---------- Modal / nav helpers ---------- */
 function openModal(html){ el("modal").innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`; el("mbg").onclick=e=>{ if(e.target.id==="mbg") closeModal(); }; }
 function closeModal(){ el("modal").innerHTML=""; }
-function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
-function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); }
+function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); if(view==="advisor" && v!=="advisor") cvLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
+function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); if(view==="advisor") cvOut(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
 function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
@@ -5521,6 +5897,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
   const prodParam = cmdParam ? null : pdParam();
   if(cmdParam){ view="track"; }
   else if(prodParam){ pdSet(prodParam); if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
+  else if(cvFromUrl()){ cv=cvFromUrl().cv; view="advisor"; if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
   else if(session){ view=session.kind; acctTab = session.kind==="client"?"orders":"quotes"; }
   if(CONFIGURED && !fbApp) return ouvertureImpossible();        // bibliothèque Firebase absente : Réessayer, jamais une page vide
   render();
@@ -5544,6 +5921,7 @@ window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
       render(); // rafraîchit l'en-tête/pied avec les coordonnées à jour
       if(view==="client"&&acctTab==="new") renderAcctBody();
       if(view==="product") pdSync();
+      if(view==="advisor") cvSync();
     }catch(e){ console.warn("Firebase init:",e); }
   }
 })().catch(e=>{ console.error("ouverture:", e); ouvertureImpossible(); });
