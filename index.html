@@ -1599,6 +1599,8 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="partage/distrivia-photos.js"></script>
+<script src="partage/distrivia-documents.js"></script>
+<script async src="partage/distrivia-polices.js"></script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -4630,19 +4632,17 @@ async function threadPush(msg){
 }
 /* Détail des livraisons en PDF : ce qui a été remis, quand et à qui */
 function downloadDeliveryPDF(key){
-  const o=_ordersCache[key]; if(!o) return; if(!(window.jspdf&&window.jspdf.jsPDF)) return toast(t("es_pdf_ko"));
-  const { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" }), W=doc.internal.pageSize.getWidth(), c=((_csCache&&_csCache.data)||{}).client||{};
-  const Z=s=>String(s).replace(/[\u202f\u00a0]/g," "), dt=s=>{ const x=esDate(s.at||s.date); return !x?"":s.at?Z(x.toLocaleString("fr-FR",{ dateStyle:"short", timeStyle:"short" })):frD(s.date); };
-  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F"); doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
-  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.text("DISTRIVIA",14,14); doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
-  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text("Détail des livraisons",14,36); doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
-  doc.text("Commande "+o.ref+" du "+frD(o.date),14,42); if(c.name) doc.text(Z(c.name),W-14,36,{ align:"right" }); doc.text("Édité le "+frD(today()),W-14,42,{ align:"right" });
-  let y=54; const room=h=>{ if(y+h>278){ doc.addPage(); y=20; } }, bloc=(h,sub,L)=>{ room(20); doc.setFillColor(245,241,232); doc.rect(14,y-5,W-28,8,"F"); doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(15,42,74); doc.text(h,16,y+.5); y+=8;
-    doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(60,60,60); if(sub){ doc.text(sub,16,y); y+=6; } L.forEach(l=>{ const T=doc.splitTextToSize(Z(nb(l.qty)+" x "+l.name),W-34); room(T.length*5); doc.text(T,18,y); y+=T.length*5+1; }); y+=6; };
-  o.ships.forEach((s,i)=>bloc("Livraison "+(i+1)+" : "+dt(s),[s.by?"Reçue par "+Z(s.by):"",s.sig&&s.photo?"signature et photo conservées par DISTRIVIA":s.sig?"signature conservée par DISTRIVIA":s.photo?"photo conservée par DISTRIVIA":""].filter(Boolean).join(", "),s.lines||[]));
-  if((o.left||[]).length) bloc("Reste à livrer",o.planned?"Prévu le "+frD(o.planned):"",o.left);
-  doc.save(o.ref+"-livraisons.pdf");
+  const o=_ordersCache[key]; if(!o) return; if(!pdfPret()) return toast(t("es_pdf_ko"));
+  const c=((_csCache&&_csCache.data)||{}).client||{}, D=DOC.pdf({ titre:"Détail des livraisons", ref:o.ref, public:true }), S=o.ships||[];
+  const dt=s=>{ const x=esDate(s.at||s.date); return !x?"":s.at?x.toLocaleString("fr-FR",{ dateStyle:"short", timeStyle:"short" }):frD(s.date); }, T=L=>D.tableau({ cols:[{t:"Désignation"},{t:"Quantité",d:1}], lignes:L.map(l=>[l.name, nb(l.qty)]) });
+  D.parties({ libelle:"Client", nom:c.name||"Client", lignes:[c.matricule?"N° client "+c.matricule:"", c.phone, c.zone] }, [["Commande du",frD(o.date)],["Livraisons",String(S.length)],["Reste à livrer",(o.left||[]).length?"Oui":"Non"]]);
+  S.forEach((s,i)=>{ D.titre("Livraison "+(i+1)+" du "+dt(s),30); const p=[s.by?"Reçue par "+s.by:"",s.sig&&s.photo?"signature et photo conservées par DISTRIVIA":s.sig?"signature conservée par DISTRIVIA":s.photo?"photo conservée par DISTRIVIA":""].filter(Boolean).join(", "); if(p) D.note(p); T(s.lines||[]); });
+  if((o.left||[]).length){ D.titre("Reste à livrer",30); if(o.planned) D.note("Prévu le "+frD(o.planned)); T(o.left); }
+  D.fin().save(DOC.nom("Livraisons", o.ref)+".pdf");
 }
+/* Présentation commune des documents (partage/distrivia-documents.js, même fichier que Gestion) */
+function pdfPret(){ return !!(window.DOC && window.jspdf && window.jspdf.jsPDF); }
+if(window.DOC) DOC.config = ()=>{ const co=Object.assign({}, COMPANY, _invoiceCompany, ((_csCache&&_csCache.data)||{}).company); return { societe:Object.assign({}, COMPANY, { address:COMPANY.address||"Dakar, Sénégal" }), ninea:co.ninea||"", rccm:co.rccm||"" }; };
 /* « Plus » : les autres rubriques, sur téléphone */
 function esMoreHTML(){
   const r=(k,i,l)=>`<button onclick="setTab('${k}')">${ckI(i,20)}<span>${l}</span></button>`;
@@ -4721,31 +4721,13 @@ function downloadStatement(kind){
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
     return;
   }
-  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
-  const { jsPDF } = window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"}); const W=doc.internal.pageSize.getWidth();
-  const pm=n=>(n<0?"-":"")+(Math.round(Math.abs(n))||0).toLocaleString("fr-FR").replace(/[\s  ]/g," ")+" F";
-  const co=data.company||{};
-  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F");
-  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.text("DISTRIVIA",14,14);
-  doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
-  doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
-  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text("Relevé de compte client",14,34);
-  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
-  doc.text((data.client&&data.client.name)||"",14,41); if(data.client&&data.client.matricule) doc.text("Réf. client : "+data.client.matricule,14,46);
-  doc.text("Période : "+frD(from)+" au "+frD(to),W-14,41,{align:"right"}); doc.text("Édité le "+frD(today()),W-14,46,{align:"right"});
-  let y=54; const hdr=()=>{ doc.setFillColor(15,42,74); doc.rect(14,y,W-28,8,"F"); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
-    doc.text("Date",16,y+5.5); doc.text("Libellé",36,y+5.5); doc.text("Débit",W-76,y+5.5,{align:"right"}); doc.text("Crédit",W-46,y+5.5,{align:"right"}); doc.text("Solde",W-16,y+5.5,{align:"right"}); y+=8; doc.setFont("helvetica","normal"); doc.setTextColor(40,40,40); doc.setFontSize(8.8); };
-  hdr();
-  const row=(d,l,de,cr,so,bold,i)=>{ if(y>270){ doc.addPage(); y=20; hdr(); } if(i%2){ doc.setFillColor(245,241,232); doc.rect(14,y,W-28,7,"F"); }
-    doc.setFont("helvetica",bold?"bold":"normal"); doc.text(d,16,y+5); doc.text(String(l).slice(0,58),36,y+5); if(de!=="") doc.text(de,W-76,y+5,{align:"right"}); if(cr!=="") doc.text(cr,W-46,y+5,{align:"right"}); doc.text(so,W-16,y+5,{align:"right"}); y+=7; };
-  row(frD(from),"Solde d'ouverture","","",pm(s.opening),true,0);
-  s.rows.forEach((r,i)=>row(frD(r.date),r.label,r.debit?pm(r.debit):"",r.credit?pm(r.credit):"",pm(r.balance),false,i+1));
-  row(frD(to),"Solde de clôture","","",pm(s.closing),true,0);
-  y+=6; doc.setFontSize(8); doc.setTextColor(110,110,110); doc.setFont("helvetica","normal");
-  doc.text("Solde positif = montant restant dû ; négatif = avoir en votre faveur.",14,y);
-  doc.setFontSize(7.5); doc.setTextColor(160,160,160);
-  doc.text("DISTRIVIA Distribution Group · Dakar, Sénégal"+(co.ninea?" · NINEA "+co.ninea:"")+(co.rccm?" · RCCM "+co.rccm:""),W/2,287,{align:"center"});
-  doc.save(name+".pdf");
+  if(!pdfPret()) return toast(t("es_pdf_ko"));
+  const c=data.client||{}, pm=DOC.montant, D=DOC.pdf({ titre:"Relevé de compte", sous:"Du "+frD(from)+" au "+frD(to), public:true }), so=k=>s.rows.reduce((a,r)=>a+(+r[k]||0),0);
+  D.parties({ libelle:"Client", nom:c.name||"Client", lignes:[c.matricule?"N° client "+c.matricule:"", c.phone, c.zone] }, [["Solde au "+frD(from),pm(s.opening)]]);
+  D.encadre(s.closing>0?"Reste à payer au "+frD(to):s.closing<0?"Avoir en votre faveur au "+frD(to):"Compte à jour au "+frD(to), pm(Math.abs(s.closing)), s.closing>0?"terra":"vert");
+  D.tableau({ cols:[{t:"Date",fixe:1},{t:"Libellé"},{t:"Débit",d:1},{t:"Crédit",d:1},{t:"Solde",d:1}], lignes:[{ c:[frD(from),"Solde d'ouverture","","",pm(s.opening)], fort:1 }].concat(s.rows.map(r=>[frD(r.date),r.label,r.debit?pm(r.debit):"",r.credit?pm(r.credit):"",pm(r.balance)])), total:[frD(to),"Solde de clôture",pm(so("debit")),pm(so("credit")),pm(s.closing)] });
+  D.note("Un solde positif est un montant à payer, un solde négatif un avoir en votre faveur. Seules les commandes livrées ou réglées figurent au relevé.");
+  D.fin().save(name+".pdf");
 }
 window.downloadStatement=downloadStatement;
 
@@ -4968,55 +4950,13 @@ function invoiceDoc(num){
 }
 function downloadInvoicePDF(num){
   const o=invoiceDoc(num); if(!o) return;
-  const co=_invoiceCompany||{};
-  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
-  const { jsPDF } = window.jspdf;
-  const doc=new jsPDF({unit:"mm",format:"a4"});
-  const W=doc.internal.pageSize.getWidth();
-  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F");
-  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.text("DISTRIVIA",14,14);
-  doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP",14,19);
-  doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
-  doc.setFillColor(15,42,74); doc.roundedRect(W-74,28,60,16,2,2,"F");
-  doc.setTextColor(200,214,230); doc.setFontSize(7); doc.text("BON DE COMMANDE",W-70,34);
-  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(String(o.num||""),W-70,41);
-  const frD=s=>{ if(!s) return ""; const p=(s||"").slice(0,10).split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s; };
-  doc.setTextColor(90,90,90); doc.setFont("helvetica","normal"); doc.setFontSize(9);
-  doc.text("Date : "+frD(o.date),W-14,52,{align:"right"});
-  doc.text("Commande : "+String(o.ref||""),W-14,57,{align:"right"});
-  doc.setTextColor(140,140,140); doc.setFontSize(8); doc.text("FACTURÉ À",14,34);
-  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text((o.client&&o.client.name)||"Client",14,41);
-  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(80,80,80);
-  if(o.client&&o.client.phone) doc.text(String(o.client.phone),14,47);
-  if(o.client&&o.client.zone) doc.text(String(o.client.zone),14,52);
-  let y=70;
-  doc.setFillColor(15,42,74); doc.rect(14,y,W-28,8,"F");
-  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
-  doc.text("Désignation",16,y+5.5); doc.text("Qté",W-78,y+5.5,{align:"right"}); doc.text("P.U.",W-48,y+5.5,{align:"right"}); doc.text("Montant",W-16,y+5.5,{align:"right"});
-  y+=8; doc.setTextColor(40,40,40); doc.setFont("helvetica","normal"); doc.setFontSize(9);
-  const pm=n=>(Math.round(n)||0).toLocaleString("fr-FR").replace(/[\s\u202f\u00a0]/g," ")+" F";
-  (o.lines||[]).forEach((l,i)=>{
-    if(y>245){ doc.addPage(); y=20; }
-    if(i%2){ doc.setFillColor(245,241,232); doc.rect(14,y,W-28,7,"F"); }
-    doc.text(String(l.name||"").slice(0,52),16,y+5);
-    doc.text(String(+l.qty||1),W-78,y+5,{align:"right"});
-    doc.text(pm(+l.price||0),W-48,y+5,{align:"right"});
-    doc.text(pm((+l.qty||1)*(+l.price||0)),W-16,y+5,{align:"right"});
-    y+=7;
-  });
-  y+=4; const bx=W-92;
-  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
-  doc.text("Total",bx,y); doc.text(pm(o.ttc||0),W-16,y,{align:"right"}); y+=6;
-  doc.text("Payé",bx,y); doc.text(pm(o.paid||0),W-16,y,{align:"right"}); y+=6;
-  doc.setFillColor(245,241,232); doc.rect(bx-4,y-4.5,W-16-(bx-4)+4,9,"F");
-  doc.setFont("helvetica","bold"); doc.setFontSize(12);
-  if(o.due>0){ doc.setTextColor(200,94,45); doc.text("RESTE DÛ",bx,y+1.5); doc.text(pm(o.due),W-16,y+1.5,{align:"right"}); }
-  else { doc.setTextColor(46,107,62); doc.text("COMMANDE SOLDÉE",bx,y+1.5); }
-  y+=14;
-  if(o.dueDate&&o.due>0){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(90,90,90); doc.text("Échéance de paiement : "+frD(o.dueDate),14,y); }
-  doc.setFontSize(7.5); doc.setTextColor(160,160,160);
-  doc.text("DISTRIVIA Distribution Group · Dakar, Sénégal"+(co.ninea?" · NINEA "+co.ninea:"")+(co.rccm?" · RCCM "+co.rccm:""),W/2,287,{align:"center"});
-  doc.save(String(o.num||"facture")+".pdf");
+  if(!pdfPret()) return toast(t("es_pdf_ko"));
+  const c=o.client||{}, pm=DOC.montant, D=DOC.pdf({ titre:"Bon de commande", ref:String(o.num||""), public:true });
+  D.parties({ libelle:"Client", nom:c.name||"Client", lignes:[c.matricule?"N° client "+c.matricule:"", c.phone, c.zone] }, [["Date",frD(o.date)],["Échéance",o.dueDate&&o.due>0?frD(o.dueDate):""]]);
+  D.tableau({ cols:[{t:"Désignation"},{t:"Qté",d:1},{t:"Prix unitaire",d:1},{t:"Montant",d:1}], lignes:(o.lines||[]).map(l=>[l.name||"", nb(+l.qty||1), pm(+l.price||0), pm((+l.qty||1)*(+l.price||0))]) });
+  D.totaux([["Total",pm(o.ttc||0),{fort:true}], o.paid>0?["Déjà payé",pm(o.paid),{ton:"vert"}]:null, o.due>0?["Reste à payer",pm(o.due),{ton:"terra"}]:["Commande soldée","",{ton:"vert"}]]);
+  D.note("Montant de la commande : "+DOC.somme(o.ttc||0)+".", { gras:true });
+  D.fin().save(DOC.nom("Bon de commande", String(o.num||""))+".pdf");
 }
 window.downloadInvoicePDF=downloadInvoicePDF;
 /* ===================================================================================================
@@ -5565,68 +5505,14 @@ function groupByFamily(prods){
 
 /* ===== PDF devis (côté Portail, généré depuis les données rétro-écrites par Gestion) ===== */
 function pdfDevisPortail(d){
-  if(!(window.jspdf&&window.jspdf.jsPDF)) return toast("Module PDF non chargé — vérifiez votre connexion");
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({unit:"mm", format:"a4"});
-  const W = doc.internal.pageSize.getWidth();
-  const co = COMPANY||{};
-  // En-tête marque
-  doc.setFillColor(15,42,74); doc.rect(0,0,W,22,"F");
-  doc.setTextColor(245,241,232); doc.setFont("helvetica","bold"); doc.setFontSize(16);
-  doc.text("DISTRIVIA", 14, 14);
-  doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.text("DISTRIBUTION GROUP", 14, 19);
-  if(co.phone1||co.phone){ doc.setTextColor(200,200,200); doc.text((co.phone1||co.phone||"")+(co.email?" · "+co.email:""), W-14, 14, {align:"right"}); }
-  doc.setFillColor(200,94,45); doc.rect(0,22,W,2,"F");
-  // Badge devis
-  doc.setFillColor(200,94,45); doc.roundedRect(W-74,28,60,16,2,2,"F");
-  doc.setTextColor(255,235,225); doc.setFontSize(7); doc.setFont("helvetica","normal"); doc.text("DEVIS",W-70,34);
-  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(d.localQuoteNum||d.ref||"",W-70,41);
-  // Dates
-  const frD=s=>{ if(!s) return ""; const p=(s||"").slice(0,10).split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s; };
-  doc.setTextColor(90,90,90); doc.setFont("helvetica","normal"); doc.setFontSize(9);
-  if(d.quoteDate) doc.text("Date : "+frD(d.quoteDate), W-14, 52, {align:"right"});
-  if(d.quoteValidity) doc.text("Valable jusqu'au "+frD(d.quoteValidity), W-14, 57, {align:"right"});
-  // Client
-  doc.setTextColor(140,140,140); doc.setFontSize(8); doc.text("DEVIS POUR", 14, 34);
-  doc.setTextColor(26,26,26); doc.setFont("helvetica","bold"); doc.setFontSize(12);
-  doc.text(d.quoteClientName||d.client_name||"Client", 14, 41);
-  doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(80,80,80);
-  if(d.client_phone) doc.text(d.client_phone, 14, 47);
-  // Tableau
-  let y=70;
-  doc.setFillColor(15,42,74); doc.rect(14,y,W-28,8,"F");
-  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
-  doc.text("Désignation",16,y+5.5); doc.text("Qté",W-78,y+5.5,{align:"right"}); doc.text("P.U.",W-48,y+5.5,{align:"right"}); doc.text("Montant",W-16,y+5.5,{align:"right"});
-  y+=8; doc.setTextColor(40,40,40); doc.setFont("helvetica","normal"); doc.setFontSize(9);
-  const pm=n=>(Math.round(n)||0).toLocaleString("fr-FR").replace(/[\s\u202f\u00a0]/g," ")+" F";
-  const hasTva=d.quoteTva!==false && (d.quoteTvaAmt||0)>0;
-  (d.quoteLines||[]).forEach((l,i)=>{
-    if(y>250){ doc.addPage(); y=20; }
-    const ttc=(+l.qty||1)*(+l.price||0);
-    const puHT=hasTva?Math.round((+l.price||0)/(1+18/100)):(+l.price||0);
-    const lineHT=hasTva?Math.round(ttc/(1+18/100)):ttc;
-    if(i%2){ doc.setFillColor(245,241,232); doc.rect(14,y,W-28,7,"F"); }
-    doc.text(String(l.name||"").slice(0,52),16,y+5);
-    doc.text(String(+l.qty||1),W-78,y+5,{align:"right"});
-    doc.text(pm(puHT),W-48,y+5,{align:"right"});
-    doc.text(pm(lineHT),W-16,y+5,{align:"right"});
-    y+=7;
-  });
-  // Totaux
-  y+=4; const bx=W-90;
-  const ttc=+(d.quoteTotal||0), tva=+(d.quoteTvaAmt||0), ht=ttc-tva;
-  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
-  doc.text("Total HT",bx,y); doc.text(pm(ht),W-16,y,{align:"right"}); y+=6;
-  if(hasTva){ doc.text("TVA 18 %",bx,y); doc.text(pm(tva),W-16,y,{align:"right"}); y+=6; }
-  doc.setFillColor(245,241,232); doc.rect(bx-4,y-4.5,W-16-(bx-4)+4,9,"F");
-  doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(200,94,45);
-  doc.text("TOTAL"+(hasTva?" TTC":""),bx,y+1.5); doc.text(pm(ttc),W-16,y+1.5,{align:"right"}); y+=12;
-  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
-  doc.text("Devis valable "+(d.quoteValidity?"jusqu'au "+frD(d.quoteValidity):"30 jours")+". Bon pour accord (date et signature) :", 14, y+4, {maxWidth:W-28});
-  doc.setDrawColor(200,200,200); doc.rect(14,y+8,80,18);
-  doc.setFontSize(7.5); doc.setTextColor(160,160,160);
-  doc.text("DISTRIVIA Distribution Group · Dakar, Sénégal"+(co.ninea?" · NINEA "+co.ninea:""), W/2, 287, {align:"center"});
-  return doc;
+  const pm=DOC.montant, ttc=+(d.quoteTotal||0), tva=d.quoteTva!==false?+(d.quoteTvaAmt||0):0, k=tva>0&&ttc>tva?ttc/(ttc-tva):1, ht=tva>0?" HT":"", D=DOC.pdf({ titre:"Devis", ref:d.localQuoteNum||d.ref||"", public:true });
+  D.parties({ libelle:"Devis pour", nom:d.quoteClientName||d.client_name||"Client", lignes:[d.client_phone] }, [["Date",frD(d.quoteDate)],["Valable jusqu'au",frD(d.quoteValidity)||"30 jours"]]);
+  D.tableau({ cols:[{t:"Désignation"},{t:"Qté",d:1},{t:"Prix unitaire"+ht,d:1},{t:"Montant"+ht,d:1}], lignes:(d.quoteLines||[]).map(l=>[l.name||"", nb(+l.qty||1), pm((+l.price||0)/k), pm((+l.qty||1)*(+l.price||0)/k)]) });
+  D.totaux([[tva>0?"Total HT":"Total",pm(ttc-tva)], tva>0?["TVA "+Math.round((k-1)*100)+" %",pm(tva)]:null, [tva>0?"Total TTC":"Total à payer",pm(ttc),{fort:true}]]);
+  D.note("Montant du devis : "+DOC.somme(ttc)+".", { gras:true });
+  D.note("Pour l'accepter, utilisez votre espace client ou renvoyez-nous ce devis daté et signé.", { apres:6 });
+  D.signatures(["Bon pour accord : nom, date et signature du client","Pour "+DOC.nomSociete()]);
+  return D.fin();
 }
 async function downloadDevisPDF(docId){
   let d = (window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
@@ -5639,7 +5525,8 @@ async function downloadDevisPDF(docId){
   }
   if(!d){ toast("Devis introuvable."); return; }
   if(!d.quoteLines||!d.quoteLines.length){ toast("Le devis n'a pas encore été établi par DISTRIVIA."); return; }
-  pdfDevisPortail(d).save((d.localQuoteNum||d.ref||"devis")+".pdf");
+  if(!pdfPret()) return toast(t("es_pdf_ko"));
+  pdfDevisPortail(d).save(DOC.nom("Devis", d.localQuoteNum||d.ref)+".pdf");
 }
 window.downloadDevisPDF=downloadDevisPDF;
 
