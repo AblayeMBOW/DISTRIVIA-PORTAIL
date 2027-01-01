@@ -72,6 +72,16 @@ function calc(o){
 /* Ce qu'il manque pour tenir « h » jours, livraison comprise, une fois reçu ce qui est déjà commandé */
 function besoin(c, h, now, act){ return Math.max(0, c.r*jours(now, now+h*J, act)-c.q-c.enRoute); }
 
+/* Consommé entre deux dates ; les pertes notées par le client comptent à part */
+function conso(c, a, b, act){
+  let u=0; const fin=c.last?c.last.at:-Infinity;             // entre deux comptages : ce qui a vraiment disparu ; ensuite : la courbe estimée
+  c.per.forEach(p=>{ const x=Math.max(a,p.a), y=Math.min(b,p.b), d=jours(p.a,p.b,act); if(p.ok&&y>x&&d>0) u+=p.used*jours(x,y,act)/d; });
+  for(let i=1;i<c.pts.length;i++){ const [t1,q1]=c.pts[i-1], [t2,q2]=c.pts[i]; if(t1<fin||t2<=t1||q2>=q1) continue; const x=Math.max(a,t1), y=Math.min(b,t2), d=jours(t1,t2,act); if(y>x&&d>0) u+=(q1-q2)*jours(x,y,act)/d; }
+  return u;
+}
+/* La plus longue durée qui tient dans un budget : cout(h) est le prix du panier pour h jours */
+function tenir(h, budget, cout){ for(let n=Math.floor(h);n>=1;n--) if(cout(n)<=budget) return n; return 0; }
+
 /* Deux appareils : mouvements réunis, réglages les plus récents. Le résultat ne dépend pas de l'ordre. */
 function fusion(a, b){
   a=a||vide(); b=b||vide(); const o=vide(), m=new Map();
@@ -92,5 +102,5 @@ function echeance(b, now){
   while(+d<=lim && n++<2000){ if(b.freq==="m"){ d.setDate(1); d.setMonth(d.getMonth()+1); d.setDate(Math.min(j0,new Date(d.getFullYear(),d.getMonth()+1,0).getDate())); } else d.setDate(d.getDate()+7*(+b.freq||1)); }
   return +d;
 }
-root.SK={ J, DEF, vide, jours, finDe, rythme, calc, besoin, fusion, alleger, echeance };
+root.SK={ J, DEF, vide, jours, finDe, rythme, calc, besoin, conso, tenir, fusion, alleger, echeance };
 })(typeof window!=="undefined"?window:globalThis);
