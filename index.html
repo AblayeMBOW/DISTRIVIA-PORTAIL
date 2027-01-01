@@ -1544,6 +1544,27 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
   .cv-list{padding:0 14px;} .cv-l{grid-template-columns:24px 48px minmax(0,1fr); gap:6px 12px; align-items:start;} .cv-l .ck-th{width:48px; height:48px;} .cv-r{grid-column:2/-1; grid-template-columns:auto auto minmax(0,1fr); align-items:center;} .cv-r .cv-p{grid-column:3; grid-row:1;} .cv-r .more{grid-column:2; grid-row:1; min-height:44px;} .cv-l.off{align-items:center;} .cv-l.off .cv-r{grid-column:3;} .cv-l.off .cv-p{grid-column:1/-1; justify-self:start;}
   .cv-adj{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr);} .cv-rt b{flex:1; min-width:0;} .cv-adj select{width:100%;} .cv-lk .more{min-height:44px;}
 }
+/* Ma liste (liste/ecrans.js) */
+.li-in{display:flex; align-items:center; gap:9px; min-height:44px; margin:0; padding:0 4px; border:0; background:none; color:var(--ds-text); font:500 14.5px var(--ds-font-ui); cursor:pointer;} .li-in span{text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1px; text-underline-offset:4px;} .li-in:hover span{text-decoration-thickness:2px;} .li-in.ck-cta2{width:auto; padding:0 16px; border:1px solid var(--ds-border-strong);} .li-in.ck-cta2 span{text-decoration:none;}
+.hero .li-in,.mp-hero .li-in{color:#fff;} .hero .li-in{margin:-6px 0 10px;} .hero .li-in:focus-visible,.mp-hero .li-in:focus-visible{outline-color:#fff;} .cat-toolbar .li-in{flex:none;}
+.li .lead{margin:0 0 18px;} .li-box{border:1px solid var(--ds-border-strong); border-radius:var(--ds-card-r); background:var(--ds-surface);} .li-box:focus-within{border-color:var(--ds-info); box-shadow:0 0 0 1px var(--ds-info);} .li-lab{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.li-box textarea{display:block; width:100%; min-height:112px; margin:0; padding:16px 18px 8px; border:0; border-radius:var(--ds-card-r); background:none; box-shadow:none; outline:none; resize:none; color:var(--ds-text); font:400 17px/1.6 var(--ds-font-ui);} .li-box textarea::placeholder{color:var(--ds-text-3);}
+.li-o{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:8px 12px 12px;} .li-o .btn{display:inline-flex; align-items:center; gap:8px; min-height:44px;} .li-o .more{min-height:44px; padding:0 8px;} .btn.li-mic{background:var(--ds-accent); border-color:var(--ds-accent); color:#fff;} .btn.li-mic:hover{background:#96431A;} .li-dit{flex:1 1 200px; margin:0; font-size:15.5px; color:var(--ds-text-2);}
+.li-on{display:inline-flex; align-items:center; gap:3px; height:18px;} .li-on u{width:3px; height:6px; border-radius:2px; background:#fff; animation:liO .9s ease-in-out infinite alternate;} .li-on u:nth-child(2){animation-delay:-.35s;} .li-on u:nth-child(3){animation-delay:-.6s;} .li-on u:nth-child(4){animation-delay:-.15s;} @keyframes liO{to{height:18px;}} @media(prefers-reduced-motion:reduce){ .li-on u{animation:none; height:12px;} }
+.li-voix,.li-err{margin:8px 2px 0; font-size:13px; color:var(--ds-text-3);} .li-voix:empty,.li-err:empty{display:none;} .li-err{color:var(--ds-danger); font-size:14px;} #li-l .es-h{margin-top:28px; font-size:17px;} .li-cp{margin:-4px 0 10px; font-size:13.5px; color:var(--ds-text-2);}
+.li-ok{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:16px; padding:12px 16px; border-radius:var(--ds-card-r); background:var(--ds-success-soft,#E7F2EA); color:var(--ds-success);} .li-ok b{flex:1 1 180px; font-weight:600;} .li-ok .btn{min-height:40px;}
+.li-list{padding:2px 18px;} .li-l{padding:14px 0;} .li-l+.li-l{border-top:1px solid var(--ds-border);} .li-p{display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:4px 14px; align-items:center;} .li-p .ck-th{width:56px; height:56px;}
+.li-q{display:block; quotes:"« " " »"; font-size:13px; font-style:normal; color:var(--ds-text-2); overflow-wrap:anywhere;} .li-n{min-width:0;} .li-n b{display:block; font-size:15px; font-weight:600; color:var(--ds-text);} .li-n span{display:block; font-size:13.5px;} .li-n small{display:block; margin-top:2px; font-size:12.5px; color:var(--ds-text-2);} .li-n small.bon{color:var(--ds-success);} .li-n em{display:block; font-style:normal; font-size:13px; color:var(--ds-warning);}
+.li-l.inc .li-n small{color:var(--ds-accent-text);} .li-l.off .ck-th{opacity:.55;} .li-f{width:auto; max-width:100%; min-height:36px; margin:4px 0 0; padding:0 30px 0 10px; font-size:13.5px;}
+.li-r{display:grid; grid-template-columns:auto 92px; gap:2px 14px; align-items:center;} .li-m{text-align:right; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;} .li-a{grid-column:1/-1; display:flex; align-items:center; justify-content:flex-end; gap:4px 12px;} .li-a .more{min-height:34px; font-size:13px;} .li-a .btn{display:inline-flex; align-items:center; gap:6px;}
+.li-x{display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin:0; padding:0; border:0; border-radius:var(--ds-btn-r-md); background:none; color:var(--ds-text-3); cursor:pointer;} .li-x:hover{background:var(--ds-sunken); color:var(--ds-danger);}
+.li-h{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;} .li-h p{margin:2px 0 0; font-size:14px;} .li-et{display:block; margin-top:2px; font-size:15px; font-weight:600; color:var(--ds-accent-text);}
+.li-ch{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; margin:10px 0 8px;} .li-c{display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; align-items:center; min-height:60px; margin:0; padding:7px 12px 7px 7px; border:1px solid var(--ds-border); border-radius:var(--ds-r-sm,8px); background:var(--ds-surface); color:var(--ds-text); font:400 14px var(--ds-font-ui); text-align:left; cursor:pointer;} .li-c:hover{border-color:var(--ds-info); background:var(--ds-primary-soft);} .li-c .ck-th{width:44px; height:44px;} .li-c b{display:block; font-weight:500; line-height:1.3;} .li-c small{font-size:12.5px; color:var(--ds-text-2);}
+.li-s{width:100%; max-width:420px; min-height:44px; margin:0;} .li-rien{margin:0; font-size:14px; color:var(--ds-text-2);} .li-att{margin:6px 0 0; font-size:13.5px; color:var(--ds-accent-text)!important;}
+@media(max-width:760px){
+  .mp-hero .li-in{margin:4px 0 0; padding:0 16px; font-size:15px;} .mp-hero .mp-search .li-in{padding:0 2px;} .cat-toolbar .li-in{min-height:44px;} .li-box textarea{padding:14px 14px 6px; font-size:17px;} .li-o .btn{flex:1 1 120px; justify-content:center;} .li-o .btn.on{flex:0 0 auto;} .li-list{padding:0 14px;} .li-ch{grid-template-columns:minmax(0,1fr);}
+  .li-p{grid-template-columns:48px minmax(0,1fr); align-items:start;} .li-p .ck-th{width:48px; height:48px;} .li-r{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:6px;} .li-m{order:3; margin-left:auto; font-size:16px;} .li-l.inc .li-a{order:4; flex:1 1 100%;} .li-l:not(.inc) .li-a{gap:0;} .li-a .more,.li .more{min-height:44px;} .li-x{width:44px; height:44px;} .li-f{min-height:44px; font-size:16px;} .li-s{max-width:none; font-size:16px;} .li-a .btn,.li .rn-q button{min-height:44px;}
+}
 /* Mon stock (stock/ecrans.js) : une barre par produit, longueur = jours couverts */
 .sk-nav{margin-bottom:16px!important;}
 .sk-top{display:flex; justify-content:space-between; align-items:center; gap:20px 32px; margin-bottom:20px; padding:24px 26px; border-radius:var(--ds-card-r); background:#0F2A4A; color:#fff;} .sk-top>div:first-child{min-width:0; max-width:56ch;}
@@ -1645,6 +1666,8 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 <script async src="partage/distrivia-polices.js"></script>
 <script src="stock/moteur.js"></script>
 <script src="stock/ecrans.js"></script>
+<script src="liste/moteur.js"></script>
+<script src="liste/ecrans.js"></script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -2616,7 +2639,7 @@ function render(){
   const v = {
     home:vHome, "client-auth":()=>vAuth("client"), client:vClientSpace,
     "supplier-auth":()=>vAuth("supplier"), supplier:vSupplierSpace,
-    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct, advisor:vAdvisor,
+    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct, advisor:vAdvisor, liste:LIV.vue,
   }[view] || vHome;
   const p = view==="product" ? pdFind(pdId) : null;
   document.title = p ? p.name+" — "+(COMPANY.name||"DISTRIVIA") : BASE_TITLE;
@@ -2637,13 +2660,13 @@ window.addEventListener("resize", ()=>{ clearTimeout(window.__mrszP); window.__m
 window.addEventListener("orientationchange", ()=>{ setTimeout(()=>{ const m=isMobileP(); if(m!==_lastMobileModeP){ _lastMobileModeP=m; try{ render(); }catch(e){} } }, 350); });
 function renderMobileP(vfn){
   const onHome = view==="home";
-  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), advisor:t("cv_nav_s"), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
+  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), advisor:t("cv_nav_s"), liste:LIV.titre(), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
   el("app").innerHTML = `
   <div class="mp-app">
     <header class="mp-top">
       ${onHome
         ? `<span class="mp-logo">${COMPANY.logo?`<img src="${COMPANY.logo}" style="height:30px">`:mpLogo()}</span><div class="mp-ttl"><b>DISTRIVIA</b></div>`
-        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":view==="advisor"&&cvBack?"history.back()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
+        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":(view==="advisor"&&cvBack)||(view==="liste"&&LIV.retour())?"history.back()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
       ${themeBtn("mp-theme")}<select class="mp-lang" onchange="setLang(this.value)" title="Langue">${Object.entries(LANGS).map(([code,label])=>`<option value="${code}" ${lang===code?"selected":""}>${code.toUpperCase()}</option>`).join("")}</select>
     </header>
     <div class="mp-content" id="mp-content">${onHome? vMobileHomeP() : `<div class="mp-view">${vfn()}</div>`}</div>
@@ -2663,7 +2686,7 @@ function vMobileHomeP(){
   return `
   <div class="mp-hero">
     <h1 class="mp-hi">${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
-    <div class="mp-search">${srBoxHTML()}</div><div class="rn-slot">${rnCardHTML()}</div>
+    <div class="mp-search">${srBoxHTML()}${LIV.entree()}</div><div class="rn-slot">${rnCardHTML()}</div>
     ${heroSceneHTML()}
   </div>
   <div id="ann-box">${announcementsHTML()}</div>
@@ -2837,7 +2860,7 @@ function vHome(){
     <div class="hero-t">
       <h1>${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
       <p>${t("hero_sub")}</p>
-      ${srBoxHTML()}<div class="rn-slot">${rnCardHTML()}</div>
+      ${srBoxHTML()}${LIV.entree()}<div class="rn-slot">${rnCardHTML()}</div>
       <div class="actions">
         <button class="btn lg" onclick="srGo('')">${t("hero_cta2")}</button>
         <button class="btn lg ghost" onclick="go('${session?session.kind:"client-auth"}')">${session?t("nav_myspace"):t("nav_client")}</button>
@@ -3366,7 +3389,7 @@ function vCatalog(){
         <option value="price_asc" ${catSort==="price_asc"?"selected":""}>${t("sort_price_asc")}</option>
         <option value="price_desc" ${catSort==="price_desc"?"selected":""}>${t("sort_price_desc")}</option>
         <option value="az" ${catSort==="az"?"selected":""}>${t("sort_az")}</option>
-      </select>
+      </select>${LIV.entree()}
     </div>
     <div id="cat-live">${catLiveHTML()}</div>
     <div class="tiergros"><h3>${t("tier_title")}</h3><p>${t("tier_lead")}</p><div class="tier-grid">${portalTiers().map(tr=>`<div class="tier-chip"><div class="tn">${esc(tr.name)}</div><div class="td ${tr.discount?"":"zero"}">${tr.discount?"\u2212"+tr.discount+"%":t("tier_base")}</div></div>`).join("")}</div></div>
@@ -3446,7 +3469,7 @@ const SR_SYN = [
   ["biodegradable","compostable","ecologique","bio","eco"], ["take away","emporter"],
   ["ordinateur","pc","laptop","computer","电脑"], ["imprimante","printer","impresora","打印机"],
   ["poubelle","ordure","trash","garbage","basura","垃圾"], ["mouchoir","kleenex","tissue"],
-  ["papier","paper","papel","纸"], ["plastique","plastic","plastico","塑料"], ["chaise","chair","silla"], ["stylo","bic","pen"]
+  ["savon","soap","jabon","肥皂","洗手液"], ["cafe","coffee","咖啡"], ["alcool","alcohol","酒精"], ["chirurgical","surgical","quirurgica"], ["table","desk","mesa"], ["papier","paper","papel","纸"], ["plastique","plastic","plastico","塑料"], ["chaise","chair","silla"], ["stylo","bic","pen"]
 ];
 function srNorm(s){
   return String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae")
@@ -3644,7 +3667,7 @@ function pdBack(){ if(pdDepth>0) history.back(); else go("catalog"); }
 window.addEventListener("popstate", ()=>{
   if(esPop()) return;
   const k=pdParam();
-  if(!k && cvPop()) return;
+  if(!k && (LIV.pop() || cvPop())) return;
   if(k){ if(view!=="product") pdFrom={ view, scroll:window.scrollY }; pdDepth=Math.max(0,pdDepth-1); pdSet(k); render(); pdFocus(); pdSync(); return; }
   if(view!=="product") return;
   const f=pdFrom||{ view:"catalog", scroll:0 }; pdDepth=0; pdFrom=null;
@@ -5261,7 +5284,7 @@ function clientNewOrderHTML(){
         ${rnCardHTML()||`<div class="ck-empty-ico">${ckI("cart",34)}</div>`}
         <h3>Votre panier est vide</h3>
         <p>Ajoutez des produits ci-dessous ou reprenez une commande passée depuis « ${t("tab_orders")} ».</p>
-        <div class="ck-empty-a"><button class="ck-cta2" data-cv="+" style="width:auto">${ckI("tag",16)}${t("cv_nav")}</button><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
+        <div class="ck-empty-a">${LIV.entree("ck-cta2")}<button class="ck-cta2" data-cv="+" style="width:auto">${ckI("tag",16)}${t("cv_nav")}</button><button class="ck-cta" data-ckshop="1" style="width:auto">${ckI("search",17)}Parcourir les produits</button><button class="ck-cta2" style="width:auto" onclick="setTab('orders')">${t("tab_orders")}</button></div>
       </div>
       ${ckShopHTML(fams)}
     </div>`;
@@ -5949,10 +5972,10 @@ function profileHTML(){
 /* ---------- Modal / nav helpers ---------- */
 function openModal(html){ el("modal").innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`; el("mbg").onclick=e=>{ if(e.target.id==="mbg") closeModal(); }; }
 function closeModal(){ el("modal").innerHTML=""; }
-function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); if(view==="advisor" && v!=="advisor") cvLeave(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
-function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); if(view==="advisor") cvOut(); }
+function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); if(view==="advisor" && v!=="advisor") cvLeave(); if(view==="liste" && v!=="liste") LIV.quitte(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
+function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); if(view==="advisor") cvOut(); if(view==="liste") LIV.lie(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); LIV.oublie(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
@@ -5961,7 +5984,7 @@ window.submitAppt=submitAppt; window.submitQuote=submitQuote; window.sendContact
 window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
 
 /* ---------- Alerte en cas de panne (partage/distrivia-pannes.js) ---------- */
-const ECRANS_P = { home:"Accueil", catalog:"Catalogue", services:"Services", contact:"Contact", track:"Suivi de commande", product:"Fiche produit", advisor:"Conseiller", "client-auth":"Connexion client", "supplier-auth":"Connexion fournisseur", supplier:"Espace fournisseur",
+const ECRANS_P = { home:"Accueil", catalog:"Catalogue", services:"Services", contact:"Contact", track:"Suivi de commande", product:"Fiche produit", advisor:"Conseiller", liste:"Ma liste", "client-auth":"Connexion client", "supplier-auth":"Connexion fournisseur", supplier:"Espace fournisseur",
   client:{ home:"Espace client", stock:"Mon stock", orders:"Mes commandes", invoices:"Mes paiements", new:"Panier", devis:"Mes devis", prices:"Mes prix", claims:"Messages", appointments:"Rendez-vous", notifs:"Notifications", profile:"Mon profil" } };
 PANNES.ecran = ()=> view==="client" ? ECRANS_P.client[acctTab] || "Espace client" : ECRANS_P[view] || "";
 PANNES.compte = ()=> session && fbUser() && fbUser().uid===session.id ? { uid:session.id, profil:session.kind==="supplier" ? "fournisseur" : "client" } : {};
@@ -5983,6 +6006,7 @@ render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBod
   if(cmdParam){ view="track"; }
   else if(prodParam){ pdSet(prodParam); if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
   else if(cvFromUrl()){ cv=cvFromUrl().cv; view="advisor"; if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
+  else if((!session||session.kind==="client") && LIV.depuisUrl()){ view="liste"; if(session) acctTab="orders"; }
   else if(/[?&]stock=1/.test(location.search) && (!session||session.kind==="client")){ acctTab="stock"; view=session?"client":"client-auth"; }
   else if(session){ view=session.kind; acctTab = session.kind==="client"?"orders":"quotes"; }
   if(CONFIGURED && !fbApp) return ouvertureImpossible();        // bibliothèque Firebase absente : Réessayer, jamais une page vide
@@ -6008,6 +6032,7 @@ render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBod
       if(view==="client"&&acctTab==="new") renderAcctBody();
       if(view==="product") pdSync();
       if(view==="advisor") cvSync();
+      if(view==="liste") LIV.sync();
     }catch(e){ console.warn("Firebase init:",e); }
   }
 })().catch(e=>{ console.error("ouverture:", e); PANNES.noter(e,"ouverture"); ouvertureImpossible(); });
