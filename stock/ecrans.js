@@ -1,5 +1,5 @@
 /* ============================================================
-   STOCK DU CLIENT — écrans (01/01/2027) : Stock, Paniers, Alertes. Calculs dans stock/moteur.js.
+   STOCK DU CLIENT — écrans (01/01/2027) : Stock, Paniers, Bilan, Alertes. Calculs dans stock/moteur.js.
    Les livraisons viennent de Gestion (commandes du client) ; les comptages, réglages et paniers sont au client :
    gardés sur l'appareil (« dv-stock-… ») et dans sa fiche portal_clients/{uid}, champ « stock ».
    Rien n'est commandé tout seul : un panier s'ouvre toujours sur la feuille de vérification (prix et stock du jour).
@@ -10,6 +10,19 @@ const SKV=(function(){
 const J=864e5, HZ=42, H=[14,30,60];
 /* [français, anglais, chinois, espagnol] */
 const T={
+  v_bilan:["Bilan","Review","统计","Balance"],
+  p_date:["Jusqu'au…","Until…","截至…","Hasta…"], p_date_l:["Tenir jusqu'au","Last until","可用至","Durar hasta"], p_bud:["Budget maximum (F)","Maximum budget (F)","最高预算 (F)","Presupuesto máximo (F)"], p_bud_ph:["Sans limite","No limit","不限","Sin límite"],
+  p_bud_ok:["Dans ce budget, tout tient jusqu'à {d}, au lieu de {e} ({x}).","Within this budget, everything lasts until {d}, instead of {e} ({x}).","在此预算内，所有产品可用到{d}，而不是{e}（{x}）。","Con este presupuesto, todo dura hasta {d}, en lugar de {e} ({x})."],
+  p_bud_non:["Ce budget est trop petit pour tout couvrir, même un seul jour. Il faudrait au moins {x}.","This budget is too small to cover everything, even for one day. You would need at least {x}.","此预算不足以覆盖所有产品一天的用量，至少需要 {x}。","Este presupuesto no alcanza para cubrirlo todo ni un solo día. Harían falta al menos {x}."],
+  pt_t:["Prévenir DISTRIVIA de vos prochains besoins","Tell DISTRIVIA what you will need next","提前告知 DISTRIVIA 您的需求","Avisar a DISTRIVIA de sus próximas necesidades"],
+  pt_p:["DISTRIVIA voit quels produits vous allez finir, la quantité à prévoir et la date. Cela aide à préparer votre prochaine livraison. Rien n'est commandé, et vous pouvez arrêter quand vous voulez.","DISTRIVIA sees which products you will run out of, the quantity to plan and the date. It helps prepare your next delivery. Nothing is ordered, and you can stop at any time.","DISTRIVIA 将看到您即将用完的产品、所需数量和日期，以便提前备货。不会自动下单，您可随时停止。","DISTRIVIA ve qué productos se le van a acabar, la cantidad prevista y la fecha. Ayuda a preparar su próxima entrega. No se pide nada y puede pararlo cuando quiera."],
+  pt_on:["Partager mes prochains besoins","Share my upcoming needs","分享我的近期需求","Compartir mis próximas necesidades"], pt_v:["Ce que DISTRIVIA voit","What DISTRIVIA sees","DISTRIVIA 可见内容","Lo que ve DISTRIVIA"], pt_x:["Ce que DISTRIVIA verrait","What DISTRIVIA would see","DISTRIVIA 将看到的内容","Lo que vería DISTRIVIA"], pt_0:["Rien à signaler pour l'instant.","Nothing to report for now.","暂无内容。","Nada que señalar por ahora."], pt_l:["{q} avant {d}","{q} before {d}","{d}前需 {q}","{q} antes de {d}"],
+  pt_ok:["Vos prochains besoins sont partagés","Your upcoming needs are shared","已分享您的近期需求","Sus próximas necesidades se comparten"], pt_non:["Partage arrêté","Sharing stopped","已停止分享","Ya no se comparte"],
+  b_mois:["Environ {x} de produits ce mois-ci","About {x} of products this month","本月约使用 {x} 的产品","Unos {x} en productos este mes"], b_fin:["Déjà {x} utilisés.","{x} used so far.","目前已使用 {x}。","Ya se han usado {x}."], b_proch:["Mois prochain : prévoyez environ {x}.","Next month: plan about {x}.","下月预计约 {x}。","Mes próximo: prevea unos {x}."],
+  b_est:["Estimation à vos prix d'aujourd'hui, d'après vos livraisons et vos comptages.","Estimated at today's prices, from your deliveries and counts.","根据到货和盘点，按今日价格估算。","Estimación a sus precios de hoy, según sus entregas y recuentos."],
+  b_par:["Utilisé chaque mois","Used each month","每月用量","Usado cada mes"], b_cours:["en cours","so far","进行中","en curso"], b_det:["Par produit","By product","按产品","Por producto"], b_pdt:["Produit","Product","产品","Producto"], b_m:["Par mois","Per month","每月","Al mes"], b_c:["Coût par mois","Cost per month","每月费用","Coste al mes"], b_tot:["Total","Total","合计","Total"], b_perte:["Dont perdu, abîmé ou donné sur 3 mois : {x}","Lost, damaged or given away over 3 months: {x}","近 3 个月丢失、损坏或赠送：{x}","Perdido, dañado o regalado en 3 meses: {x}"],
+  b_eco:["Payer moins pour la même chose","Pay less for the same thing","同样的产品，更低的价格","Pagar menos por lo mismo"], b_eco_l:["En prenant {q} à la fois","By taking {q} at a time","每次购买 {q}","Comprando {q} cada vez"], b_eco_g:["{x} de moins par mois","{x} less per month","每月节省 {x}","{x} menos al mes"], b_eco_d:["Cela vous dure environ {n} jours","This lasts you about {n} days","约可用 {n} 天","Le dura unos {n} días"], b_eco_0:["Vous achetez déjà au meilleur prix pour vos quantités.","You already buy at the best price for your quantities.","您已按当前用量以最优价格购买。","Ya compra al mejor precio para sus cantidades."],
+  b_vide:["Votre bilan arrive avec votre premier rythme","Your review comes with your first usage rate","有了用量数据后即可查看统计","Su balance llega con su primer ritmo"], b_vide_p:["Comptez une fois vos produits, ou attendez une deuxième livraison : ce que vous utilisez et ce que cela coûte s'afficheront ici.","Count your products once, or wait for a second delivery: what you use and what it costs will show here.","盘点一次产品，或等待第二次到货，用量和费用即会显示在这里。","Cuente una vez sus productos o espere una segunda entrega: lo que usa y lo que cuesta aparecerán aquí."], b_pdf:["Télécharger le bilan (PDF)","Download the review (PDF)","下载统计 (PDF)","Descargar el balance (PDF)"],
   tab:["Mon stock","My stock","我的库存","Mi stock"], v_stock:["Stock","Stock","库存","Stock"], v_paniers:["Paniers","Baskets","购物篮","Cestas"], v_alertes:["Alertes","Alerts","提醒","Alertas"],
   vide_t:["Votre stock se remplira tout seul","Your stock will fill itself","您的库存会自动更新","Su stock se llenará solo"],
   vide_p:["Dès votre première livraison, les produits reçus apparaissent ici avec les jours qui vous restent. Vous pouvez aussi ajouter un produit que vous avez déjà.","From your first delivery, the products you receive appear here with the days you have left. You can also add a product you already have.","首次到货后，收到的产品及剩余天数会显示在这里。您也可以添加已有的产品。","Desde su primera entrega, los productos recibidos aparecen aquí con los días que le quedan. También puede añadir un producto que ya tiene."],
@@ -80,9 +93,14 @@ function envoyer(ms){
   if(!CONFIGURED) return; clearTimeout(_t);
   _t=setTimeout(async()=>{ const id=sid; if(!id || !session || session.id!==id || navigator.onLine===false) return;
     try{ await fbReady(); const ref=fdb.collection("portal_clients").doc(id), part=JSON.stringify(st);
-      const m=await fdb.runTransaction(async x=>{ const d=await x.get(ref); if(!d.exists) return null; const n=JSON.parse(JSON.stringify(SK.fusion(JSON.parse(part),d.data().stock))); x.update(ref,{ stock:n }); return n; });
-      if(!m || sid!==id) return; const fini=JSON.stringify(st)===part; st=SK.fusion(st,m); _memo=null; if(_profDoc) _profDoc.stock=m; att=!fini; ranger(); if(!fini) envoyer(600); const e=el("sk-att"); if(e&&fini) e.hidden=true;
+      const m=await fdb.runTransaction(async x=>{ const d=await x.get(ref); if(!d.exists) return null; const n=JSON.parse(JSON.stringify(SK.fusion(JSON.parse(part),d.data().stock))); const maj={ stock:n }, b=n.set&&n.set.pt?besoins():n.set&&n.set.pt===0?null:undefined; if(b!==undefined){ maj.besoins=b; maj.partage=!!b; } x.update(ref,maj); return n; });
+      if(!m || sid!==id) return; const fini=JSON.stringify(st)===part; st=SK.fusion(st,m); _memo=null; if(_profDoc){ _profDoc.stock=m; if(m.set&&m.set.pt) _profDoc.besoins={ at:Date.now() }; } att=!fini; ranger(); if(!fini) envoyer(600); const e=el("sk-att"); if(e&&fini) e.hidden=true;
     }catch(e){ console.warn("stock, compte:",e); } }, ms);
+}
+/* Ce que le client accepte de montrer à DISTRIVIA : produit, quantité à prévoir, date. undefined : données pas encore lues, on ne change rien */
+function besoins(){
+  if(!catalogProducts.length||!_csCache||_csCache.sid!==sid) return undefined; const now=Date.now(), h=st.set.h||30;
+  return { v:1, at:now, l:suivis().filter(m=>m.r&&m.r.id!=null&&m.c.r>0&&m.c.fin!=null&&m.c.fin<now+45*J).map(m=>({ id:m.r.id, n:m.r.name, q:Math.ceil(SK.besoin(m.c,h,now,st.set.act)-1e-6), fin:iso(m.c.fin) })).filter(x=>x.q>0) };
 }
 window.addEventListener("online",()=>{ if(att) envoyer(800); });
 const ev=(k,ty,q)=>({ id:uid(), k, t:ty, q:Math.round(q*100)/100, at:Date.now() });
@@ -153,16 +171,22 @@ const vign=(m,c)=>`<span class="ck-th ${artTint(m.family)} ${c||""}" aria-hidden
 const agir=m=>(m.c.et==="bas"||m.c.et==="vide") && !m.c.enRoute;
 
 /* ---------- Ce qu'il faut commander ---------- */
+/* Des centaines de pièces au détail sont pénibles à préparer : un paquet passe devant s'il ne coûte pas 8 % de plus */
+const gene=o=>o.cout*(o.v.packId!=null&&(o.v.size||1)===1&&o.q>=50?1.08:1);
 /* Le format qui couvre le besoin au plus bas prix ; un lot de prix par quantité est pris s'il ne coûte pas plus */
 function offre(m, b){
   if(!m.r || !(b>0)) return null; const F=fmts(m.r), V=F.length?F.map(k=>fv(m.r,k.id)):[m.r], out=[];
   V.forEach(v=>{ const sz=v.size||1, dispo=typeof v.stock==="number"?Math.max(0,v.stock):null; let q=Math.max(1,Math.ceil(b/sz-1e-6)), lot=false, court=false; if(dispo!=null&&q>dispo){ q=dispo; court=true; } if(q<1) return;
     let pu=unitPriceFor(v,q); const t=pu>0&&tierNext(v,q); if(t && +t.min*+t.price<=q*pu && (dispo==null||+t.min<=dispo)){ q=+t.min; pu=unitPriceFor(v,q); lot=true; }
     out.push({ m, v, q, pu, lot, court, cout:pu>0?pu*q:Infinity, base:q*sz }); });
-  return out.sort((a,b)=>a.court-b.court||(a.court?b.base-a.base:0)||a.cout-b.cout||a.q-b.q)[0]||null;
+  return out.sort((a,b)=>a.court-b.court||(a.court?b.base-a.base:0)||gene(a)-gene(b)||a.q-b.q)[0]||null;
 }
+const horizon=()=>st.set.til>Date.now()+J/4?Math.min(180,Math.max(1,(st.set.til-Date.now())/J)):st.set.h||30;
 function pret(h){
-  const now=Date.now(), act=st.set.act, L=[], out=[]; h=h||st.set.h||30;
+  const b=st.set.bud, P=pretH(h||horizon()); if(h||!(b>0)||P.tot<=b) return P;
+  const n=SK.tenir(P.h,b,x=>pretH(x).tot), Q=n?pretH(n):pretH(1); return Object.assign(Q,{ plein:P, court:!n }); }
+function pretH(h){
+  const now=Date.now(), act=st.set.act, L=[], out=[];
   suivis().forEach(m=>{ const b=SK.besoin(m.c,h,now,act), o=b>0?offre(m,b):null; if(o) L.push(Object.assign(o,{ tient:SK.finDe(m.c.q+m.c.enRoute+o.base,m.c.r,now,act) })); else if(b>0&&m.r) out.push(m); });
   return { h, L, out, tot:L.reduce((a,l)=>a+(l.pu>0?l.pu*l.q:0),0) };
 }
@@ -205,12 +229,13 @@ function alertes(){
 async function corps(){
   if(CONFIGURED && !emailVerified()) return `<div class="card"><p>${t("es_verify")}</p></div>`;
   await loadClientSnapshot(); if(!catalogProducts.length) await loadCatalog(true); recevoir(_profDoc); lire();
+  if(st&&st.set.pt&&_profDoc&&!(_profDoc.besoins&&Date.now()-_profDoc.besoins.at<6*36e5)) envoyer(1500);   // le partage suit le temps qui passe
   return `<div id="sk">${dedans()}</div>`;
 }
 function dedans(){
   const n=alertes().length, B=(k,l)=>`<button class="${vue===k?"active":""}" aria-pressed="${vue===k}" data-sk="vue|${k}">${l}</button>`;
-  return `<div class="cs-subnav sk-nav">${B("stock",S("v_stock"))}${B("paniers",S("v_paniers"))}${B("alertes",S("v_alertes")+(n?" ("+n+")":""))}</div>
-    <p class="es-note" id="sk-att" ${att&&navigator.onLine===false?"":"hidden"}>${S("mem")}</p>${vue==="paniers"?hPaniers():vue==="alertes"?hAlertes():hStock()}`;
+  return `<div class="cs-subnav sk-nav">${B("stock",S("v_stock"))}${B("paniers",S("v_paniers"))}${B("bilan",S("v_bilan"))}${B("alertes",S("v_alertes")+(n?" ("+n+")":""))}</div>
+    <p class="es-note" id="sk-att" ${att&&navigator.onLine===false?"":"hidden"}>${S("mem")}</p>${vue==="paniers"?hPaniers():vue==="bilan"?hBilan():vue==="alertes"?hAlertes():hStock()}`;
 }
 function refaire(foyer){ const r=el("sk"); if(!r) return; const y=window.scrollY; r.innerHTML=dedans(); window.scrollTo(0,y); const f=foyer&&r.querySelector(foyer); if(f) f.focus({preventScroll:true}); }
 
@@ -257,8 +282,9 @@ const seg=(n,O,v,lab)=>`<div class="cv-seg sk-seg" role="radiogroup" aria-labell
 
 /* ---------- Paniers ---------- */
 function hPaniers(){
-  const P=pret(), B=paniers(), L=suivis(), su=L.some(m=>m.c.r>0), d=lastOrder();
-  return `<div class="es-card sk-pr"><div class="sk-pr-h"><div><h3>${S("p_pret")}</h3><p class="es-note">${S("p_pret_p")}</p></div>${su?`<div><span class="sk-lab" id="sk-h-t">${S("p_tenir")}</span>${seg("h",H.map(h=>[h,S("p_"+h)]),P.h,"sk-h-t")}</div>`:""}</div>
+  const P=pret(), B=paniers(), L=suivis(), su=L.some(m=>m.c.r>0), d=lastOrder(), now=Date.now(), til=st.set.til>now+J/4?st.set.til:0, F=P.plein, bz=su&&besoins();
+  return `<div class="es-card sk-pr"><div class="sk-pr-h"><div><h3>${S("p_pret")}</h3><p class="es-note">${S("p_pret_p")}</p></div>${su?`<div><span class="sk-lab" id="sk-h-t">${S("p_tenir")}</span>${seg("h",H.map(h=>[h,S("p_"+h)]).concat([["d",S("p_date")]]),til?"d":st.set.h||30,"sk-h-t")}</div>`:""}</div>
+      ${su?`<div class="sk-lim">${til?`<label>${S("p_date_l")} <input type="date" id="sk-til" value="${iso(til)}" min="${iso(now+J)}" max="${iso(now+180*J)}"></label>`:""}<label>${S("p_bud")} <input id="sk-bud" type="text" inputmode="numeric" autocomplete="off" placeholder="${S("p_bud_ph")}" value="${st.set.bud>0?dec(st.set.bud):""}"></label>${F?`<p role="status" class="${P.court?"non":""}">${esc(P.court?S("p_bud_non",{ x:money(P.tot) }):dj("p_bud_ok",{ e:dl(now+F.h*J), x:money(F.tot) },now+P.h*J).replace("au lieu de le ","au lieu du "))}</p>`:""}</div>`:""}
       ${P.L.length||P.out.length?`<ul class="sk-pl">${P.L.map(l=>`<li>${vign(l.m)}<span><b>${esc(l.m.name)}</b><small>${l.tient?esc(dj("p_tient",{},l.tient)):""}</small>${l.court?`<em>${esc(S("p_court",{ q:dec(l.q) }))}</em>`:l.lot?`<em class="ok">${S("p_lot")}</em>`:""}</span><span class="sk-q"><b>${qfmt(l.v,l.q)}</b>${l.pu>0?`<small class="ck-num">${money(l.pu*l.q)}</small>`:""}</span></li>`).join("")}${P.out.map(m=>`<li class="off">${vign(m)}<span><b>${esc(m.name)}</b><em>${S("p_out")}</em></span></li>`).join("")}</ul>
       ${P.L.length?`<div class="sk-pf"><div>${P.tot?`<span>${t("cart_estimate")}</span><b class="ck-num">${money(P.tot)}</b>`:""}</div><button class="btn outline" data-sk="garder">${S("p_garder")}</button><button class="btn sk-go" data-sk="pret">${S("p_verif")}</button></div>`:""}`
       :`<p class="sk-rien">${ckI(su?"check":"pkg",18)}${S(su?"p_rien":"p_rien0")}</p>${su?"":`<button class="btn outline" data-sk="tour">${S("b_tour")}</button>`}`}</div>
@@ -266,9 +292,44 @@ function hPaniers(){
     ${B.length?`<div class="es-rows">${B.map(({id,b,e})=>{ const K=e.L.filter(x=>x.v); return `<article class="es-card sk-bk${e.du?" du":""}"><div class="sk-bk-m"><span class="es-th" aria-hidden="true">${K.slice(0,3).map(x=>`<span class="ck-th ${artTint(x.v.family)}">${thumbHTML(x.v)}</span>`).join("")}</span><div><b>${esc(b.n)}</b><small>${b.l.length===1?S("p_n1"):S("p_n",{ n:b.l.length })}${b.freq?" · "+S("f_"+b.freq):""}</small>
         ${e.du?`<em class="w">${S("p_auj")}</em>`:e.next?`<small>${esc(S("p_proch",{ d:dl(e.next) }))}</small>`:""}${Math.abs(e.diff)>=1?`<em class="${e.diff<0?"ok":""}">${S(e.diff>0?"p_hausse":"p_baisse",{ x:money(Math.abs(e.diff)) })}</em>`:""}${e.max?`<em class="d">${S("p_depasse",{ x:money(b.max) })}</em>`:""}${e.off?`<em class="d">${S("p_manque",{ n:e.off })}</em>`:""}</div></div>
       <b class="ck-num sk-bk-t">${e.tot?money(e.tot):""}</b><div class="sk-bk-a"><button class="btn sm outline" data-sk="edit|${id}">${S("p_ed")}</button><button class="btn sm ${e.du?"sk-go":"outline"}" data-sk="panier|${id}" ${e.ok.length?"":"disabled"}>${S("commander")}</button></div></article>`; }).join("")}</div>`:`<p class="muted sk-au">${S("p_aucun")}</p>`}
-    <div class="sk-new"><span>${S("p_nouveau")}</span>${cart.length?`<button class="btn outline" data-sk="neuf|cart">${S("p_cart")}</button>`:""}${d?`<button class="btn outline" data-sk="neuf|last">${S("p_last")}</button>`:""}<button class="btn outline" data-sk="neuf|vide">${S("p_zero")}</button></div>`;
+    <div class="sk-new"><span>${S("p_nouveau")}</span>${cart.length?`<button class="btn outline" data-sk="neuf|cart">${S("p_cart")}</button>`:""}${d?`<button class="btn outline" data-sk="neuf|last">${S("p_last")}</button>`:""}<button class="btn outline" data-sk="neuf|vide">${S("p_zero")}</button></div>
+    ${bz?`<div class="es-card sk-pt"><h3>${S("pt_t")}</h3><p class="es-note">${S("pt_p")}</p><label class="sk-ck"><input type="checkbox" id="sk-pt" ${st.set.pt?"checked":""}><span>${S("pt_on")}</span></label>
+      <div class="sk-vu${st.set.pt?" on":""}"><b>${S(st.set.pt?"pt_v":"pt_x")}</b>${bz.l.length?`<ul>${bz.l.map(x=>{ const m=L.find(m=>m.r&&m.r.id===x.id); return `<li><span>${esc(m.name)}</span><span>${esc(S("pt_l",{ q:qt(m,x.q,1), d:dl(m.c.q>0?m.c.fin:now) }).replace("avant aujourd'hui","dès aujourd'hui"))}</span></li>`; }).join("")}</ul>`:`<p>${S("pt_0")}</p>`}</div></div>`:""}`;
 }
 const qfmt=(v,q)=>{ const u=v.packId!=null?mot(v.unit)||v.unit:mot(packLabel(v)); return esc(qu(q,u)); };
+
+/* ---------- Bilan : ce que le client utilise, ce que cela coûte, ce qu'il pourrait payer de moins ---------- */
+const prixU=m=>{ const v=m.v, pu=v&&unitPriceFor(v,m.paQ||1)||m.pa; return pu>0?pu/(v&&v.size||1):0; };      // prix d'une unité de base, comme il l'achète aujourd'hui
+function economie(m){
+  const u0=prixU(m), r=m.c.r; if(!m.r||!(r>0)||!(u0>0)||!m.pa) return null; const F=fmts(m.r), V=F.length?F.map(k=>fv(m.r,k.id)):[m.r]; let best=null;
+  V.forEach(v=>{ let q=1, g=0; while(q&&g++<12){ const pu=unitPriceFor(v,q), base=q*(v.size||1), j=base/r, gain=(u0-pu/(v.size||1))*r*30; if(pu>0&&j<=90&&(typeof v.stock!=="number"||v.stock>=q)&&gain>=100&&gain>=u0*r*30*.01&&(!best||gain>best.gain+1)) best={ m, v, q, pu, gain, j }; const t=tierNext(v,q); q=t?+t.min:0; } });
+  return best;
+}
+function bilan(){
+  const now=Date.now(), d=new Date(now), act=st.set.act, mo=i=>+new Date(d.getFullYear(),d.getMonth()+i,1), L=suivis().filter(m=>m.c.r>0||m.c.pts.some((p,i)=>i&&p[1]<m.c.pts[i-1][1])), deb=Math.min(now,...L.map(m=>m.c.pts.length?m.c.pts[0][0]:now));
+  const M=[]; for(let i=-5;i<=0;i++){ const a=mo(i), b=Math.min(now,mo(i+1)); if(mo(i+1)<=deb) continue; M.push({ a, v:L.reduce((s,m)=>s+SK.conso(m.c,a,b,act)*prixU(m),0), part:a<deb }); }
+  const P=L.filter(m=>m.c.r>0).map(m=>({ m, q:m.c.r*30, c:m.c.r*30*prixU(m) })).sort((a,b)=>b.c-a.c), suite=(a,b)=>P.reduce((s,x)=>s+x.m.c.r*SK.jours(a,b,act)*prixU(x.m),0);
+  const perte=L.reduce((s,m)=>s+SK_pertes(m,now-90*J)*prixU(m),0);
+  return { M, P, tot:P.reduce((s,x)=>s+x.c,0), fin:M.length?M[M.length-1].v+suite(now,mo(1)):0, proch:suite(mo(1),mo(2)), perte, E:P.map(x=>economie(x.m)).filter(Boolean).sort((a,b)=>b.gain-a.gain), deb };
+}
+const SK_pertes=(m,a)=>st.ev.filter(e=>e.k===m.k&&e.t==="-"&&!e.x&&e.at>=a).reduce((s,e)=>s+e.q,0);
+const mF=x=>money(rond(x)).replace(/ /g,"\u00a0"), moisN=(t,l)=>cap(new Date(t).toLocaleDateString(loc(),{ month:l||"short" }));
+function hBilan(){
+  const B=bilan(); if(!B.P.length) return esVide(S("b_vide"),S("b_vide_p"),`<div class="sk-vide"><button class="btn" data-sk="tour">${S("b_tour")}</button></div>`);
+  const c=B.M[B.M.length-1], max=Math.max(1,B.fin,...B.M.map(x=>x.v));
+  return `<div class="sk-top"><div><h2>${esc(S("b_mois",{ x:mF(B.fin) }))}</h2><p>${esc(S("b_fin",{ x:mF(c.v) }))} ${esc(S("b_proch",{ x:mF(B.proch) }))}</p><small>${S("b_est")}</small></div></div>
+    <div class="es-card sk-bi"><h3>${S("b_par")}</h3><ul class="sk-mo">${B.M.map(x=>`<li><b class="ck-num">${mF(x.v)}</b><span aria-hidden="true">${x===c?`<i class="att" style="height:${((B.fin-x.v)/max*100).toFixed(1)}%"></i>`:""}<i style="height:${(x.v/max*100).toFixed(1)}%"></i></span><small>${esc(moisN(x.a))}${x===c?`<br>${S("b_cours")}`:x.part?"<br>"+esc(dc(B.deb))+" →":""}</small></li>`).join("")}</ul></div>
+    <div class="es-card sk-bi"><h3>${S("b_eco")}</h3>${B.E.length?`<ul class="sk-pl">${B.E.map(e=>`<li>${vign(e.m)}<span><b>${esc(e.m.name)}</b><small>${esc(S("b_eco_l",{ q:"\u0001" })).replace("\u0001",qfmt(e.v,e.q))}${e.v.packId!=null&&e.v.size>1&&e.v.size!==e.m.size?` (${esc(fmtLabel(e.v))})`:""}. ${esc(S("b_eco_d",{ n:Math.max(1,Math.round(e.j)) }))}</small><em class="ok">${esc(S("b_eco_g",{ x:mF(e.gain) }))}</em></span><button class="btn sm outline" data-sk="eco|${esc(e.m.k)}">${S("commander")}</button></li>`).join("")}</ul>`:`<p class="sk-rien">${ckI("check",18)}${S("b_eco_0")}</p>`}</div>
+    <div class="es-card sk-bi"><h3>${S("b_det")}</h3><table class="sk-tb"><thead><tr><th>${S("b_pdt")}</th><th>${S("b_m")}</th><th>${S("b_c")}</th></tr></thead><tbody>${B.P.map(x=>`<tr><td><button class="more" data-sk="fiche|${esc(x.m.k)}">${esc(x.m.name)}</button></td><td>${esc(qt(x.m,x.q))}</td><td class="ck-num">${x.c>0?mF(x.c):"—"}</td></tr>`).join("")}</tbody><tfoot><tr><td>${S("b_tot")}</td><td></td><td class="ck-num">${mF(B.tot)}</td></tr></tfoot></table>${B.perte>0?`<p class="es-note">${esc(S("b_perte",{ x:mF(B.perte) }))}</p>`:""}</div>
+    <div class="sk-tools"><button class="more" data-sk="bilanpdf">${S("b_pdf")}</button></div>`;
+}
+function bilanpdf(){
+  if(!pdfPret()) return toast(t("es_pdf_ko")); const l=lang; lang="fr";
+  try{ const B=bilan(), D=DOC.pdf({ titre:"Bilan de consommation", sous:session.name||"", public:true });
+    D.tableau({ cols:[{t:"Mois"},{t:"Utilisé (estimation)",l:60}], lignes:B.M.map((x,i)=>[cap(new Date(x.a).toLocaleDateString("fr-FR",{ month:"long", year:"numeric" }))+(i===B.M.length-1?" (en cours)":""), mF(x.v)]) });
+    D.tableau({ cols:[{t:"Produit"},{t:"Par mois",l:50},{t:"Coût par mois",l:42}], lignes:B.P.map(x=>[x.m.name, qt(x.m,x.q), x.c>0?mF(x.c):""]).concat([["Total","",mF(B.tot)]]) });
+    D.fin().save(DOC.nom("Bilan", iso(Date.now()))+".pdf"); } finally{ lang=l; }
+}
 
 /* ---------- Alertes ---------- */
 function hAlertes(){
@@ -376,7 +437,7 @@ const G={
   tour:()=>compter(suivis().slice().sort((a,b)=>(b.c.age==null)-(a.c.age==null)).map(m=>m.k)), compte:k=>compter([k]), fiche, ferme:()=>{ closeModal(); co=fi=bk=null; refaire(); }, voir:()=>{ vue="stock"; finir(); window.scrollTo(0,0); },
   pas:(k,d)=>{ if(!saisie()){ co.a=co.a||0; co.b=co.b||0; } const g=gros(de(co.K[co.i])); co[k]=Math.max(0,Math.round((co[k]+ +d*(k==="b"&&g&&g.size>=100?10:1))*100)/100); coVoir(`[data-sk="pas|${k}|${d}"]`); },
   ok:()=>coOk(), zero:()=>coOk(true), passe:()=>suite(null),
-  cmd:k=>{ const m=de(k); if(!m||!m.r) return; const o=offre(m,SK.besoin(m.c,st.set.h||30,Date.now(),st.set.act))||{ v:cur(m.r), q:1 }; closeModal(); co=fi=null; commander(S("commander"),[o]); },
+  cmd:k=>{ const m=de(k); if(!m||!m.r) return; const o=offre(m,SK.besoin(m.c,horizon(),Date.now(),st.set.act))||{ v:cur(m.r), q:1 }; closeModal(); co=fi=null; commander(S("commander"),[o]); },
   pret:()=>{ const P=pret(); commander(S("p_pret"),P.L); }, garder:()=>bkOuvrir({ neuf:true, l:pret().L.map(l=>({ v:l.v, q:l.q })) }),
   panier:id=>{ const b=st.bk[id]; if(!b) return; commander(b.n,etat(b).ok,()=>{ const e=etat(b); regle("bk",id,{ done:Math.max(Date.now(),e.du?e.next:0), l:b.l.map((l,i)=>{ const x=e.L[i]; return x.pu>0?Object.assign({},l,{ pu:x.pu }):l; }) }); }); },
   edit:id=>{ const b=st.bk[id]; if(b) bkOuvrir({ id, n:b.n, l:etat(b).L.filter(x=>x.v).map(x=>({ v:x.v, q:x.q })), freq:b.freq||"", start:b.start, max:b.max||"", prix:!!b.prix }); },
@@ -388,11 +449,15 @@ const G={
   cache:k=>{ regle("it",k,{ hide:1 }); G.ferme(); }, remettre:k=>{ regle("it",k,{ hide:0 }); if(liste().some(m=>m.hide)) G.caches(); else closeModal(); refaire(); },
   caches:()=>{ const L=liste().filter(m=>m.hide); ouvrir(feuilleHTML(L.length===1?S("caches1"):S("cachesn",{ n:L.length }),L.map(m=>`<div class="rn-l">${vign(m)}<div class="rn-n"><b>${esc(m.name)}</b></div><button class="btn sm outline" data-sk="remettre|${esc(m.k)}">${S("remettre")}</button></div>`).join(""))); },
   ajout:()=>{ const la=new Set(suivis().map(m=>m.k)); choisir(catalogProducts.filter(p=>!la.has("p"+p.id)).sort((a,b)=>a.name.localeCompare(b.name)),p=>{ const k="p"+p.id; neuf=k; if(de(k).hide) regle("it",k,{ hide:0 }); compter([k]); }); },
+  eco:k=>{ const m=de(k), e=m&&economie(m); if(e) commander(S("commander"),[e]); }, bilanpdf,
   agenda, feuille, stock:v=>aller(v), alerte:id=>{ const a=alertes().find(x=>x.id===id); markNotifsRead([id]); if(!a) return; if(a.go!=="stock") return setTab(a.go); if(a.vue==="paniers"){ vue="paniers"; refaire(); return window.scrollTo(0,0); } refaire(); if(a.k) fiche(a.k); },
 };
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-sk]"); if(!b||b.disabled) return; const [a,...x]=b.dataset.sk.split("|"); if(G[a]){ e.preventDefault(); G[a](...x); } });
 document.addEventListener("change",e=>{ const x=e.target; if(!x.name&&!x.id&&!x.dataset.skoff) return;
-  if(x.name==="sk-h"){ general({ h:+x.value }); refaire('[name="sk-h"]:checked'); } if(x.name==="sk-j"){ general({ j:+x.value }); refaire('[name="sk-j"]:checked'); } if(x.name==="sk-fj"&&fi){ regle("it",fi.k,{ j:+x.value }); fiVoir('[name="sk-fj"]:checked'); refaire(); }
+  if(x.id==="sk-til"){ const d=+new Date(x.value+"T20:00:00"); if(x.value&&d>Date.now()){ general({ til:Math.min(d,Date.now()+180*J) }); refaire("#sk-til"); } }
+  if(x.id==="sk-bud"){ const v=val(x.value); general({ bud:v>0?v:null }); refaire("#sk-bud"); }
+  if(x.id==="sk-pt"){ general({ pt:x.checked?1:0 }); refaire("#sk-pt"); toast(S(x.checked?"pt_ok":"pt_non")); }
+  if(x.name==="sk-h"){ general(x.value==="d"?{ til:Date.now()+45*J }:{ h:+x.value, til:null }); refaire('[name="sk-h"]:checked'); } if(x.name==="sk-j"){ general({ j:+x.value }); refaire('[name="sk-j"]:checked'); } if(x.name==="sk-fj"&&fi){ regle("it",fi.k,{ j:+x.value }); fiVoir('[name="sk-fj"]:checked'); refaire(); }
   if(x.name==="sk-act"){ const p=+x.value, a=st.set.act, n=Date.now(); general({ act:p?{ pct:p, from:n, until:a&&a.pct&&a.until>n?a.until:n+14*J }:null }); refaire('[name="sk-act"]:checked'); }
   if(x.id==="sk-until"&&x.value&&st.set.act){ const d=+new Date(x.value+"T23:59:00"); if(d>Date.now()){ general({ act:Object.assign({},st.set.act,{ until:d }) }); refaire("#sk-until"); } }
   if(x.dataset.skoff){ const o=Object.assign({},st.set.off); o[x.dataset.skoff]=x.checked?0:1; general({ off:o }); refaire(`[data-skoff="${x.dataset.skoff}"]`); }
@@ -413,5 +478,5 @@ function bandeau(){
   return `<section class="cv-band soon"><div class="wrap"><div><h2 class="title">${S("band")}</h2><ul>${A.map(m=>`<li>${esc(m.c.q<=0?S("h_zero",{ p:m.name }):m.c.fin!=null?titreFin(m):m.name+" : "+qe(m))}</li>`).join("")}</ul></div><button class="btn" data-sk="stock|paniers">${S("b_panier")}</button></div></section>`;
 }
 function chezVous(p){ if(!p||!lire()||!_csCache) return ""; const r=rootOf(p), m=suivis().find(m=>m.r&&m.r.id===r.id); return !m||!m.c.connu?"":`<button type="button" class="more sk-chez" data-sk="stock|stock">${ckI("pkg",16)}${esc(m.c.fin!=null&&m.c.q>0?dj("chez_d",{ q:qe(m) },m.c.fin):S("chez",{ q:qe(m) }))}</button>`; }
-return { S, corps, alertes, recevoir, carteAccueil, bandeau, chezVous, aller, vers:v=>{ vue=v; }, titre:()=>S("tab"), _liste:liste, _pret:pret, _st:()=>lire(), _paniers:paniers };
+return { S, corps, alertes, recevoir, carteAccueil, bandeau, chezVous, aller, vers:v=>{ vue=v; }, titre:()=>S("tab"), _liste:liste, _pret:pret, _st:()=>lire(), _paniers:paniers, _bilan:bilan, _besoins:besoins };
 })();
