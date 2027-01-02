@@ -1,0 +1,7 @@
+/* Camion suivi en direct, côté client. Uniquement des jetons --ds-*, clair et sombre. */
+suivi-camion{display:block;} .cm{margin:12px 0;} .cm[hidden]{display:none;} .cm-t h3{margin:0; font-size:20px; line-height:1.25;} .cm-t p{margin:4px 0 0; color:var(--ds-text-2);} .cm-n{margin:8px 0 0; font-size:13px; color:var(--ds-text-2);}
+.cm-c{margin-top:12px; height:320px;} .cm-c[hidden]{display:none;}
+.cm-p{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px;} .cm-p p{flex:1 1 220px; margin:0;} .cm-p .btn{display:inline-flex; align-items:center; gap:8px;}
+.cm-m{position:relative; margin-top:12px;} .cm-m .cm-c{margin:0; height:min(46vh,360px);} .cm-r{position:absolute; left:50%; top:50%; width:0; height:0; pointer-events:none;} .cm-r .carte-dest{position:absolute;}
+.cm-f .dq-p{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:14px;} .cm-f .dq-e:empty{display:none;}
+@media(max-width:760px){ .cm-f .dq-p .btn,.cm-p .btn{flex:1 1 100%; min-height:44px; justify-content:center;} .cm-c{height:300px;} }
