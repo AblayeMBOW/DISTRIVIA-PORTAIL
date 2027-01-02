@@ -1622,6 +1622,7 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
   .sk-figs{grid-template-columns:1fr 1fr;} .sk-fa .btn{flex:1;} .sk-mv{grid-template-columns:1fr auto;} .sk-mv select{grid-column:1/-1;} .sk-h li{grid-template-columns:58px minmax(0,1fr) auto; min-height:42px;} .sk-h .more{grid-column:3;} .sk-h i{display:none;} .sk-tools .more{min-height:44px;} .sk-home .btn{width:100%; min-height:44px;} .es-home .es-os{order:3;}
 }
 </style>
+<link rel="stylesheet" href="design/habillage.css">
 </head>
 <body>
 <div id="app"></div>
@@ -1689,6 +1690,10 @@ if(typeof PASSAGES==="undefined") window.PASSAGES={ zone:()=>null, prochain:()=>
 <script src="partage/distrivia-factures.js"></script>
 <script src="fidelite/fidelite.js"></script>
 <script src="factures/factures.js"></script>
+<script src="design/scenes.js"></script>
+<script src="design/habillage.js"></script>
+<script>/* décor non reçu : mêmes pages, sans le ciel ni les scènes */
+if(!window.SCENES || !window.DECO){ window.SCENES=null; window.DECO={ ciel:()=>({ m:"", st:"", h:"" }), art:k=>ART.draw(k), ACT:{}, route:()=>"", cote:(t,x)=>'<h2 class="title">'+t+'</h2>'+x }; }</script>
 <script>/* fichiers non reçus : commander et suivre ses commandes reste possible */
 if(typeof FIP==="undefined") window.FIP={ carte:()=>"", choix:()=>"", max:()=>0, remise:()=>0, surCommande:()=>"" };
 if(typeof FAP==="undefined") window.FAP={ titre:()=>"", n:()=>0, liste:()=>"", boutons:()=>"", notifs:()=>[] };</script>
@@ -2713,8 +2718,9 @@ function mpBackIco(){ return `<svg viewBox="0 0 24 24" width="22" height="22" fi
 function vMobileHomeP(){
   const row=(go,ico,label)=>`<button onclick="${go}">${ckI(ico,19)}<span>${label}</span></button>`;
   const wa=String(COMPANY.whatsapp||"").replace(/\D/g,"");
+  const c=DECO.ciel();
   return `
-  <div class="mp-hero">
+  <div class="mp-hero" style="${c.st}" data-ciel="${c.m}">${c.h}
     <h1 class="mp-hi">${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
     <div class="mp-search">${srBoxHTML()}${LIV.entree()}</div><div class="rn-slot">${rnCardHTML()}</div>
     ${heroSceneHTML()}
@@ -2858,7 +2864,7 @@ function heroSceneHTML(){
   const put=(k,x,w)=>`<svg x="${x}" y="${base-w*104/120}" width="${w}" height="${w}" viewBox="0 0 120 120">${ART.D[k]}</svg>`;
   const crate=(x,y,w,h,plain)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" fill="#CFA271"/><rect x="${w*.76}" width="${w*.24}" height="${h}" fill="#AD7F4C"/><rect width="${w}" height="5" fill="#E3C49C"/><rect x="${w*.32}" width="${w*.12}" height="${h*.34}" fill="#E3C49C"/>
     ${plain?"":`<g transform="translate(${w*.1} ${h*.56})"><text font-family="Montserrat,sans-serif" font-weight="700" font-size="${w*.075}" letter-spacing="${w*.016}" fill="#0F2A4A">DISTRIVIA</text><rect y="${w*.034}" width="${w*.2}" height="${w*.018}" fill="#AD4F1D"/></g>`}</g>`;
-  return `<svg class="scene" viewBox="0 0 640 380" aria-hidden="true" focusable="false">
+  return `<svg class="scene" viewBox="0 0 ${window.SCENES?910:640} 380" aria-hidden="true" focusable="false">${window.SCENES?SCENES.fourgon(678,base,226,false):""}
     ${crate(178,186,196,144,1)}${crate(378,206,172,124)}${crate(246,66,170,120)}
     ${put("sac",20,196)}${put("savon",534,142)}${put("gobelet",128,142)}${put("papierwc",240,150)}${put("gobeletkraft",474,124)}
     <svg x="418" y="112" width="110" height="110" viewBox="0 0 120 120">${ART.D.boite}</svg>
@@ -2885,8 +2891,9 @@ function whyHTML(){ return `<section class="why"><div class="wrap"><h2 class="ti
 function supBandHTML(){ return session?"":`<section class="sup"><div class="wrap"><div><h2 class="title">${t("sup_band_t")}</h2><p>${t("sup_band_d")}</p></div><button class="btn ghost" onclick="go('supplier-auth')">${t("space_sup_btn")}</button></div></section>`; }
 function vHome(){
   const nf=new Set(pdList().map(p=>p.family).filter(Boolean)).size;
+  const c=DECO.ciel();
   return `
-  <div class="hero"><div class="wrap">
+  <div class="hero" style="${c.st}" data-ciel="${c.m}">${c.h}<div class="wrap">
     <div class="hero-t">
       <h1>${t("hero_title_a")} 48 h ${t("hero_title_b")}</h1>
       <p>${t("hero_sub")}</p>
@@ -4133,29 +4140,17 @@ function cvBandHTML(){
   const sk=SKV.bandeau(); if(sk) return sk;
   const s=cvSaved(), L=cvSoon();
   if(L.length) return `<section class="cv-band soon"><div class="wrap"><div><h2 class="title">${t("cv_soon")}</h2><ul>${L.map(x=>`<li>${x.fin<Date.now()?tx("cv_soon_p",{ p:x.nom }):tx("cv_soon_l",{ p:x.nom, d:new Date(x.fin).toLocaleDateString(ES_LOC[lang]||"fr-FR",{ day:"numeric", month:"long" }) })}</li>`).join("")}</ul><p>${tx("cv_soon_n",{ p:l4(CV_P[s.p].l) })}</p></div><button class="btn" data-cv="+">${t("cv_soon_b")}</button></div></section>`;
-  return `<section class="cv-band"><div class="wrap"><div><h2 class="title">${t("cv_t")}</h2><p>${t("cv_lead")}</p></div><div class="cv-ch">${s&&s.mien?`<button class="on" data-cv="+">${tx("cv_resume",{ p:l4(CV_P[s.p].l) })}</button>`:""}${Object.entries(CV_P).filter(([k])=>!(s&&s.mien&&s.p===k)).map(([k,P])=>`<button data-cv="${k}">${l4(P.l)}</button>`).join("")}</div></div></section>`;
+  return `<section class="cv-band"><div class="wrap"><div><h2 class="title">${t("cv_t")}</h2><p>${t("cv_lead")}</p></div><div class="cv-ch">${s&&s.mien?`<button class="on" data-cv="+">${tx("cv_resume",{ p:l4(CV_P[s.p].l) })}</button>`:""}${Object.entries(CV_P).filter(([k])=>!(s&&s.mien&&s.p===k)).map(([k,P],i)=>`<button data-cv="${k}" class="tint-${"abcdefg"[i%7]}"><span>${l4(P.l)}</span>${DECO.art(DECO.ACT[k]||P.art)}</button>`).join("")}</div></div></section>`;
 }
 
 /* ---------- SERVICES ---------- */
 function vServices(){
-  const services = [
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="1.5" y="6" width="13" height="10" rx="1.5"/><path d="M14.5 9h3.8l3.2 3.2V16h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>',t:t("svc1_t"),d:t("svc1_d"),c:"terra"},
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',t:t("svc2_t"),d:t("svc2_d"),c:"bleu"},
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg>',t:t("svc3_t"),d:t("svc3_d"),c:"vert"},
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c0-3 2.5-5 5.5-5M21.5 20c0-3-2.5-5-5.5-5"/></svg>',t:t("svc4_t"),d:t("svc4_d"),c:"bleu"},
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>',t:t("svc5_t"),d:t("svc5_d"),c:"terra"},
-    {e:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M11 21C6 21 4 17 4 12c5 0 8 2 8 7M12 19c0-7 3-10 8-11 0 6-3 10-8 11z"/></svg>',t:t("svc6_t"),d:t("svc6_d"),c:"vert"},
-  ];
-  const col={terra:"var(--terra)",bleu:"var(--bleu)",vert:"#2E6B3E"};
+  const services=["camion","palette","agenda","hotel","echange","gobeletkraft"].map((k,i)=>({ k, t:t("svc"+(i+1)+"_t"), d:t("svc"+(i+1)+"_d") }));
   return `<section class="svcs"><div class="wrap">
     <h2 class="title">${t("svc_title")}</h2>
     <p class="lead">${t("svc_lead")}</p>
     <div class="svc-grid">
-      ${services.map(s=>`<div class="svc-card" style="--svc:${col[s.c]}">
-        <div class="svc-ic">${s.e}</div>
-        <h3>${s.t}</h3>
-        <p>${s.d}</p>
-      </div>`).join("")}
+      ${services.map((s,i)=>`<div class="svc-card"><div class="svc-ic tint-${"abdfce"[i]}">${DECO.art(s.k)}</div><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join("")}
     </div>
     <div style="text-align:center;margin-top:34px">
       <button class="btn lg" onclick="go('client-auth')">${t("svc_open_client")}</button>
@@ -4205,7 +4200,7 @@ function vAuth(kind){
     : isClient ? `<ul class="au-b">${[1,2,3].map(i=>`<li>${ckI("check",17)}<span>${t("auth_b"+i)}</span></li>`).join("")}</ul>` : `<p>${t("sup_band_d")}</p>`;
   return `<section class="au"><div class="wrap">
     <div class="au-g">
-      <div class="au-s"><h2 class="title">${isClient?t("auth_t_client"):t("auth_t_sup")}</h2>${side}
+      <div class="au-s">${DECO.cote(isClient?t("auth_t_client"):t("auth_t_sup"),side)}
         <button class="more" onclick="go('${isClient?"supplier-auth":"client-auth"}')">${isClient?t("auth_is_sup"):t("auth_is_client")}</button></div>
       <div class="panel">
         <div class="acctnav">
@@ -4575,7 +4570,7 @@ function esTrackCard(o){
   const s=esState(o), got=(o.ships||[]).flatMap(x=>x.lines||[]), left=o.left||[];
   return `<article class="es-card es-live ${s.tone}">
     <div class="es-live-h"><div><h3>${esc(s.title)}</h3>${s.sub?`<p>${esc(s.sub)}</p>`:""}</div>${esThumbs(o,3)}</div>
-    ${esSteps(o)}
+    ${s.tone!=="off"&&o.delivery!=="pickup"?DECO.route(s.step,s.step===4):""}${esSteps(o)}
     ${got.length&&left.length?`<dl class="es-split"><div><dt>${t("es_got")}</dt><dd>${esLines(got).join("<br>")}</dd></div><div><dt>${t("es_left")}</dt><dd>${esLines(left).join("<br>")}</dd></div></dl>`:`<p class="es-sum">${esSum(o)}</p>`}
     <div class="es-live-f"><span>${esc(o.ref)}${esTotal(o)?` · <span class="ck-num">${esTotal(o)}</span>`:""}</span><button class="btn outline" data-vieworder="${esc(o.key)}">${t("es_follow")}</button></div>
   </article>`;
@@ -4935,7 +4930,7 @@ function quickPicksHTML(){
   const favList = [...favs].filter(n=>catalogProducts.some(p=>p.name===n)).slice(0,12);
   if(!freq.length && !favList.length) return "";
   const pill = (name,pack) => { const r=ckProd(name), pr=pack!=null&&fv(r,pack)||cur(r); const pu=unitPriceFor(pr); const inCart=pr?lineOf(pr):cart.find(l=>l.name===name); const out=pr&&pr.stock!==undefined&&+pr.stock<=0;
-    return `<span class="pill${inCart?" in-cart":""}${out?" out":""}" ${out?"":`data-add="${esc(name)}|${esc((pr&&pr.family)||"")}${pr&&pr.packId!=null?"|"+esc(pr.packId):""}"`} title="${out?"Rupture de stock":""}">${esc(pr?fullName(pr):name)}${pu!=null?` <b style="color:var(--terra);font-weight:700">· ${money(pu)}</b>`:""}${out?" · rupture":inCart?` <b>×${inCart.qty}</b>`:" +"}</span>`; };
+    return `<span class="pill${inCart?" in-cart":""}${out?" out":""}" ${out?"":`data-add="${esc(name)}|${esc((pr&&pr.family)||"")}${pr&&pr.packId!=null?"|"+esc(pr.packId):""}"`} title="${out?"Rupture de stock":""}"><span class="ck-th ${artTint(pr&&pr.family)}">${thumbHTML(pr||{ name })}</span>${esc(pr?fullName(pr):name)}${pu!=null?` <b style="color:var(--terra);font-weight:700">· ${money(pu)}</b>`:""}${out?" · rupture":inCart?` <b>×${inCart.qty}</b>`:" +"}</span>`; };
   return `<div class="card" style="margin-bottom:14px">
     ${freq.length?`<h3 style="color:var(--bleu);margin-bottom:6px">Vos produits habituels</h3><div style="margin-bottom:${favList.length?12:0}px">${freq.map(f=>pill(f.name,f.packId)).join("")}</div>`:""}
     ${favList.length?`<h3 style="color:var(--bleu);margin-bottom:6px">♥ Mes favoris</h3><div>${favList.map(n=>pill(n)).join("")}</div>`:""}
