@@ -4367,7 +4367,7 @@ function finSummary(data, proofs){
   const rang=x=>x.late?0:x.owed>0?1:2; dueList.sort((a,b)=>rang(a)-rang(b) || String(a.dueDate||"").localeCompare(String(b.dueDate||"")) || String(a.date).localeCompare(String(b.date)));
   const S=(l,k)=>l.reduce((a,x)=>a+x[k],0), overdue=dueList.filter(x=>x.late), soon=dueList.filter(x=>x.owed>0 && !x.late && x.dueDate && x.dueDate<=in7);
   const acc=(data&&data.account)||{}, encours=typeof acc.encours==="number" ? acc.encours : S(dueList,"due"), owed=Math.min(encours,S(dueList,"owed")), echu=S(overdue,"owed"), pend=(proofs||[]).filter(p=>p.status==="submitted");
-  return { encours, owed, later:Math.max(0,encours-owed), echu, nonEchu:Math.max(0,encours-echu), avoir:+acc.avoir||0, creditLimit:+acc.creditLimit||0,
+  return { encours, owed, later:Math.max(0,encours-owed), echu, nonEchu:Math.max(0,owed-echu), avoir:+acc.avoir||0, creditLimit:+acc.creditLimit||0,
     creditAvail:(+acc.creditLimit>0) ? Math.max(0,+acc.creditLimit-encours) : null, payTerms:+acc.payTerms||0,
     dueList, overdue, soon, pendingProofs:pend, pendingAmt:pend.reduce((a,p)=>a+(+p.amount||0),0) };
 }
@@ -4727,7 +4727,7 @@ window.esBack=esBack; window.esReport=esReport; window.downloadDeliveryPDF=downl
 let finTab = "situation";
 function esDueRow(x){
   const pct=x.total>0?Math.min(100,Math.round(x.paid/x.total*100)):0;
-  return `<article class="es-card es-due"><button class="es-due-m" data-num="${esc(x.num)}"><span><b>${esc(x.num)}</b><small class="${x.late?"late":""}">${x.due>0?esDueTxt(x)+(x.late?" · "+t("es_overdue"):""):t("st_paid")+" · "+esc(frD(x.date))}</small></span><b class="ck-num">${money(x.due>0?x.due:x.total)}</b></button>
+  return `<article class="es-card es-due"><button class="es-due-m" data-num="${esc(x.num)}"><span><b>${esc(x.num)}</b><small class="${x.late?"late":""}">${x.due>0?esDueTxt(x)+(x.late?" · "+t("es_overdue"):""):t("st_paid")+" · "+esc(frD(x.date))}</small></span><b class="ck-num">${money(x.owed>0?x.owed:x.due>0?x.due:x.total)}</b></button>
     <div class="es-bar" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>
     <div class="es-due-f"><small>${tx("es_paid_of",{ a:money(x.paid), b:money(x.total) })}${x.owed>0&&x.owed<x.due?". "+tx("es_mix",{ a:money(x.owed), b:money(x.due-x.owed) }):""}${x.avoirs?" · "+x.avoirs:""}</small><span><button class="btn sm outline" onclick="downloadInvoicePDF('${esc(x.num)}')">PDF</button>${x.due>0?`<button class="btn sm" onclick="openPayDecl('${esc(x.num)}')">${t("es_paid_btn")}</button>`:""}</span></div></article>`;
 }
@@ -4830,7 +4830,7 @@ async function openPayDecl(orderNum){
   openModal(`<button class="x" onclick="closeModal()" aria-label="Fermer">×</button><h3>Déclarer un paiement</h3>
     <p class="muted" style="font-size:13px;margin:4px 0 10px">Indiquez le paiement que vous avez effectué. Il sera <b>vérifié par DISTRIVIA</b> avant d'être déduit de votre solde.</p>
     <label for="pd-o">Commande concernée</label><select id="pd-o">${due.map(o=>`<option value="${esc(o.num)}" ${o.num===sel.num?"selected":""}>${esc(o.num)} — reste ${money(o.due)}${pend.get(o.num)?" (déjà déclaré "+money(pend.get(o.num))+")":""}</option>`).join("")}</select>
-    <label for="pd-a">Montant payé (FCFA)</label><input id="pd-a" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,(+sel.due||0)-(pend.get(sel.num)||0))||""}">
+    <label for="pd-a">Montant payé (FCFA)</label><input id="pd-a" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,(+sel.owed>0?Math.min(+sel.owed,+sel.due):+sel.due||0)-(pend.get(sel.num)||0))||""}">
     <label for="pd-m">Moyen de paiement</label><select id="pd-m">${PAY_DECL_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
     <label for="pd-r">Référence de la transaction</label><input id="pd-r" maxlength="60" placeholder="ex. ID de transaction Wave / n° de virement">
     <label for="pd-d">Date du paiement</label><input id="pd-d" type="date" value="${today()}" max="${today()}">
@@ -4839,7 +4839,7 @@ async function openPayDecl(orderNum){
     <p id="pd-err" class="cs-err" role="alert" style="display:none"></p>
     <div class="row" style="gap:8px;margin-top:14px"><button class="btn" id="pd-ok">Envoyer la déclaration</button><button class="btn ghost" onclick="closeModal()">Annuler</button></div>`);
   const err=m=>{ const e=el("pd-err"); e.textContent=m; e.style.display=m?"":"none"; };
-  el("pd-o").onchange=()=>{ const o=due.find(x=>x.num===el("pd-o").value); if(o) el("pd-a").value=Math.max(0,(+o.due||0)-(pend.get(o.num)||0))||""; };
+  el("pd-o").onchange=()=>{ const o=due.find(x=>x.num===el("pd-o").value); if(o) el("pd-a").value=Math.max(0,(+o.owed>0?Math.min(+o.owed,+o.due):+o.due||0)-(pend.get(o.num)||0))||""; };
   let busy=false;
   el("pd-ok").onclick=async ()=>{
     if(busy) return; err("");
@@ -4936,7 +4936,7 @@ let ordFilter = "all";
    (y compris celles saisies par l'équipe), publiées dans son document client. Gestion fait foi pour l'étape. */
 function buildMyOrders(web, data){
   const g = (data && Array.isArray(data.orders)) ? data.orders : [];
-  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], owed:x.owed, dueDate:x.dueDate||null });
+  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], back:x.back||[], owed:x.owed, dueDate:x.dueDate||null });
   const out = [];
   const webRefs = new Set();
   (web||[]).forEach(w=>{
