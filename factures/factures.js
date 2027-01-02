@@ -18,7 +18,7 @@ const n=d=>F(d).length+A(d).length;
 function liste(d){
   const X=tous(d); if(!X.length) return `<p class="muted">${L("vide")}</p>`;
   const M=[...new Set(X.map(y=>String(y.x.date).slice(0,7)))], nom=m=>new Date(m+"-15T12:00:00Z").toLocaleDateString(ES_LOC[lang]||"fr-FR",{ month:"long", year:"numeric" });
-  return `<div class="es-card fa fa-mois"><div><label for="fa-m">${L("mois")}</label><select id="fa-m">${M.map(m=>`<option value="${m}">${esc(nom(m))} (${X.filter(y=>String(y.x.date).startsWith(m)).length})</option>`).join("")}</select></div><button class="btn outline" data-fam>${L("mois_b")}</button></div><div class="es-rows fa-l">${X.map(({ x, t })=>{ const av=A(d).filter(a=>(a.sur||[]).some(s=>s.num===x.num)).map(a=>a.num);
+  return `<div class="es-card fa fa-mois"><div><label for="fa-m">${L("mois")}</label><select id="fa-m">${M.map(m=>`<option value="${m}">${esc(nom(m))} (${X.filter(y=>String(y.x.date).startsWith(m)).length})</option>`).join("")}</select></div><button class="btn outline" data-fa-mois>${L("mois_b")}</button></div><div class="es-rows fa-l">${X.map(({ x, t })=>{ const av=A(d).filter(a=>(a.sur||[]).some(s=>s.num===x.num)).map(a=>a.num);
     return `<article class="es-card fa"><div><b>${L(t)} ${esc(x.num)}</b><small>${esc(frD(x.date))} · ${L("cmd",{ n:esc(x.cmd) })}</small>${t==="a"?`<small>${L("cor",{ n:(x.sur||[]).map(s=>esc(s.num)).join(", ") })}${x.motif?" · "+esc(x.motif):""}</small>`:av.length?`<small>${L("rem",{ n:av.map(esc).join(", ") })}</small>`:""}</div>
       <div class="fa-m"><b class="ck-num">${t==="a"?"− ":""}${money(x.ttc)}</b>${x.tva>0?`<small>${L("exo",{ x:money(x.tva) })}</small>`:""}</div><button class="btn outline" data-fa="${esc(x.num)}" aria-label="${L("pdf_l",{ n:esc(x.num) })}">${L("pdf")}</button></article>`; }).join("")}</div>`;
 }
@@ -33,6 +33,6 @@ function leMois(m){
   const d=_csCache&&_csCache.data, X=tous(d).filter(y=>String(y.x.date).startsWith(m)).sort((a,b)=>String(a.x.date).localeCompare(String(b.x.date))||(a.t!==b.t?(a.t==="f"?-1:1):0)||String(a.x.num).localeCompare(String(b.x.num))).map(y=>({ x:{ ...y.x, soc:(d.soc||[])[y.x.s]||undefined }, a:y.t==="a" }));
   if(!X.length) return; if(!pdfPret()||typeof FACTPDF==="undefined") return toast(t("es_pdf_ko")); const nom=m.slice(5)+"/"+m.slice(0,4); FACTPDF.mois(nom, X[X.length-1].x.client, X).save(DOC.nom("Factures", m)+".pdf");
 }
-document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("[data-fam]")) return leMois(el("fa-m").value); const b=e.target.closest&&e.target.closest("[data-fa]"); if(b) telecharger(b.dataset.fa); });
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("[data-fa-mois]")) return leMois(el("fa-m").value); const b=e.target.closest&&e.target.closest("[data-fa]"); if(b) telecharger(b.dataset.fa); });
 return { titre:()=>L("h"), n, liste, boutons, notifs, telecharger };
 })();
