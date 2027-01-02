@@ -1,6 +1,6 @@
 /* DISTRIVIA Portail — décor et dessins (02/01/2027) : la même rue que Gestion, à l'heure qu'il est.
    Dessins seulement : aucun chiffre, aucun texte commercial. Styles : design/habillage.css. */
-window.DECO = (function(){
+window.DECO = window.SCENES && (function(){
   const CI={ nuit:["#0B1F38","#17395F"], aube:["#1B3D63","#8C5A52"], jour:["#1D4F80","#3D78AC"], soir:["#16304F","#A35A3E"] };
   const ciel=()=>{ const m=SCENES.moment(); return { m, st:`--c1:${CI[m][0]};--c2:${CI[m][1]}`, h:SCENES.decor(m) }; };
   const K="#CFA271",Kd="#AD7F4C",C="#F6EFE2",Cd="#DFD1BB",W="#FFFFFF",Wd="#D5DDE6",N="#1D456F",Nd="#0F2A4A",T="#C4622D",G="#5F8F62",B="#A9C5DF",Bd="#6E97BE";
