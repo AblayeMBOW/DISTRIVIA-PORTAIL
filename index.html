@@ -1623,6 +1623,7 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 }
 </style>
 <link rel="stylesheet" href="design/habillage.css">
+<link rel="stylesheet" href="groupe/groupe.css">
 </head>
 <body>
 <div id="app"></div>
@@ -1690,12 +1691,15 @@ if(typeof PASSAGES==="undefined") window.PASSAGES={ zone:()=>null, prochain:()=>
 <script src="partage/distrivia-factures.js"></script>
 <script src="fidelite/fidelite.js"></script>
 <script src="factures/factures.js"></script>
+<script src="partage/distrivia-groupes.js"></script>
+<script src="groupe/groupe.js"></script>
 <script src="design/scenes.js"></script>
 <script src="design/habillage.js"></script>
 <script>/* décor non reçu : mêmes pages, sans le ciel ni les scènes */
 if(!window.SCENES || !window.DECO){ window.SCENES=null; window.DECO={ ciel:()=>({ m:"", st:"", h:"" }), art:k=>ART.draw(k), ACT:{}, route:()=>"", cote:(t,x)=>'<h2 class="title">'+t+'</h2>'+x }; }</script>
 <script>/* fichiers non reçus : commander et suivre ses commandes reste possible */
 if(typeof FIP==="undefined") window.FIP={ carte:()=>"", choix:()=>"", max:()=>0, remise:()=>0, surCommande:()=>"" };
+if(typeof GROUPES==="undefined"||typeof GRP==="undefined") window.GRP={ absent:1, regler:()=>{}, charger:async()=>{}, carteAccueil:()=>"", notifs:()=>[], panier:()=>"", bouton:()=>"", livraison:()=>"", bande:()=>"", cible:()=>null, depuisUrl:()=>false, pop:()=>false, quitte:()=>{}, sync:()=>{}, retour:()=>false, titre:()=>"", vue:()=>vHome(), oublie:()=>{} };
 if(typeof FAP==="undefined") window.FAP={ titre:()=>"", n:()=>0, liste:()=>"", boutons:()=>"", notifs:()=>[] };</script>
 <script>
 
@@ -2608,6 +2612,7 @@ async function loadCatalog(force){
         if(Array.isArray(pub.products) && pub.products.length){ catalogProducts = pub.products; try{ localStorage.setItem("distrivia-portail-catalog", JSON.stringify(catalogProducts)); }catch(e){} }
         if(Array.isArray(pub.tiers) && pub.tiers.length){ catalogTiers = pub.tiers; try{ localStorage.setItem("distrivia-portail-tiers", JSON.stringify(catalogTiers)); }catch(e){} }
         passages = pub.passages&&Array.isArray(pub.passages.z)?pub.passages:null; try{ localStorage.setItem("distrivia-portail-passages", JSON.stringify(passages)); }catch(e){}
+        GRP.regler(pub.groupes);
         catalogLoaded = true; catalogError = false;
         return; // catalogue public disponible : on ne lit PAS le blob complet
       }
@@ -2674,7 +2679,7 @@ function render(){
   const v = {
     home:vHome, "client-auth":()=>vAuth("client"), client:vClientSpace,
     "supplier-auth":()=>vAuth("supplier"), supplier:vSupplierSpace,
-    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct, advisor:vAdvisor, liste:LIV.vue,
+    catalog:vCatalog, services:vServices, contact:vContact, track:vTrack, product:vProduct, advisor:vAdvisor, liste:LIV.vue, groupe:GRP.vue,
   }[view] || vHome;
   const p = view==="product" ? pdFind(pdId) : null;
   document.title = p ? p.name+" — "+(COMPANY.name||"DISTRIVIA") : BASE_TITLE;
@@ -2695,13 +2700,13 @@ window.addEventListener("resize", ()=>{ clearTimeout(window.__mrszP); window.__m
 window.addEventListener("orientationchange", ()=>{ setTimeout(()=>{ const m=isMobileP(); if(m!==_lastMobileModeP){ _lastMobileModeP=m; try{ render(); }catch(e){} } }, 350); });
 function renderMobileP(vfn){
   const onHome = view==="home";
-  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), advisor:t("cv_nav_s"), liste:LIV.titre(), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
+  const titles = {home:"Accueil", catalog:t("nav_catalog"), services:t("nav_services"), contact:t("nav_contact"), track:t("track_eyebrow"), product:t("pd_title"), advisor:t("cv_nav_s"), liste:LIV.titre(), groupe:GRP.titre(), client:t("nav_myspace"), supplier:t("nav_myspace"), "client-auth":t("nav_client"), "supplier-auth":t("nav_supplier")};
   el("app").innerHTML = `
   <div class="mp-app">
     <header class="mp-top">
       ${onHome
         ? `<span class="mp-logo">${COMPANY.logo?`<img src="${COMPANY.logo}" style="height:30px">`:mpLogo()}</span><div class="mp-ttl"><b>DISTRIVIA</b></div>`
-        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":(view==="advisor"&&cvBack)||(view==="liste"&&LIV.retour())?"history.back()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
+        : `<button class="mp-back" onclick="${view==="product"?"pdBack()":(view==="advisor"&&cvBack)||(view==="liste"&&LIV.retour())||(view==="groupe"&&GRP.retour())?"history.back()":"go('home')"}" aria-label="Retour">${mpBackIco()}</button><div class="mp-ttl"><b>${esc(titles[view]||"")}</b></div>`}
       ${themeBtn("mp-theme")}<select class="mp-lang" onchange="setLang(this.value)" title="Langue">${Object.entries(LANGS).map(([code,label])=>`<option value="${code}" ${lang===code?"selected":""}>${code.toUpperCase()}</option>`).join("")}</select>
     </header>
     <div class="mp-content" id="mp-content">${onHome? vMobileHomeP() : `<div class="mp-view">${vfn()}</div>`}</div>
@@ -3429,7 +3434,7 @@ function vCatalog(){
         <option value="az" ${catSort==="az"?"selected":""}>${t("sort_az")}</option>
       </select>${LIV.entree()}
     </div>
-    <div id="cat-live">${catLiveHTML()}</div>
+    ${GRP.bande()}<div id="cat-live">${catLiveHTML()}</div>
     <div class="tiergros"><h3>${t("tier_title")}</h3><p>${t("tier_lead")}</p><div class="tier-grid">${portalTiers().map(tr=>`<div class="tier-chip"><div class="tn">${esc(tr.name)}</div><div class="td ${tr.discount?"":"zero"}">${tr.discount?"\u2212"+tr.discount+"%":t("tier_base")}</div></div>`).join("")}</div></div>
     ${session?"":`<div style="text-align:center; margin-top:30px">
       <button class="btn lg" onclick="go('client-auth')">${t("cat_create_account")}</button>
@@ -3705,7 +3710,7 @@ function pdBack(){ if(pdDepth>0) history.back(); else go("catalog"); }
 window.addEventListener("popstate", ()=>{
   if(esPop()) return;
   const k=pdParam();
-  if(!k && (LIV.pop() || cvPop())) return;
+  if(!k && (GRP.pop() || LIV.pop() || cvPop())) return;
   if(k){ if(view!=="product") pdFrom={ view, scroll:window.scrollY }; pdDepth=Math.max(0,pdDepth-1); pdSet(k); render(); pdFocus(); pdSync(); return; }
   if(view!=="product") return;
   const f=pdFrom||{ view:"catalog", scroll:0 }; pdDepth=0; pdFrom=null;
@@ -4372,7 +4377,7 @@ async function loadClientSnapshot(force){
     loadMyClientData(true).catch(()=>null),
     dbList("portal_devis","client_id",sid).catch(()=>[]),
     dbList("portal_payproofs","client_id",sid).catch(()=>[]),
-    loadClientProfileDoc(force).catch(()=>null)
+    loadClientProfileDoc(force).catch(()=>null), GRP.charger()
   ]);
   if(!session || session.id!==sid) return null;
   _csCache = { sid, at:Date.now(), web, data, devis, proofs, orders:buildMyOrders(web, data) };
@@ -4459,7 +4464,7 @@ function buildNotifs(snap){
   const fin=finSummary(snap.data, snap.proofs);
   fin.overdue.forEach(x=>P("e:"+x.num+":late","finance",t("nt_late"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices",{ warn:true }));
   fin.soon.forEach(x=>P("e:"+x.num+":soon","finance",t("nt_soon"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices"));
-  N.push(...SKV.alertes(), ...FAP.notifs(snap.data));
+  N.push(...SKV.alertes(), ...GRP.notifs(), ...FAP.notifs(snap.data));
   const at=n=>n.date.slice(0,16).replace("T"," "), futur=n=>at(n).slice(0,10)>today();
   return N.sort((a,b)=>futur(a)-futur(b) || at(b).localeCompare(at(a)));
 }
@@ -4605,7 +4610,7 @@ async function clientHomeHTML(){
   return `<div class="es-g"><div class="es-col">
     <div class="es-o1"><h2 class="es-h">${t("es_live")}</h2>
       ${live.length?live.slice(0,3).map(esTrackCard).join("")+(live.length>3?`<button class="more" onclick="ordFilter='open';setTab('orders')">${tx("es_live_all",{ n:live.length })}</button>`:""):`<div class="es-card es-none">${ckI("truck",22)}<p>${t("es_live_no")}</p><button class="btn outline" onclick="setTab('orders')">${t("tab_orders")}</button></div>`}</div>
-    <div class="es-os">${SKV.carteAccueil()}</div>
+    ${GRP.carteAccueil()}<div class="es-os">${SKV.carteAccueil()}</div>
     <div class="es-o3">${rnCardHTML()}</div>
     <div class="es-o4"><div class="es-hr"><h2 class="es-h">${t("es_news")}</h2>${notifs.length>4?`<button class="more" onclick="setTab('notifs')">${t("es_see_all")}</button>`:""}</div>
       ${notifs.length?`<div class="es-card es-list">${esNotifRows(notifs.slice(0,4), rd)}</div>`:`<p class="muted">${t("es_news_no")}</p>`}</div>
@@ -5267,10 +5272,10 @@ function ckSummaryHTML(T){
       ${T.unpriced&&T.priced?`<div><dt>Sans prix affiché</dt><dd><small>${T.unpriced} article${T.unpriced>1?"s":""} chiffré${T.unpriced>1?"s":""} par votre conseiller</small></dd></div>`:""}
     </dl>
     <div class="ck-total"><span>Total estimé</span><b>${T.priced?ckMoney(T.total):(cat==="loading"?`<span class="ck-skel" style="width:120px;height:26px"></span>`:"—")}</b></div>
-    ${T.priced?FIP.choix(T.total, ckForm.fid, "ck"):""}
+    ${T.priced&&!GRP.cible()?FIP.choix(T.total, ckForm.fid, "ck"):""}
     <p class="ck-fine">${myPricing?t("est_note"):"Prix publics estimés."} Livraison et prix définitifs confirmés par votre conseiller, sous 24 h.</p>
-    ${alert}
-    <button class="ck-cta" id="ck-order" ${canOrder?"":"disabled"} aria-busy="${busy==="order"||busy==="check"}">${btnLab}</button>
+    ${alert}${GRP.cible()?GRP.panier():""}
+    ${GRP.cible()?GRP.bouton(!canOrder):`<button class="ck-cta" id="ck-order" ${canOrder?"":"disabled"} aria-busy="${busy==="order"||busy==="check"}">${btnLab}</button>`}${GRP.cible()?"":GRP.panier()}
     <button class="ck-cta2" id="ck-devis" ${cart.length&&!busy?"":"disabled"}>${busy==="devis"?ckI("spin",16)+"Envoi…":ckI("file",16)+t("devis_request")}</button>
     <ul class="ck-trust"><li>${ckI("shield",15)}Aucun paiement en ligne : vous réglez auprès de DISTRIVIA</li><li>${ckI("truck",15)}Livraison 48 h sur Dakar ou retrait en agence</li></ul>`;
 }
@@ -5278,7 +5283,7 @@ function ckBarHTML(T){
   const issues = T.issues.length, cat = ckCatalogState();
   const can = cart.length && !issues && !ckBusy && cat!=="loading" && cat!=="error";
   return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total-(ckForm.fid?FIP.remise(T.total):0)):"—"}</b></div>
-    <button class="ck-cta" data-ckorder="1" ${can?"":"disabled"}>${ckBusy==="order"||ckBusy==="check"?ckI("spin",18)+"Envoi…":"Valider ma commande"}</button>`;
+    ${GRP.bouton(!can)||`<button class="ck-cta" data-ckorder="1" ${can?"":"disabled"}>${ckBusy==="order"||ckBusy==="check"?ckI("spin",18)+"Envoi…":"Valider ma commande"}</button>`}`;
 }
 function ckShopHTML(fams){
   return `<div class="ck-card ck-shop" id="ck-shop">
@@ -5338,8 +5343,8 @@ function clientNewOrderHTML(){
           <div class="ck-card-h"><h3>Articles <span class="ck-muted" id="ck-refs">(${T.refs})</span></h3><button class="ck-link ck-link-danger" data-ckclear="1">${ckI("trash",14)}Vider le panier</button></div>
           <div class="ck-lines" id="ck-lines">${lines}</div>
         </div>
-        <div class="ck-card ck-deliv">
-          <div class="ck-card-h"><h3>${ckI("truck",18)}Livraison</h3></div>
+        <div class="ck-card ck-deliv${GRP.cible()?" gq-v":""}">
+          <div class="ck-card-h"><h3>${ckI("truck",18)}Livraison</h3></div>${GRP.livraison()}
           <div class="ck-seg" role="radiogroup" aria-label="${t("delivery_mode")}">
             <label class="${F("delivery")!=="pickup"?"on":""}"><input type="radio" name="ck-del" value="delivery" ${F("delivery")!=="pickup"?"checked":""}>${ckI("truck",16)}<span>${t("delivery_home")}</span></label>
             <label class="${F("delivery")==="pickup"?"on":""}"><input type="radio" name="ck-del" value="pickup" ${F("delivery")==="pickup"?"checked":""}>${ckI("store",16)}<span>${t("delivery_pickup")}</span></label>
@@ -5987,10 +5992,10 @@ function profileHTML(){
 /* ---------- Modal / nav helpers ---------- */
 function openModal(html){ el("modal").innerHTML=`<div class="modalbg" id="mbg"><div class="modal">${html}</div></div>`; el("mbg").onclick=e=>{ if(e.target.id==="mbg") closeModal(); }; }
 function closeModal(){ el("modal").innerHTML=""; }
-function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); if(view==="advisor" && v!=="advisor") cvLeave(); if(view==="liste" && v!=="liste") LIV.quitte(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
+function go(v){ if(v!=="client") esOrd=null; if(view==="product" && v!=="product") pdLeave(); if(view==="advisor" && v!=="advisor") cvLeave(); if(view==="liste" && v!=="liste") LIV.quitte(); if(view==="groupe" && v!=="groupe") GRP.quitte(); view=v; if(v==="client-auth"||v==="supplier-auth") authMode = v==="client-auth" && cart.length && !knownDevice() ? "signup" : "login"; render(); if(v==="client-auth"||v==="supplier-auth") renderAuthBody(); if(v==="client"||v==="supplier") renderAcctBody(); }
 function bind(){ if(view==="client-auth"||view==="supplier-auth") renderAuthBody(); if(view==="client"||view==="supplier"){ renderAcctBody(); const n=document.querySelector(".acctnav"), a=n&&n.querySelector(".active"); if(a) n.scrollLeft=a.offsetLeft-n.offsetLeft-16; } if(view==="catalog") bindCatalog(); if(view==="home") rnHome(); if(view==="advisor") cvOut(); if(view==="liste") LIV.lie(); }
 function saveSession(){ try{ localStorage.setItem("distrivia-portail-session", JSON.stringify(session)); }catch(e){} }
-function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); LIV.oublie(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
+function logout(){ if(CONFIGURED&&firebase.auth){ try{ fbApp.auth().signOut(); }catch(e){} } detachOrdersLive(); LIV.oublie(); GRP.oublie(); session=null; myPricing=null; myPricingTried=false; try{ localStorage.removeItem("distrivia-portail-session"); }catch(e){} cart=[]; _cartOwner=null; ckForm={}; ckMsg={}; ckError=null; _ckPending=null; go("home"); toast("Vous êtes déconnecté."); }
 
 /* expose */
 window.go=go; window.setTab=setTab; window.switchAuth=switchAuth; window.doLogin=doLogin; window.doSignup=doSignup;
@@ -5999,7 +6004,7 @@ window.submitAppt=submitAppt; window.submitQuote=submitQuote; window.sendContact
 window.openModal=openModal; window.closeModal=closeModal; window.logout=logout;
 
 /* ---------- Alerte en cas de panne (partage/distrivia-pannes.js) ---------- */
-const ECRANS_P = { home:"Accueil", catalog:"Catalogue", services:"Services", contact:"Contact", track:"Suivi de commande", product:"Fiche produit", advisor:"Conseiller", liste:"Ma liste", "client-auth":"Connexion client", "supplier-auth":"Connexion fournisseur", supplier:"Espace fournisseur",
+const ECRANS_P = { home:"Accueil", catalog:"Catalogue", services:"Services", contact:"Contact", track:"Suivi de commande", product:"Fiche produit", advisor:"Conseiller", liste:"Ma liste", groupe:"Commande groupée", "client-auth":"Connexion client", "supplier-auth":"Connexion fournisseur", supplier:"Espace fournisseur",
   client:{ home:"Espace client", stock:"Mon stock", orders:"Mes commandes", invoices:"Mes paiements", new:"Panier", devis:"Mes devis", prices:"Mes prix", claims:"Messages", appointments:"Rendez-vous", notifs:"Notifications", profile:"Mon profil" } };
 PANNES.ecran = ()=> view==="client" ? ECRANS_P.client[acctTab] || "Espace client" : ECRANS_P[view] || "";
 PANNES.compte = ()=> session && fbUser() && fbUser().uid===session.id ? { uid:session.id, profil:session.kind==="supplier" ? "fournisseur" : "client" } : {};
@@ -6022,6 +6027,7 @@ render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBod
   else if(prodParam){ pdSet(prodParam); if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
   else if(cvFromUrl()){ cv=cvFromUrl().cv; view="advisor"; if(session) acctTab = session.kind==="client"?"orders":"quotes"; }
   else if((!session||session.kind==="client") && LIV.depuisUrl()){ view="liste"; if(session) acctTab="orders"; }
+  else if((!session||session.kind==="client") && GRP.depuisUrl()){ view="groupe"; if(session) acctTab="orders"; }
   else if(/[?&]stock=1/.test(location.search) && (!session||session.kind==="client")){ acctTab="stock"; view=session?"client":"client-auth"; }
   else if(session){ view=session.kind; acctTab = session.kind==="client"?"orders":"quotes"; }
   if(CONFIGURED && !fbApp) return ouvertureImpossible();        // bibliothèque Firebase absente : Réessayer, jamais une page vide
@@ -6048,6 +6054,7 @@ render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBod
       if(view==="product") pdSync();
       if(view==="advisor") cvSync();
       if(view==="liste") LIV.sync();
+      if(view==="groupe") GRP.sync();
     }catch(e){ console.warn("Firebase init:",e); }
   }
 })().catch(e=>{ console.error("ouverture:", e); PANNES.noter(e,"ouverture"); ouvertureImpossible(); });
