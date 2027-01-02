@@ -1545,6 +1545,14 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
   .cv-adj{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr);} .cv-rt b{flex:1; min-width:0;} .cv-adj select{width:100%;} .cv-lk .more{min-height:44px;}
 }
 /* Ma liste (liste/ecrans.js) */
+/* Mes devis (devis/devis.js) */
+.dq-l{display:grid; gap:14px;} .dq-hd{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;} .dq small{display:block; margin-top:3px; font-size:13px; color:var(--ds-text-2);} .dq-v{margin-top:10px!important; font-size:14px; color:var(--ds-text-2);} .dq-v.ko{color:var(--ds-danger);} .dq-v.bientot{color:var(--ds-warning); font-weight:500;}
+.dq ul,.dq-m ul{list-style:none; margin:14px 0 0; padding:0;} .dq li{display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--ds-border); font-size:14px;} .dq li span:first-child{min-width:0; overflow-wrap:anywhere;} .dq li span+span{flex:none; color:var(--ds-text-2); font-variant-numeric:tabular-nums;} .dq .dq-plus{color:var(--ds-text-2);}
+.dq-t{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:10px; border-top:1px solid var(--ds-border);} .dq-t b{font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;} .es-card .dq-i,.es-card p.dq-i{margin-top:12px; padding:10px 14px; border-radius:var(--ds-r-md,8px); background:var(--ds-sunken); font-size:14px; overflow-wrap:anywhere;} .dq .es-act{margin-top:16px; align-items:center;} .dq .es-act .more{min-height:44px; padding:0 8px;}
+.dq-0{display:grid; justify-items:center; gap:10px; text-align:center;} .dq-m h3{margin:0; font-size:19px; font-weight:600; color:var(--ds-text); outline:none;} .dq-m li{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:10px 0; border-top:1px solid var(--ds-border);} .dq-m li b{display:block; font-size:14.5px; font-weight:500; overflow-wrap:anywhere;} .dq-m li small{font-size:13px; color:var(--ds-text-2);}
+.dq-q{display:flex; flex:none; gap:6px;} .dq-q button{width:44px; height:44px; padding:0; border:1px solid var(--ds-border-strong); border-radius:8px; background:var(--ds-surface); color:var(--ds-text); font-size:20px; line-height:1; cursor:pointer;} .dq-q input{width:72px; height:44px; margin:0; text-align:center; -moz-appearance:textfield;} .dq-q input::-webkit-inner-spin-button{appearance:none;}
+.dq-r{display:grid; margin:12px 0;} .dq-r label{display:flex; align-items:center; gap:10px; min-height:44px; margin:0; border-bottom:1px solid var(--ds-border); font-size:15px; font-weight:400; cursor:pointer;} .dq-r input{flex:none; width:20px; height:20px; margin:0;} .dq-e{margin:8px 0 0; font-size:14px; color:var(--ds-danger);} .dq-e:empty{display:none;} .dq-p{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;} .dq-p .btn{flex:1 1 140px; min-height:46px;}
+@media(max-width:420px){ .dq-m li{flex-wrap:wrap;} .dq-m li>div:first-child{flex:1 1 100%;} .dq .es-act .more{flex:1 1 100%;} }
 .li-in{display:flex; align-items:center; gap:9px; min-height:44px; margin:0; padding:0 4px; border:0; background:none; color:var(--ds-text); font:500 14.5px var(--ds-font-ui); cursor:pointer;} .li-in span{text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1px; text-underline-offset:4px;} .li-in:hover span{text-decoration-thickness:2px;} .li-in.ck-cta2{width:auto; padding:0 16px; border:1px solid var(--ds-border-strong);} .li-in.ck-cta2 span{text-decoration:none;}
 .hero .li-in,.mp-hero .li-in{color:#fff;} .hero .li-in{margin:-6px 0 10px;} .hero .li-in:focus-visible,.mp-hero .li-in:focus-visible{outline-color:#fff;} .cat-toolbar .li-in{flex:none;}
 .li .lead{margin:0 0 18px;} .li-box{border:1px solid var(--ds-border-strong); border-radius:var(--ds-card-r); background:var(--ds-surface);} .li-box:focus-within{border-color:var(--ds-info); box-shadow:0 0 0 1px var(--ds-info);} .li-lab{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
@@ -1668,6 +1676,7 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 <script src="stock/ecrans.js"></script>
 <script src="liste/moteur.js"></script>
 <script src="liste/ecrans.js"></script>
+<script src="devis/devis.js"></script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -4421,7 +4430,7 @@ function buildNotifs(snap){
     if(o.stage==="paid") O(id,t("nt_paid"),o.ref+" · "+money(o.total||0),o.deliveredAt||o.date);
     if(o.stage==="cancelled") O(id,t("ost_cancelled"),o.ref+" · "+sum,o.date);
   });
-  (snap.devis||[]).forEach(d=>{ const id="d:"+(d.ref||d.id)+":"+d.status, r=d.ref||"";
+  (snap.devis||[]).forEach(d=>{ const id="d:"+(d.ref||d.id)+":"+d.status, r=d.ref||"", v=DVP.notif(d, snap.devis); if(v) return v.rien||P(v.id,"devis",v.titre,v.texte,v.date,"devis");
     if(d.status==="processed") P(id,"devis",t("nt_quote"),r+(typeof d.quoteTotal==="number"&&d.quoteTotal>0?" · "+money(d.quoteTotal):""),d.processedAt?new Date(+d.processedAt).toISOString():d.created,"devis");
     if(d.status==="countered") P(id,"devis",t("nt_counter"),r,d.decidedAt||d.created,"devis");
     if(d.status==="cancelled") P(id,"devis",t("nt_noquote"),r,d.decidedAt||d.created,"devis");
@@ -5611,6 +5620,7 @@ function convertDevisToOrder(docId){
   if(!requireVerified()) return;
   const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
   if(!d){ toast("Devis introuvable."); return; }
+  if(DVP.expire(d)) return setTab("devis");            // prix plus garantis : la carte propose la mise à jour
   const lines=(d.quoteLines&&d.quoteLines.length)?d.quoteLines:(d.items||[]);
   const hasPrices=!!(d.quoteLines&&d.quoteLines.length);
   const body=`${d.localQuoteNum?`<p class="muted" style="margin-bottom:8px">Devis <b>${esc(d.localQuoteNum)}</b></p>`:""}
@@ -5630,7 +5640,8 @@ async function _doConvertDevis(docId){
     if(CONFIGURED){
       // relecture serveur : le devis a pu être converti depuis un autre appareil ou onglet
       try{ await fbReady(); const fresh=await fdb.collection("portal_devis").doc(docId).get({source:"server"});
-        if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; } }catch(e){}
+        if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; }
+        if(fresh.exists && (fresh.data().status==="cancelled" || (fresh.data().rev||0)!==(d.rev||0))){ toast(DVP.change()); setTab("devis"); return; } }catch(e){}
     }
     const ref="WEB-"+new Date().getFullYear()+"-"+refCode();
     const items=(d.quoteLines&&d.quoteLines.length)
@@ -5648,36 +5659,7 @@ async function _doConvertDevis(docId){
   finally{ _convertingDevis = false; }
 }
 window.convertDevisToOrder=convertDevisToOrder;
-async function clientDevisHTML(){
-  let list=[];
-  try{
-    if(CONFIGURED){
-      await fbReady();
-      const snap = await fdb.collection("portal_devis").where("client_id","==",session.id).get();
-      list = snap.docs.map(d=>({...d.data(), _docId:d.id})).sort((a,b)=>(a.created<b.created?1:-1));
-    } else {
-      list = await dbList("portal_devis","client_id",session.id);
-    }
-  }catch(e){ list=[]; }
-  window.__devisCache=list;
-  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
-  const devStatus=s=>({new:t("dev_st_new"),processing:t("dev_st_processing"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
-  const devBadge=s=> s==="processed"||s==="accepted"?"delivered":(s==="cancelled"?"cancelled":"new");
-  const isPro = d=> (d.status==="processed"||d.status==="accepted") && d.quoteLines && d.quoteLines.length;
-  return `<p class="muted" style="margin-bottom:12px">${t("devis_intro")}</p><div class="tablewrap"><table>
-    <tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th>${t("ord_col_articles")}</th><th class="num">${t("devis_col_est")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${list.map(d=>`<tr>
-      <td><b>${esc(d.ref||"")}</b>${d.localQuoteNum?`<div class="muted" style="font-size:11px">${esc(d.localQuoteNum)}</div>`:""}</td>
-      <td>${(d.created||"").slice(0,10)}</td>
-      <td>${(d.items||[]).map(i=>(+i.qty||1)+"× "+esc(i.name||"")).join(", ")}</td>
-      <td class="num">${(typeof d.quoteTotal==="number"&&d.quoteTotal>0)?money(d.quoteTotal):(typeof d.estTotal==="number"&&isFinite(d.estTotal))?money(d.estTotal)+"*":"—"}</td>
-      <td><span class="badge ${devBadge(d.status)}">${devStatus(d.status)}</span></td>
-      <td style="white-space:nowrap">${isPro(d)?`<button class="btn sm b" onclick="downloadDevisPDF('${esc(d._docId||d.id||d.ref)}')">PDF</button> <button class="btn sm" data-convert-devis onclick="convertDevisToOrder('${esc(d._docId||d.id||d.ref)}')">${t("devis_convert")}</button>`:""}
-    </tr>`).join("")}
-  </table>
-  <p class="muted" style="font-size:11px;margin-top:6px">* Total estimé à la demande — le montant définitif figure dans le PDF.</p>
-  </div>`;
-}
+const clientDevisHTML=()=>DVP.page();      // devis/devis.js
 window.clientDevisHTML=clientDevisHTML;
 
 /* Pastille « devis prêt » : un devis chiffré depuis la dernière visite de l'onglet */
@@ -5742,7 +5724,7 @@ async function refreshDevisDot(){
     const seen = +(localStorage.getItem("dv-devis-seen-"+session.id)||0);
     await fbReady();
     const snap = await fdb.collection("portal_devis").where("client_id","==",session.id).get();
-    const fresh = snap.docs.some(d=>{ const x=d.data(); return x.status==="processed" && (+x.processedAt||0) > seen; });
+    const fresh = snap.docs.some(d=>{ const x=d.data(); return x.status==="processed" && (+x.processedAt||0) > seen || x.kind==="revision" && !!x.reply && Date.parse(x.decidedAt) > seen; });
     const dot = document.getElementById("devis-dot");
     if(dot) dot.style.opacity = fresh ? "1" : "0";
   }catch(e){}
