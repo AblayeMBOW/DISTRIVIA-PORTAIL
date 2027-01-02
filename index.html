@@ -1504,7 +1504,7 @@ footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{colo
   .modalbg:has(.rn-modal){align-items:flex-end; padding:0;} .rn-modal{max-width:none; border-radius:16px 16px 0 0; border-width:1px 0 0;} .rn{max-height:94vh; max-height:94dvh;} .rn-h{padding:16px 56px 12px 16px;} .rn-b{padding:0 16px 12px;} .rn-f{padding-left:16px; padding-right:16px;}
   .pc-step b[role]{line-height:44px;}
   .es-top{margin-bottom:12px;} .es-nav.acctnav{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0 -16px 16px; overflow:visible;} .es-nav.acctnav button{flex-direction:column; justify-content:center; gap:4px; min-height:56px; padding:6px 2px; font-size:11.5px; white-space:nowrap;} .es-nav .es-x{display:none!important;} .es-nav .es-plus{display:inline-flex;} .es-nav #devis-dot{display:none;}
-  .es-g,.es-sit{grid-template-columns:minmax(0,1fr); gap:16px;} .es-home .es-g{display:flex; flex-direction:column;} .es-home .es-col{display:contents;} .es-o1{order:1} .es-o2{order:2} .es-o3{order:3} .es-o4{order:4} .es-o5{order:5} .es-o6{order:6} .es-home .es-g>*,.es-home .es-col>*{width:100%;}
+  .es-g,.es-sit{grid-template-columns:minmax(0,1fr); gap:16px;} .es-home .es-g{display:flex; flex-direction:column;} .es-home .es-col{display:contents;} .es-o1{order:1} .es-o2{order:2} .es-o3{order:3} .es-o4,.es-home .fp{order:4} .es-o5{order:5} .es-o6{order:6} .es-home .es-g>*,.es-home .es-col>*{width:100%;}
   .es-card{padding:14px 16px;} .es-list,.cs-notifs{padding:2px 4px;} .es-h{font-size:19px;} .es-steps li{font-size:11.5px;} .es-split{grid-template-columns:1fr; gap:10px;} .es-act .btn{flex:1 1 auto; min-height:46px;} .es-none{flex-wrap:wrap;} .es-none .btn{width:100%;} .es-live-f .btn{min-height:44px; padding:0 22px;}
   .es-tools{flex-direction:column; align-items:stretch;} .es-tools input{width:100%;} .es-row{grid-template-columns:minmax(0,1fr) auto; gap:10px;} .es-row-m{grid-column:1/-1; align-items:flex-start;} .es-row-m .es-th{width:auto;} .es-row-m .ck-th+.ck-th,.es-row-m .es-th i{display:none;} .es-row-t span{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;} .es-row-p{text-align:left;} .es-row .btn{min-height:42px;}
   .es-ord-h{flex-direction:column;} .es-ord-h .es-act{width:100%;} .es-back{min-height:44px;} .es-due-f{flex-wrap:wrap;} .es-due-f>span{flex:1 1 100%;} .es-due-f .btn{flex:1; min-height:42px;} .es-kind label,.es-pick label{min-height:46px;} #chat-scroll{height:calc(100dvh - 400px);} .es-figs{grid-template-columns:1fr 1fr;}
@@ -1545,6 +1545,20 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
   .cv-adj{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr);} .cv-rt b{flex:1; min-width:0;} .cv-adj select{width:100%;} .cv-lk .more{min-height:44px;}
 }
 /* Ma liste (liste/ecrans.js) */
+.psg{display:flex; gap:8px; align-items:flex-start; margin:8px 0 0; font-size:13.5px; line-height:1.45; color:var(--ds-text-2);} .psg svg{flex:none; margin-top:2px;}
+/* Mes points (fidelite/fidelite.js) et mes factures (factures/factures.js) */
+.fp .es-act{margin-top:12px;} .fp-c{display:flex; align-items:center; gap:12px; min-height:48px; margin:12px 0 0; padding:10px 0; border-top:1px solid var(--ds-border); font-size:14.5px; font-weight:500; color:var(--ds-text); cursor:pointer;} .fp-c input{flex:none; width:20px; height:20px; margin:0;} .fp-c span{flex:1; min-width:0;} .fp-c b{white-space:nowrap; color:var(--ds-success); font-variant-numeric:tabular-nums;} .fp-c small,.fa small,.fp-m small{display:block; margin-top:2px; font-size:13px; font-weight:400; color:var(--ds-text-2);}
+.fp-t{display:flex; justify-content:space-between; gap:12px; margin:4px 0 12px; font-size:15px;} .fp-t b{font-size:18px; font-weight:600; white-space:nowrap;}
+.fp-m ul{list-style:none; margin:16px 0 0; padding:0;} .fp-m li{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid var(--ds-border);} .fp-m h3{margin:0 0 6px;} .fp-m li b{white-space:nowrap;} .fp-m .pos{color:var(--ds-success);}
+.fa{display:flex; align-items:center; gap:14px 20px;} .fa>div:first-child{flex:1; min-width:0; overflow-wrap:anywhere;} .fa-mois{margin-bottom:12px;} .fa-mois label{margin:0 0 6px;} .fa-mois select{max-width:280px; margin:0;} .fa-m{text-align:right; white-space:nowrap;} .fa .btn{min-height:44px;} @media(max-width:560px){ .fa{flex-wrap:wrap;} .fa .btn{flex:1 1 100%;} }
+/* Mes devis (devis/devis.js) */
+.dq-l{display:grid; gap:14px;} .dq-hd{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;} .dq small{display:block; margin-top:3px; font-size:13px; color:var(--ds-text-2);} .dq-v{margin-top:10px!important; font-size:14px; color:var(--ds-text-2);} .dq-v.ko{color:var(--ds-danger);} .dq-v.bientot{color:var(--ds-warning); font-weight:500;}
+.dq ul,.dq-m ul{list-style:none; margin:14px 0 0; padding:0;} .dq li{display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--ds-border); font-size:14px;} .dq li span:first-child{min-width:0; overflow-wrap:anywhere;} .dq li span+span{flex:none; color:var(--ds-text-2); font-variant-numeric:tabular-nums;} .dq .dq-plus{color:var(--ds-text-2);}
+.dq-t{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:10px; border-top:1px solid var(--ds-border);} .dq-t b{font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;} .es-card .dq-i,.es-card p.dq-i{margin-top:12px; padding:10px 14px; border-radius:var(--ds-r-md,8px); background:var(--ds-sunken); font-size:14px; overflow-wrap:anywhere;} .dq .es-act{margin-top:16px; align-items:center;} .dq .es-act .more{min-height:44px; padding:0 8px;}
+.dq-0{display:grid; justify-items:center; gap:10px; text-align:center;} .dq-m h3{margin:0; font-size:19px; font-weight:600; color:var(--ds-text); outline:none;} .dq-m li{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:10px 0; border-top:1px solid var(--ds-border);} .dq-m li b{display:block; font-size:14.5px; font-weight:500; overflow-wrap:anywhere;} .dq-m li small{font-size:13px; color:var(--ds-text-2);}
+.dq-q{display:flex; flex:none; gap:6px;} .dq-q button{width:44px; height:44px; padding:0; border:1px solid var(--ds-border-strong); border-radius:8px; background:var(--ds-surface); color:var(--ds-text); font-size:20px; line-height:1; cursor:pointer;} .dq-q input{width:72px; height:44px; margin:0; text-align:center; -moz-appearance:textfield;} .dq-q input::-webkit-inner-spin-button{appearance:none;}
+.dq-r{display:grid; margin:12px 0;} .dq-r label{display:flex; align-items:center; gap:10px; min-height:44px; margin:0; border-bottom:1px solid var(--ds-border); font-size:15px; font-weight:400; cursor:pointer;} .dq-r input{flex:none; width:20px; height:20px; margin:0;} .dq-e{margin:8px 0 0; font-size:14px; color:var(--ds-danger);} .dq-e:empty{display:none;} .dq-p{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;} .dq-p .btn{flex:1 1 140px; min-height:46px;}
+@media(max-width:420px){ .dq-m li{flex-wrap:wrap;} .dq-m li>div:first-child{flex:1 1 100%;} .dq .es-act .more{flex:1 1 100%;} }
 .li-in{display:flex; align-items:center; gap:9px; min-height:44px; margin:0; padding:0 4px; border:0; background:none; color:var(--ds-text); font:500 14.5px var(--ds-font-ui); cursor:pointer;} .li-in span{text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1px; text-underline-offset:4px;} .li-in:hover span{text-decoration-thickness:2px;} .li-in.ck-cta2{width:auto; padding:0 16px; border:1px solid var(--ds-border-strong);} .li-in.ck-cta2 span{text-decoration:none;}
 .hero .li-in,.mp-hero .li-in{color:#fff;} .hero .li-in{margin:-6px 0 10px;} .hero .li-in:focus-visible,.mp-hero .li-in:focus-visible{outline-color:#fff;} .cat-toolbar .li-in{flex:none;}
 .li .lead{margin:0 0 18px;} .li-box{border:1px solid var(--ds-border-strong); border-radius:var(--ds-card-r); background:var(--ds-surface);} .li-box:focus-within{border-color:var(--ds-info); box-shadow:0 0 0 1px var(--ds-info);} .li-lab{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
@@ -1666,8 +1680,18 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 <script async src="partage/distrivia-polices.js"></script>
 <script src="stock/moteur.js"></script>
 <script src="stock/ecrans.js"></script>
+<script src="partage/distrivia-passages.js"></script>
+<script>/* fichier des jours de passage non reçu : rien n'est annoncé, commander reste possible */
+if(typeof PASSAGES==="undefined") window.PASSAGES={ zone:()=>null, prochain:()=>"" };</script>
 <script src="liste/moteur.js"></script>
 <script src="liste/ecrans.js"></script>
+<script src="devis/devis.js"></script>
+<script src="partage/distrivia-factures.js"></script>
+<script src="fidelite/fidelite.js"></script>
+<script src="factures/factures.js"></script>
+<script>/* fichiers non reçus : commander et suivre ses commandes reste possible */
+if(typeof FIP==="undefined") window.FIP={ carte:()=>"", choix:()=>"", max:()=>0, remise:()=>0, surCommande:()=>"" };
+if(typeof FAP==="undefined") window.FAP={ titre:()=>"", n:()=>0, liste:()=>"", boutons:()=>"", notifs:()=>[] };</script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -1730,8 +1754,9 @@ const FAMILIES = [
    items:[["Fournitures de bureau","Papeterie, classement"],["Mobilier","Chaises, tables, rangements"]]},
 ];
 
+const PSG_TXT="passages";      // texte calculé depuis les jours réglés dans Gestion : rien n'est promis tant qu'aucun jour n'est fixé
 const SERVICES = [
-  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="1.5" y="6" width="13" height="10" rx="1.5"/><path d="M14.5 9h3.8l3.2 3.2V16h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>', t:"Livraison 48 h sur Dakar", d:"Tournées à jour fixe par zone. Vous savez quand DISTRIVIA passe."},
+  {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><rect x="1.5" y="6" width="13" height="10" rx="1.5"/><path d="M14.5 9h3.8l3.2 3.2V16h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>', t:"Livraison 48 h sur Dakar", d:PSG_TXT},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>', t:"Disponibilité en temps réel", d:"Le stock affiché au catalogue est celui de l'entrepôt, mis à jour à chaque livraison."},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M3 12l8.6-8.6a2 2 0 0 1 1.4-.6H20a1 1 0 0 1 1 1v7a2 2 0 0 1-.6 1.4L11.8 21a2 2 0 0 1-2.8 0L3 14.8a2 2 0 0 1 0-2.8z"/><circle cx="16.5" cy="7.5" r="1.4"/></svg>', t:"Prix de gros affichés", d:"Prix au carton, à la palette et sur contrat, sans marchandage."},
   {emoji:'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em"><path d="M6 2.5h12V21l-2.5-1.6L13 21l-2.5-1.6L8 21l-2.5-1.6L6 21z" fill="none"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg>', t:"Reçu à chaque paiement", d:"Chaque versement à la caisse donne un reçu, retrouvé ensuite dans votre espace client."},
@@ -2257,6 +2282,10 @@ const I18N = {
   es_late_d:{fr:"Livraison reportée : {d}",en:"Delivery postponed: {d}",zh:"配送改期至：{d}",es:"Entrega aplazada: {d}"},
   es_fail:{fr:"Livraison non aboutie",en:"Delivery attempt failed",zh:"配送未成功",es:"Entrega no realizada"},
   es_fail_s:{fr:"Nous vous recontactons. Vous pouvez aussi nous écrire.",en:"We will contact you. You can also write to us.",zh:"我们会与您联系，您也可以给我们留言。",es:"Le contactaremos. También puede escribirnos."},
+  psg_next:{fr:"Nous passons à {z} {j}. Prochaine livraison prévue : {d}.",en:"We deliver to {z} {j}. Next planned delivery: {d}.",zh:"我们{j}配送至{z}。下次预计送货：{d}。",es:"Pasamos por {z} {j}. Próxima entrega prevista: {d}."},
+  psg_lim:{fr:"Pour en profiter, commandez avant {h}.",en:"To be included, order before {h}.",zh:"如需赶上，请在{h}前下单。",es:"Para aprovecharla, haga su pedido antes de {h}."},
+  psg_srv:{fr:"Tournées à jour fixe : {l}.",en:"Fixed delivery days: {l}.",zh:"固定配送日：{l}。",es:"Días de reparto fijos: {l}."},
+  psg_srv0:{fr:"Vous suivez votre livraison, de la préparation à la remise.",en:"You follow your delivery, from preparation to handover.",zh:"从备货到交付，您可全程跟踪配送。",es:"Usted sigue su entrega, de la preparación a la recepción."},
   es_plan:{fr:"Prévue : {d}",en:"Planned: {d}",zh:"预计：{d}",es:"Prevista: {d}"},
   es_returned:{fr:"Marchandise retournée",en:"Goods returned",zh:"商品已退回",es:"Mercancía devuelta"},
   es_done_d:{fr:"Livrée : {d}",en:"Delivered: {d}",zh:"已送达：{d}",es:"Entregado: {d}"},
@@ -2573,6 +2602,7 @@ async function loadCatalog(force){
         if(pub.company){ COMPANY = Object.assign(COMPANY, pub.company); try{ localStorage.setItem("distrivia-portail-company", JSON.stringify(COMPANY)); }catch(e){} }
         if(Array.isArray(pub.products) && pub.products.length){ catalogProducts = pub.products; try{ localStorage.setItem("distrivia-portail-catalog", JSON.stringify(catalogProducts)); }catch(e){} }
         if(Array.isArray(pub.tiers) && pub.tiers.length){ catalogTiers = pub.tiers; try{ localStorage.setItem("distrivia-portail-tiers", JSON.stringify(catalogTiers)); }catch(e){} }
+        passages = pub.passages&&Array.isArray(pub.passages.z)?pub.passages:null; try{ localStorage.setItem("distrivia-portail-passages", JSON.stringify(passages)); }catch(e){}
         catalogLoaded = true; catalogError = false;
         return; // catalogue public disponible : on ne lit PAS le blob complet
       }
@@ -2851,7 +2881,7 @@ function homeRowsHTML(){
   return row(t("home_promos"),promos,`<button class="more" onclick="srGo('','__promo__')">${t("sr_widen")}</button>`)
     + row(t("home_pick"),pick,`<button class="more" onclick="srGo('')">${t("fam_see_all")}</button>`);
 }
-function whyHTML(){ return `<section class="why"><div class="wrap"><h2 class="title">${t("why_title")}</h2><div class="why-g">${SERVICES.map(s=>`<div><span class="ico">${s.emoji}</span><h3>${s.t}</h3><p>${s.d}</p></div>`).join("")}</div></div></section>`; }
+function whyHTML(){ return `<section class="why"><div class="wrap"><h2 class="title">${t("why_title")}</h2><div class="why-g">${SERVICES.map(s=>`<div><span class="ico">${s.emoji}</span><h3>${s.t}</h3><p>${s.d===PSG_TXT?esc(psgService()):s.d}</p></div>`).join("")}</div></div></section>`; }
 function supBandHTML(){ return session?"":`<section class="sup"><div class="wrap"><div><h2 class="title">${t("sup_band_t")}</h2><p>${t("sup_band_d")}</p></div><button class="btn ghost" onclick="go('supplier-auth')">${t("space_sup_btn")}</button></div></section>`; }
 function vHome(){
   const nf=new Set(pdList().map(p=>p.family).filter(Boolean)).size;
@@ -3100,7 +3130,7 @@ function rnRows(){
 function rnDeliv(){
   const F=rn.form, pick=F.delivery==="pickup", miss=rn.ready && !pick && !String(F.zone||"").trim(); if(miss) rn.open=true;
   el("rn-d").innerHTML = !rn.open
-      ? `<div class="rn-dl">${ckI(pick?"store":"truck",18)}<div><b>${pick?t("delivery_pickup"):t("rn_deliv")}</b><span>${esc([pick?"":F.zone,F.phone].filter(Boolean).join(" · "))}</span></div><button class="more" data-rn="edit">${t("rn_edit")}</button></div>`
+      ? `<div class="rn-dl">${ckI(pick?"store":"truck",18)}<div><b>${pick?t("delivery_pickup"):t("rn_deliv")}</b><span>${esc([pick?"":F.zone,F.phone].filter(Boolean).join(" · "))}</span></div><button class="more" data-rn="edit">${t("rn_edit")}</button></div>${pick?"":psgHTML(F.zone)}`
       : `<div class="rn-df"><div class="rn-seg">${[["delivery","truck",t("delivery_home")],["pickup","store",t("delivery_pickup")]].map(([v,ic,l])=>`<label class="${F.delivery===v?"on":""}"><input type="radio" name="rn-del" value="${v}" ${F.delivery===v?"checked":""}>${ckI(ic,16)}<span>${l}</span></label>`).join("")}</div>
         ${pick?"":`${(myAddresses||[]).length>1?`<label for="rn-addr">Adresse enregistrée</label><select id="rn-addr"><option value="">— Choisir —</option>${myAddresses.map((a,k)=>`<option value="${k}">${esc(addrLabel(a))}</option>`).join("")}</select>`:""}
         <label for="rn-zone">${t("delivery_zone")}</label><input id="rn-zone" value="${esc(F.zone||"")}" placeholder="${t("delivery_zone_ph")}" autocomplete="street-address">`}
@@ -3113,6 +3143,7 @@ function rnFoot(){
   el("rn-f").innerHTML=`${rn.err?`<div class="rn-err" role="alert">${ckI("warn",16)}<span>${esc(rn.err)}</span></div>`:""}
     ${rn.ready&&!ok.length&&!rn.lines.some(l=>rnLine(l).k==="ok")?`<div class="rn-err">${ckI("warn",16)}<span>${t("rn_none")}</span></div>`:""}
     <div class="rn-t"><span>${t("cart_estimate")}${tot&&sans?` <small>(${t("rn_partial")})</small>`:""}</span><b>${tot?money(tot):"—"}</b></div>
+    ${tot&&rn.ready?FIP.choix(tot, rn.form.fid, "rn"):""}
     <button class="ck-cta" id="rn-send" data-rn="send" ${can?"":"disabled"} aria-busy="${rn.busy||!rn.ready}">${!rn.ready?ckI("spin",18)+t("rn_check"):rn.busy?ckI("spin",18)+t("rn_sending"):t("rn_send")}</button>
     <p>${t("rn_foot")}</p>${ok.length?`<button class="more" data-rn="cart">${t("rn_tocart")}</button>`:""}`;
 }
@@ -4367,7 +4398,7 @@ function finSummary(data, proofs){
   const rang=x=>x.late?0:x.owed>0?1:2; dueList.sort((a,b)=>rang(a)-rang(b) || String(a.dueDate||"").localeCompare(String(b.dueDate||"")) || String(a.date).localeCompare(String(b.date)));
   const S=(l,k)=>l.reduce((a,x)=>a+x[k],0), overdue=dueList.filter(x=>x.late), soon=dueList.filter(x=>x.owed>0 && !x.late && x.dueDate && x.dueDate<=in7);
   const acc=(data&&data.account)||{}, encours=typeof acc.encours==="number" ? acc.encours : S(dueList,"due"), owed=Math.min(encours,S(dueList,"owed")), echu=S(overdue,"owed"), pend=(proofs||[]).filter(p=>p.status==="submitted");
-  return { encours, owed, later:Math.max(0,encours-owed), echu, nonEchu:Math.max(0,encours-echu), avoir:+acc.avoir||0, creditLimit:+acc.creditLimit||0,
+  return { encours, owed, later:Math.max(0,encours-owed), echu, nonEchu:Math.max(0,owed-echu), avoir:+acc.avoir||0, creditLimit:+acc.creditLimit||0,
     creditAvail:(+acc.creditLimit>0) ? Math.max(0,+acc.creditLimit-encours) : null, payTerms:+acc.payTerms||0,
     dueList, overdue, soon, pendingProofs:pend, pendingAmt:pend.reduce((a,p)=>a+(+p.amount||0),0) };
 }
@@ -4421,7 +4452,7 @@ function buildNotifs(snap){
     if(o.stage==="paid") O(id,t("nt_paid"),o.ref+" · "+money(o.total||0),o.deliveredAt||o.date);
     if(o.stage==="cancelled") O(id,t("ost_cancelled"),o.ref+" · "+sum,o.date);
   });
-  (snap.devis||[]).forEach(d=>{ const id="d:"+(d.ref||d.id)+":"+d.status, r=d.ref||"";
+  (snap.devis||[]).forEach(d=>{ const id="d:"+(d.ref||d.id)+":"+d.status, r=d.ref||"", v=DVP.notif(d, snap.devis); if(v) return v.rien||P(v.id,"devis",v.titre,v.texte,v.date,"devis");
     if(d.status==="processed") P(id,"devis",t("nt_quote"),r+(typeof d.quoteTotal==="number"&&d.quoteTotal>0?" · "+money(d.quoteTotal):""),d.processedAt?new Date(+d.processedAt).toISOString():d.created,"devis");
     if(d.status==="countered") P(id,"devis",t("nt_counter"),r,d.decidedAt||d.created,"devis");
     if(d.status==="cancelled") P(id,"devis",t("nt_noquote"),r,d.decidedAt||d.created,"devis");
@@ -4433,7 +4464,7 @@ function buildNotifs(snap){
   const fin=finSummary(snap.data, snap.proofs);
   fin.overdue.forEach(x=>P("e:"+x.num+":late","finance",t("nt_late"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices",{ warn:true }));
   fin.soon.forEach(x=>P("e:"+x.num+":soon","finance",t("nt_soon"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices"));
-  N.push(...SKV.alertes());
+  N.push(...SKV.alertes(), ...FAP.notifs(snap.data));
   const at=n=>n.date.slice(0,16).replace("T"," "), futur=n=>at(n).slice(0,10)>today();
   return N.sort((a,b)=>futur(a)-futur(b) || at(b).localeCompare(at(a)));
 }
@@ -4471,7 +4502,7 @@ async function clientNotifsHTML(){
     ${list.length?`<div class="cs-notifs">${esNotifRows(list, rd)}</div>`:esVide("", t("nt_none"))}`;
 }
 function bindNotifs(){
-  document.querySelectorAll("[data-notif]").forEach(b=> b.onclick=async ()=>{ const k=b.dataset.key; await markNotifsRead([b.dataset.notif]); if(k&&_ordersCache[k]) showOrder(k); else { if(b.dataset.vue) SKV.vers(b.dataset.vue); setTab(b.dataset.go||"home"); } });
+  document.querySelectorAll("[data-notif]").forEach(b=> b.onclick=async ()=>{ const k=b.dataset.key; await markNotifsRead([b.dataset.notif]); if(k&&_ordersCache[k]) showOrder(k); else { if(b.dataset.vue){ if(b.dataset.go==="invoices") finTab=b.dataset.vue; else SKV.vers(b.dataset.vue); } setTab(b.dataset.go||"home"); } });
 }
 async function markAllNotifsRead(){ await markNotifsRead(buildNotifs(_csCache).map(n=>n.id)); renderAcctBody(); toast("Notifications marquées comme lues"); }
 window.markNotifsRead=markNotifsRead; window.markAllNotifsRead=markAllNotifsRead;
@@ -4486,6 +4517,17 @@ function lastMonths(n){ const out=[]; const d=new Date(); d.setDate(1); for(let 
    S'il manque (Gestion pas encore à jour), l'étape générale de la commande est affichée, sans rien inventer.
    ============================================================ */
 const ES_LOC={ fr:"fr-FR", en:"en-GB", zh:"zh-CN", es:"es-ES" };
+/* ===== Jours de passage par zone : réglés dans Gestion (Tournées), publiés avec le catalogue ===== */
+let passages=null;
+function psgJours(z){ const o=ES_LOC[lang]||"fr-FR", L=[1,2,3,4,5,6,0].filter(d=>(z.j||[]).includes(d)).map(d=>new Date(Date.UTC(2023,0,1+d)).toLocaleDateString(o,{ weekday:"long", timeZone:"UTC" }));
+  const art=lang==="fr"?"le ":lang==="es"?"el ":lang==="en"?"on ":""; return L.length===7?({ fr:"tous les jours", en:"every day", zh:"每天", es:"todos los días" }[lang]||"tous les jours"):lang==="zh"?L.join("、"):L.map((x,i)=>art+x).join(", ").replace(/, ([^,]*)$/,{ en:" and $1", es:" y $1" }[lang]||" et $1"); }
+function psgHTML(adresse){
+  const z=passages&&PASSAGES.zone(passages,adresse), d=z?PASSAGES.prochain(passages,z):""; if(!d) return "";
+  const veille=new Date(Date.parse(d+"T00:00:00Z")-864e5), h=String(passages.h).padStart(2,"0")+(lang==="fr"?" h":":00"), w=x=>x.toLocaleDateString(ES_LOC[lang]||"fr-FR",{ weekday:"long", day:"numeric", month:"long", timeZone:"UTC" });
+  return `<p class="psg">${ckI("truck",16)}<span>${esc(tx("psg_next",{ z:z.n, j:psgJours(z), d:w(new Date(d+"T00:00:00Z")) }))} ${esc(tx("psg_lim",{ h:w(veille)+(lang==="fr"?" à ":lang==="zh"?" ":lang==="es"?" a las ":", ")+h }))}</span></p>`;
+}
+function psgMaj(){ const n=el("o-psg"), z=el("o-zone"); if(n&&z) n.innerHTML=psgHTML(z.value); }
+function psgService(){ const Z=((passages&&passages.z)||[]).filter(z=>(z.j||[]).length); return Z.length?tx("psg_srv",{ l:Z.slice(0,4).map(z=>z.n+" "+psgJours(z)).join(lang==="zh"?"；":" ; ") }):t("psg_srv0"); }
 function tx(k, v){ return Object.keys(v||{}).reduce((s,x)=>s.split("{"+x+"}").join(v[x]), t(k)); }
 /* Heures de Gestion : « AAAA-MM-JJ HH:MM » en temps universel */
 function esDate(d){ const s=String(d||"").trim().replace(" ","T"); if(!s) return null; const x=new Date(s.length<=10 ? s+"T12:00:00Z" : /Z$|[+-]\d\d:?\d\d$/.test(s) ? s : s+"Z"); return isNaN(x)?null:x; }
@@ -4512,7 +4554,7 @@ function esState(o){
     case "reportee": return S("reportee","warn",2,o.planned?tx("es_late_d",{ d:esDay(o.planned) }):t("es_late"),(o.ships||[]).length?t("es_part_s"):"");
     case "echouee": return S("echouee","warn",2,t("es_fail"),when||t("es_fail_s"));
   }
-  return o.stage==="shipping" ? S("shipping","go",3,t("ost_shipping")) : S("a_preparer","go",1,t(o.channel==="staff"?"es_saved":"es_ok"),t("es_ok_s"));
+  return o.stage==="shipping" ? S("shipping","go",3,t("ost_shipping")) : S("a_preparer","go",1,t(o.channel==="staff"?"es_saved":"es_ok"),when||t("es_ok_s"));
 }
 function esSteps(o){
   const s=esState(o); if(s.tone==="off") return "";
@@ -4574,6 +4616,7 @@ async function clientHomeHTML(){
       ${notifs.length?`<div class="es-card es-list">${esNotifRows(notifs.slice(0,4), rd)}</div>`:`<p class="muted">${t("es_news_no")}</p>`}</div>
   </div><div class="es-col">
     <div class="es-o2">${esPayCard(fin)}</div>
+    ${FIP.carte()}
     ${pays.length?`<div class="es-card es-o5"><h3>${t("es_last_pays")}</h3><ul class="es-dues">${pays.map(p=>`<li><button class="es-due-l" data-num="${esc(p.num)}"><span>${esc(p.method||t("ord_invoice"))}<small>${esc(frD(p.date))} · ${esc(p.num)}</small></span><b class="ck-num ${p.amount<0?"neg":"pos"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</b></button></li>`).join("")}</ul></div>`:""}
     <div class="es-card es-o6"><h3>${t("es_buy12")}</h3><p class="es-big ck-num">${money(buy12)}</p>
       ${sC||sP?`<div class="cs-bars" role="img" aria-label="${esc(cur6.map(k=>mon(k)+" "+money(byM[k]||0)).join(", "))}">${cur6.map(k=>{ const v=byM[k]||0; return `<div class="cs-bar" title="${esc(mon(k))} : ${money(v)}"><span class="cs-bf" style="height:${v?Math.max(4,Math.round(v/max*100)):0}%"></span><span class="cs-bl">${esc(mon(k))}</span></div>`; }).join("")}</div>
@@ -4655,7 +4698,7 @@ function esOrderHTML(o, snap){
     <div class="es-g"><div class="es-col">
       <div class="es-card"><h3>${t("es_story")}</h3><ol class="es-tl">${esEvents(o, inv.returns).map(e=>`<li class="${e.tone}"><b>${esc(e.title)}</b>${e.at?`<time>${esc(esDay(e.at))}</time>`:""}${e.sub?`<p>${esc(e.sub)}</p>`:""}${e.lines.length?`<p>${esLines(e.lines).join("<br>")}</p>`:""}</li>`).join("")}</ol></div>
       <div class="es-card"><h3>${t("ord_col_articles")}</h3><ul class="es-items">${items.map(i=>{ const p=rnProd(i)||i; return `<li><span class="ck-th ${artTint(p.family||i.family)}" aria-hidden="true">${thumbHTML(p)}</span><span>${esc(i.name)}<small>${nb(i.qty)}${i.price!=null?" × "+money(i.price):""}</small></span>${i.price!=null?`<b class="ck-num">${money(i.price*(+i.qty||0))}</b>`:""}</li>`; }).join("")}</ul>
-        ${+inv.returned>0&&hasP?`<p class="es-line"><span>${t("es_ret")}</span><span class="ck-num">− ${money(inv.returned)}</span></p>`:""}${esTotal(o)?`<p class="es-line tot"><span>${o.estimated?t("ord_est"):t("ord_total")}</span><b class="ck-num">${money(o.total)}</b></p>`:""}</div>
+        ${+inv.returned>0&&hasP?`<p class="es-line"><span>${t("es_ret")}</span><span class="ck-num">− ${money(inv.returned)}</span></p>`:""}${esTotal(o)?`<p class="es-line tot"><span>${o.estimated?t("ord_est"):t("ord_total")}</span><b class="ck-num">${money(o.total)}</b></p>`:""}${FIP.surCommande(o)}</div>
     </div><div class="es-col">
       ${o.estimated||o.stage==="cancelled"?"":`<div class="es-card es-pay"><h3>${t(o.due>0?"es_rest":"es_settled")}</h3>${o.due>0?`<p class="es-big ck-num">${money(o.due)}</p>`:""}
         <div class="es-bar" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div><p class="es-note">${tx("es_paid_of",{ a:money(o.paid||0), b:money(o.total||0) })}</p>
@@ -4664,7 +4707,7 @@ function esOrderHTML(o, snap){
         ${pend.length?`<p class="es-note">${tx("es_check",{ x:money(pend.reduce((a,p)=>a+(+p.amount||0),0)) })}</p>`:""}
         ${o.due>0?`<div class="es-act"><button class="btn" onclick="openPayDecl('${esc(o.ref)}')">${t("es_paid_btn")}</button></div>`:""}</div>`}
       <div class="es-card"><h3>${t("es_docs")}</h3><div class="es-docs">
-        ${!o.estimated?`<button onclick="downloadInvoicePDF('${esc(o.ref)}')">${ckI("file",18)}<span>${t("es_doc_bc")}</span></button>`:""}
+        ${!o.estimated?`<button onclick="downloadInvoicePDF('${esc(o.ref)}')">${ckI("file",18)}<span>${t("es_doc_bc")}</span></button>`:""}${FAP.boutons(snap.data, o.ref)}
         ${(o.ships||[]).length?`<button onclick="downloadDeliveryPDF('${esc(o.key)}')">${ckI("truck",18)}<span>${t("es_doc_dl")}</span></button>`:""}
         ${o.estimated?`<p class="es-note">${t("es_doc_no")}</p>`:""}</div>
         ${o.delivery==="pickup"||o.zone||o.blNum?`<p class="es-note">${o.delivery==="pickup"?t("es_pick"):t("es_deliv")}${o.zone?" · "+esc(o.zone):""}${o.blNum?" · "+esc(o.blNum):""}</p>`:""}${o.note?`<p class="es-note">${esc(o.note)}</p>`:""}</div>
@@ -4727,7 +4770,7 @@ window.esBack=esBack; window.esReport=esReport; window.downloadDeliveryPDF=downl
 let finTab = "situation";
 function esDueRow(x){
   const pct=x.total>0?Math.min(100,Math.round(x.paid/x.total*100)):0;
-  return `<article class="es-card es-due"><button class="es-due-m" data-num="${esc(x.num)}"><span><b>${esc(x.num)}</b><small class="${x.late?"late":""}">${x.due>0?esDueTxt(x)+(x.late?" · "+t("es_overdue"):""):t("st_paid")+" · "+esc(frD(x.date))}</small></span><b class="ck-num">${money(x.due>0?x.due:x.total)}</b></button>
+  return `<article class="es-card es-due"><button class="es-due-m" data-num="${esc(x.num)}"><span><b>${esc(x.num)}</b><small class="${x.late?"late":""}">${x.due>0?esDueTxt(x)+(x.late?" · "+t("es_overdue"):""):t("st_paid")+" · "+esc(frD(x.date))}</small></span><b class="ck-num">${money(x.owed>0?x.owed:x.due>0?x.due:x.total)}</b></button>
     <div class="es-bar" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>
     <div class="es-due-f"><small>${tx("es_paid_of",{ a:money(x.paid), b:money(x.total) })}${x.owed>0&&x.owed<x.due?". "+tx("es_mix",{ a:money(x.owed), b:money(x.due-x.owed) }):""}${x.avoirs?" · "+x.avoirs:""}</small><span><button class="btn sm outline" onclick="downloadInvoicePDF('${esc(x.num)}')">PDF</button>${x.due>0?`<button class="btn sm" onclick="openPayDecl('${esc(x.num)}')">${t("es_paid_btn")}</button>`:""}</span></div></article>`;
 }
@@ -4739,7 +4782,7 @@ async function clientFinanceHTML(){
   if(!data) return esVide(t("inv_none"), t("inv_none2"));
   const fin = finSummary(data, snap.proofs);
   const inv = (data.invoices||[]), pays=allPayments(data), avs=allAvoirs(data), proofs=(snap.proofs||[]);
-  const tabs=[["situation",t("es_f_sit")],["invoices",t("es_f_ord")+" ("+inv.length+")"],["payments",t("es_f_pay")+" ("+pays.length+")"],["avoirs",t("es_f_av")+" ("+avs.length+")"],["proofs",t("es_f_decl")+" ("+proofs.length+")"],["statement",t("es_f_st")]];
+  const tabs=[["situation",t("es_f_sit")],...(FAP.titre()?[["factures",FAP.titre()+" ("+FAP.n(data)+")"]]:[]),["invoices",t("es_f_ord")+" ("+inv.length+")"],["payments",t("es_f_pay")+" ("+pays.length+")"],["avoirs",t("es_f_av")+" ("+avs.length+")"],["proofs",t("es_f_decl")+" ("+proofs.length+")"],["statement",t("es_f_st")]];
   let body="";
   if(finTab==="situation"){
     const F=(v,l,cls)=>`<div><dt>${l}</dt><dd class="ck-num ${cls||""}">${money(v)}</dd></div>`, grp=(h,l)=>l.length?`<h2 class="es-h">${h}</h2><div class="es-rows">${l.map(esDueRow).join("")}</div>`:"";
@@ -4752,6 +4795,8 @@ async function clientFinanceHTML(){
   } else if(finTab==="invoices"){
     const due={}; fin.dueList.forEach(x=>{ due[x.num]=x; });
     body = inv.length?`<div class="es-rows">${inv.map(i=>esDueRow(Object.assign({ num:i.num, date:i.date, dueDate:i.dueDate, total:+i.ttc||0, paid:+i.paid||0, due:+i.due||0, owed:+i.due||0 }, due[i.num]||{}, { avoirs:(i.returns||[]).map(r=>esc(r.num)).join(", ") }))).join("")}</div>`:`<p class="muted">${t("inv_none")}</p>`;
+  } else if(finTab==="factures"){
+    body = FAP.liste(data);
   } else if(finTab==="payments"){
     body = pays.length?`<div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Commande</th><th>Moyen</th><th class="num">Montant</th></tr>
       ${pays.map(p=>`<tr><td>${esc(frD(p.date))}</td><td>${esc(p.num)}</td><td>${esc(p.method||"—")}</td><td class="num" style="color:${p.amount<0?"var(--ds-danger)":"var(--ds-success)"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun paiement enregistré.</p>`;
@@ -4830,7 +4875,7 @@ async function openPayDecl(orderNum){
   openModal(`<button class="x" onclick="closeModal()" aria-label="Fermer">×</button><h3>Déclarer un paiement</h3>
     <p class="muted" style="font-size:13px;margin:4px 0 10px">Indiquez le paiement que vous avez effectué. Il sera <b>vérifié par DISTRIVIA</b> avant d'être déduit de votre solde.</p>
     <label for="pd-o">Commande concernée</label><select id="pd-o">${due.map(o=>`<option value="${esc(o.num)}" ${o.num===sel.num?"selected":""}>${esc(o.num)} — reste ${money(o.due)}${pend.get(o.num)?" (déjà déclaré "+money(pend.get(o.num))+")":""}</option>`).join("")}</select>
-    <label for="pd-a">Montant payé (FCFA)</label><input id="pd-a" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,(+sel.due||0)-(pend.get(sel.num)||0))||""}">
+    <label for="pd-a">Montant payé (FCFA)</label><input id="pd-a" type="number" inputmode="numeric" min="1" step="1" value="${Math.max(0,(+sel.owed>0?Math.min(+sel.owed,+sel.due):+sel.due||0)-(pend.get(sel.num)||0))||""}">
     <label for="pd-m">Moyen de paiement</label><select id="pd-m">${PAY_DECL_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
     <label for="pd-r">Référence de la transaction</label><input id="pd-r" maxlength="60" placeholder="ex. ID de transaction Wave / n° de virement">
     <label for="pd-d">Date du paiement</label><input id="pd-d" type="date" value="${today()}" max="${today()}">
@@ -4839,7 +4884,7 @@ async function openPayDecl(orderNum){
     <p id="pd-err" class="cs-err" role="alert" style="display:none"></p>
     <div class="row" style="gap:8px;margin-top:14px"><button class="btn" id="pd-ok">Envoyer la déclaration</button><button class="btn ghost" onclick="closeModal()">Annuler</button></div>`);
   const err=m=>{ const e=el("pd-err"); e.textContent=m; e.style.display=m?"":"none"; };
-  el("pd-o").onchange=()=>{ const o=due.find(x=>x.num===el("pd-o").value); if(o) el("pd-a").value=Math.max(0,(+o.due||0)-(pend.get(o.num)||0))||""; };
+  el("pd-o").onchange=()=>{ const o=due.find(x=>x.num===el("pd-o").value); if(o) el("pd-a").value=Math.max(0,(+o.owed>0?Math.min(+o.owed,+o.due):+o.due||0)-(pend.get(o.num)||0))||""; };
   let busy=false;
   el("pd-ok").onclick=async ()=>{
     if(busy) return; err("");
@@ -4936,7 +4981,7 @@ let ordFilter = "all";
    (y compris celles saisies par l'équipe), publiées dans son document client. Gestion fait foi pour l'étape. */
 function buildMyOrders(web, data){
   const g = (data && Array.isArray(data.orders)) ? data.orders : [];
-  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], owed:x.owed, dueDate:x.dueDate||null });
+  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], back:x.back||[], owed:x.owed, dueDate:x.dueDate||null, fid:x.fid });
   const out = [];
   const webRefs = new Set();
   (web||[]).forEach(w=>{
@@ -5227,6 +5272,7 @@ function ckSummaryHTML(T){
       ${T.unpriced&&T.priced?`<div><dt>Sans prix affiché</dt><dd><small>${T.unpriced} article${T.unpriced>1?"s":""} chiffré${T.unpriced>1?"s":""} par votre conseiller</small></dd></div>`:""}
     </dl>
     <div class="ck-total"><span>Total estimé</span><b>${T.priced?ckMoney(T.total):(cat==="loading"?`<span class="ck-skel" style="width:120px;height:26px"></span>`:"—")}</b></div>
+    ${T.priced?FIP.choix(T.total, ckForm.fid, "ck"):""}
     <p class="ck-fine">${myPricing?t("est_note"):"Prix publics estimés."} Livraison et prix définitifs confirmés par votre conseiller, sous 24 h.</p>
     ${alert}
     <button class="ck-cta" id="ck-order" ${canOrder?"":"disabled"} aria-busy="${busy==="order"||busy==="check"}">${btnLab}</button>
@@ -5236,7 +5282,7 @@ function ckSummaryHTML(T){
 function ckBarHTML(T){
   const issues = T.issues.length, cat = ckCatalogState();
   const can = cart.length && !issues && !ckBusy && cat!=="loading" && cat!=="error";
-  return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total):"—"}</b></div>
+  return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total-(ckForm.fid?FIP.remise(T.total):0)):"—"}</b></div>
     <button class="ck-cta" data-ckorder="1" ${can?"":"disabled"}>${ckBusy==="order"||ckBusy==="check"?ckI("spin",18)+"Envoi…":"Valider ma commande"}</button>`;
 }
 function ckShopHTML(fams){
@@ -5306,7 +5352,7 @@ function clientNewOrderHTML(){
           <select id="o-delivery" hidden aria-hidden="true"><option value="delivery" ${F("delivery")!=="pickup"?"selected":""}>${t("delivery_home")}</option><option value="pickup" ${F("delivery")==="pickup"?"selected":""}>${t("delivery_pickup")}</option></select>
           <div class="ck-fields">
             ${(myAddresses&&myAddresses.length)?`<div class="ck-f ck-f-w"><label for="o-addr">Adresse enregistrée</label><select id="o-addr"><option value="">— Choisir —</option>${myAddresses.map((a,k)=>`<option value="${k}">${esc(addrLabel(a))}</option>`).join("")}</select></div>`:""}
-            <div class="ck-f ck-f-w" ${F("delivery")==="pickup"?"hidden":""} id="ck-zone-f"><label for="o-zone">${t("delivery_zone")} <em>obligatoire</em></label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc(F("zone")||"")}" autocomplete="street-address"></div>
+            <div class="ck-f ck-f-w" ${F("delivery")==="pickup"?"hidden":""} id="ck-zone-f"><label for="o-zone">${t("delivery_zone")} <em>obligatoire</em></label><input id="o-zone" placeholder="${t("delivery_zone_ph")}" value="${esc(F("zone")||"")}" autocomplete="street-address"><div id="o-psg" aria-live="polite">${psgHTML(F("zone"))}</div></div>
             <div class="ck-f"><label for="o-phone">${t("phone_label")}</label><input id="o-phone" type="tel" placeholder="+221 77 …" value="${esc(F("phone")||"")}" autocomplete="tel"></div>
             <div class="ck-f"><label for="o-note">${t("note_label")}</label><input id="o-note" placeholder="${t("note_ph")}" value="${esc(F("note")||"")}"></div>
           </div>
@@ -5438,7 +5484,7 @@ function bindCatalogPicker(){
     if(q!=null){ const ok=/^\d+$/.test(e.target.value.trim()) && +e.target.value>=1; e.target.classList.toggle("is-err", !ok); }
   });
 }
-function ckRefreshLight(){ const T=ckTotals(); if(el("ck-steps")) el("ck-steps").innerHTML=ckStepsHTML(T); }
+function ckRefreshLight(){ psgMaj(); const T=ckTotals(); if(el("ck-steps")) el("ck-steps").innerHTML=ckStepsHTML(T); }
 function refreshCartArea(){ ckRefresh(); }
 /* Compatibilité : anciennes fonctions appelées depuis d'autres écrans */
 function cartQty(i,d){ ckStep(i,d); }
@@ -5467,7 +5513,7 @@ async function submitOrder(){
   confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
 }
 window.submitOrder=submitOrder;
-function ckSig(){ return JSON.stringify([cart.map(l=>[l.name,l.qty,l.packId]), ckForm.delivery||"delivery", (ckForm.zone||"").trim(), (ckForm.phone||"").trim(), (ckForm.note||"").trim()]); }
+function ckSig(){ return JSON.stringify([cart.map(l=>[l.name,l.qty,l.packId]), ckForm.delivery||"delivery", (ckForm.zone||"").trim(), (ckForm.phone||"").trim(), (ckForm.note||"").trim(), !!ckForm.fid]); }
 async function ckInsertOnce(table, row){
   try{ await dbInsert(table, row); return true; }
   catch(e){
@@ -5483,9 +5529,10 @@ function orderRow(lines, F){
     return Object.assign({ name:prod?fullName(prod):l.name||"", family:l.family||"", qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:pu }, prod&&prod.packId!=null?{ packId:prod.packId }:{}); });
   return { id:uid(), ref:"WEB-"+new Date().getFullYear()+"-"+refCode(), client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
     client_phone:(F.phone||"").trim()||((session&&session.phone)||""), items, note:(F.note||"").trim(),
-    delivery:F.delivery||"delivery", zone:pickup?"":(F.zone||"").trim(), estTotal:any&&isFinite(est)?est:null, status:"new", created:nowISO() };
+    delivery:F.delivery||"delivery", zone:pickup?"":(F.zone||"").trim(), estTotal:any&&isFinite(est)?est:null, status:"new", created:nowISO(), ...(F.fid&&any&&FIP.max(est)?{ fidPts:FIP.max(est) }:{}) };
 }
 function orderSent(row){
+  if(row.fidPts && _csCache && _csCache.web) _csCache.web=_csCache.web.concat([row]);      // ces points ne sont plus proposés sur la commande suivante
   if(row.delivery!=="pickup" && row.zone) rememberAddress(row.zone, row.client_phone).catch(()=>{});
   acctTab="orders"; ordFilter="all"; if(view!=="client") go("client"); else render();
   openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
@@ -5611,6 +5658,7 @@ function convertDevisToOrder(docId){
   if(!requireVerified()) return;
   const d=(window.__devisCache||[]).find(x=>x._docId===docId||x.id===docId);
   if(!d){ toast("Devis introuvable."); return; }
+  if(DVP.expire(d)) return setTab("devis");            // prix plus garantis : la carte propose la mise à jour
   const lines=(d.quoteLines&&d.quoteLines.length)?d.quoteLines:(d.items||[]);
   const hasPrices=!!(d.quoteLines&&d.quoteLines.length);
   const body=`${d.localQuoteNum?`<p class="muted" style="margin-bottom:8px">Devis <b>${esc(d.localQuoteNum)}</b></p>`:""}
@@ -5630,7 +5678,8 @@ async function _doConvertDevis(docId){
     if(CONFIGURED){
       // relecture serveur : le devis a pu être converti depuis un autre appareil ou onglet
       try{ await fbReady(); const fresh=await fdb.collection("portal_devis").doc(docId).get({source:"server"});
-        if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; } }catch(e){}
+        if(fresh.exists && fresh.data().status==="accepted"){ d.status="accepted"; toast(t("devis_converted")); acctTab="orders"; render(); return; }
+        if(fresh.exists && (fresh.data().status==="cancelled" || (fresh.data().rev||0)!==(d.rev||0))){ toast(DVP.change()); setTab("devis"); return; } }catch(e){}
     }
     const ref="WEB-"+new Date().getFullYear()+"-"+refCode();
     const items=(d.quoteLines&&d.quoteLines.length)
@@ -5648,36 +5697,7 @@ async function _doConvertDevis(docId){
   finally{ _convertingDevis = false; }
 }
 window.convertDevisToOrder=convertDevisToOrder;
-async function clientDevisHTML(){
-  let list=[];
-  try{
-    if(CONFIGURED){
-      await fbReady();
-      const snap = await fdb.collection("portal_devis").where("client_id","==",session.id).get();
-      list = snap.docs.map(d=>({...d.data(), _docId:d.id})).sort((a,b)=>(a.created<b.created?1:-1));
-    } else {
-      list = await dbList("portal_devis","client_id",session.id);
-    }
-  }catch(e){ list=[]; }
-  window.__devisCache=list;
-  if(!list.length) return `<div class="card" style="text-align:center"><p style="margin-bottom:6px">${t("devis_none")}</p><p class="muted" style="font-size:13px;margin-bottom:14px">${t("devis_intro")}</p><button class="btn" onclick="setTab('new')">${t("tab_new")}</button></div>`;
-  const devStatus=s=>({new:t("dev_st_new"),processing:t("dev_st_processing"),processed:t("dev_st_processed"),accepted:t("devis_converted"),cancelled:t("ost_cancelled")}[s]||s);
-  const devBadge=s=> s==="processed"||s==="accepted"?"delivered":(s==="cancelled"?"cancelled":"new");
-  const isPro = d=> (d.status==="processed"||d.status==="accepted") && d.quoteLines && d.quoteLines.length;
-  return `<p class="muted" style="margin-bottom:12px">${t("devis_intro")}</p><div class="tablewrap"><table>
-    <tr><th>${t("ord_col_ref")}</th><th>${t("inv_col_date")}</th><th>${t("ord_col_articles")}</th><th class="num">${t("devis_col_est")}</th><th>${t("inv_col_status")}</th><th></th></tr>
-    ${list.map(d=>`<tr>
-      <td><b>${esc(d.ref||"")}</b>${d.localQuoteNum?`<div class="muted" style="font-size:11px">${esc(d.localQuoteNum)}</div>`:""}</td>
-      <td>${(d.created||"").slice(0,10)}</td>
-      <td>${(d.items||[]).map(i=>(+i.qty||1)+"× "+esc(i.name||"")).join(", ")}</td>
-      <td class="num">${(typeof d.quoteTotal==="number"&&d.quoteTotal>0)?money(d.quoteTotal):(typeof d.estTotal==="number"&&isFinite(d.estTotal))?money(d.estTotal)+"*":"—"}</td>
-      <td><span class="badge ${devBadge(d.status)}">${devStatus(d.status)}</span></td>
-      <td style="white-space:nowrap">${isPro(d)?`<button class="btn sm b" onclick="downloadDevisPDF('${esc(d._docId||d.id||d.ref)}')">PDF</button> <button class="btn sm" data-convert-devis onclick="convertDevisToOrder('${esc(d._docId||d.id||d.ref)}')">${t("devis_convert")}</button>`:""}
-    </tr>`).join("")}
-  </table>
-  <p class="muted" style="font-size:11px;margin-top:6px">* Total estimé à la demande — le montant définitif figure dans le PDF.</p>
-  </div>`;
-}
+const clientDevisHTML=()=>DVP.page();      // devis/devis.js
 window.clientDevisHTML=clientDevisHTML;
 
 /* Pastille « devis prêt » : un devis chiffré depuis la dernière visite de l'onglet */
@@ -5742,7 +5762,7 @@ async function refreshDevisDot(){
     const seen = +(localStorage.getItem("dv-devis-seen-"+session.id)||0);
     await fbReady();
     const snap = await fdb.collection("portal_devis").where("client_id","==",session.id).get();
-    const fresh = snap.docs.some(d=>{ const x=d.data(); return x.status==="processed" && (+x.processedAt||0) > seen; });
+    const fresh = snap.docs.some(d=>{ const x=d.data(); return x.status==="processed" && (+x.processedAt||0) > seen || x.kind==="revision" && !!x.reply && Date.parse(x.decidedAt) > seen; });
     const dot = document.getElementById("devis-dot");
     if(dot) dot.style.opacity = fresh ? "1" : "0";
   }catch(e){}
@@ -5996,7 +6016,7 @@ render = PANNES.proteger(render); renderAcctBody = PANNES.proteger(renderAcctBod
   try{ const s=localStorage.getItem("distrivia-portail-session"); if(s){ session=JSON.parse(s); knownDevice(true); } }catch(e){}
   // Catalogue depuis le cache : disponible instantanément, avant même Firebase
   try{ const c=localStorage.getItem("distrivia-portail-catalog"); if(c) catalogProducts=JSON.parse(c); }catch(e){}
-  try{ const ct=localStorage.getItem("distrivia-portail-tiers"); if(ct) catalogTiers=JSON.parse(ct); }catch(e){}
+  try{ const ct=localStorage.getItem("distrivia-portail-tiers"); if(ct) catalogTiers=JSON.parse(ct); passages=JSON.parse(localStorage.getItem("distrivia-portail-passages")||"null"); }catch(e){}
   try{ const a=localStorage.getItem("distrivia-portail-anns"); if(a) announcements=JSON.parse(a); }catch(e){}
   // QR code commande : ?cmd=CMD-XXXX → page de suivi
   let cmdParam = null;

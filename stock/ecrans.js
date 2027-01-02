@@ -38,7 +38,7 @@ const T={
   frise:["Combien de temps ça tient","How long it will last","还能用多久","Cuánto va a durar"], auj:["Aujourd'hui","Today","今天","Hoy"], plus6:["Plus de 6 semaines","Over 6 weeks","超过 6 周","Más de 6 semanas"],
   fini:["Terminé ?","Run out?","已用完？","¿Agotado?"], reste_j:["{n} jours","{n} days","{n} 天","{n} días"], reste_1:["1 jour","1 day","1 天","1 día"], reste_0:["moins d'un jour","less than a day","不足 1 天","menos de un día"],
   inc:["Rythme inconnu","Usage unknown","用量未知","Ritmo desconocido"], inc_p:["Comptez pour connaître la date de fin","Count to get the end date","盘点后可知用完日期","Cuente para saber la fecha de fin"], calme:["Ne baisse pas","Not going down","未减少","No baja"],
-  env:["environ {q}","about {q}","约 {q}","unos {q}"], rien:["plus rien","none left","没有了","no queda nada"], rien_p:["probablement plus rien","probably none left","可能已用完","probablemente nada"], et:["{a} et {b}","{a} and {b}","{a}和{b}","{a} y {b}"], recu:["{q} reçus","{q} received","已收 {q}","{q} recibidos"],
+  env:["environ {q}","about {q}","约 {q}","unos {q}"], rien:["plus rien","none left","没有了","no queda nada"], rien_p:["probablement plus rien","probably none left","可能已用完","probablemente nada"], et:["{a} et {b}","{a} and {b}","{a}和{b}","{a} y {b}"], recu:["reçu : {q}","{q} received","已收 {q}","recibido: {q}"],
   attendu:["+ {q} en route","+ {q} on the way","+ {q} 在途","+ {q} en camino"], trou:["Sans stock du {a} au {b}","Out of stock from {a} to {b}","{a}至{b}缺货","Sin stock del {a} al {b}"], verif:["à vérifier","to check","待核对","por comprobar"],
   compter:["Compter","Count","盘点","Contar"], legende_a:["Ce que vous avez","What you have","现有库存","Lo que tiene"], legende_b:["Après la livraison attendue","After the expected delivery","到货后","Tras la entrega prevista"], legende_c:["À recommander","To reorder","需补货","Por pedir"],
   act_t:["Une période plus chargée ou plus calme ?","A busier or quieter period?","近期更忙还是更闲？","¿Un periodo con más o menos trabajo?"], act_p:["Fête, événement, fermeture : les dates de fin se recalculent.","Holiday, event, closure: end dates are recalculated.","节日、活动、停业：用完日期会重新计算。","Fiesta, evento, cierre: las fechas de fin se recalculan."], act_0:["Normale","Normal","正常","Normal"], act_x2:["Double","Double","翻倍","Doble"], act_j:["Jusqu'au","Until","截至","Hasta el"],
@@ -53,7 +53,7 @@ const T={
   courbe:["Niveau du stock : passé, aujourd'hui et suite prévue","Stock level: past, today and forecast","库存走势：过去、今天与预测","Nivel de stock: pasado, hoy y previsión"],
   a_moi:["Me prévenir","Alert me","提醒我","Avisarme"], a_jav:["{n} j avant","{n} d before","提前 {n} 天","{n} d antes"], a_ou:["ou dès qu'il en reste moins de","or as soon as less than this is left","或剩余少于","o en cuanto quede menos de"],
   m_plus:["Acheté ailleurs","Bought elsewhere","别处购买","Comprado en otro sitio"], m_moins:["Perdu, abîmé ou donné","Lost, damaged or given away","丢失、损坏或赠送","Perdido, dañado o regalado"], m_t:["Corriger sans compter","Adjust without counting","不盘点直接调整","Corregir sin contar"], m_q:["Quantité","Quantity","数量","Cantidad"],
-  hist:["Ce qui s'est passé","History","历史记录","Historial"], e_livre:["Livré","Delivered","已送达","Entregado"], e_n:["Compté","Counted","盘点","Contado"], annuler:["Annuler","Undo","撤销","Deshacer"], annule:["Annulé","Undone","已撤销","Deshecho"],
+  hist:["Ce qui s'est passé","History","历史记录","Historial"], e_livre:["Livré","Delivered","已送达","Entregado"], e_rendu:["Rendu à DISTRIVIA","Returned to DISTRIVIA","已退回 DISTRIVIA","Devuelto a DISTRIVIA"], e_n:["Compté","Counted","盘点","Contado"], annuler:["Annuler","Undo","撤销","Deshacer"], annule:["Annulé","Undone","已撤销","Deshecho"],
   cacher:["Ne plus suivre ce produit","Stop tracking this product","不再跟踪此产品","Dejar de seguir este producto"], caches1:["1 produit non suivi","1 product not tracked","1 种产品未跟踪","1 producto sin seguir"], cachesn:["{n} produits non suivis","{n} products not tracked","{n} 种产品未跟踪","{n} productos sin seguir"], remettre:["Suivre","Track","跟踪","Seguir"],
   commander:["Commander","Order","订购","Pedir"], retire:["N'est plus au catalogue","No longer in the catalogue","已下架","Ya no está en el catálogo"],
   p_pret:["Votre panier prêt","Your ready basket","为您备好的购物篮","Su cesta lista"], p_pret_p:["Calculé sur ce qu'il vous reste, votre rythme et ce qui est déjà commandé.","Worked out from what you have left, your usage and what is already ordered.","根据剩余库存、用量和已下订单计算。","Calculado con lo que le queda, su ritmo y lo ya pedido."], p_tenir:["Pour tenir","To last","可用","Para durar"], p_14:["2 semaines","2 weeks","2 周","2 semanas"], p_30:["1 mois","1 month","1 个月","1 mes"], p_60:["2 mois","2 months","2 个月","2 meses"],
@@ -117,20 +117,21 @@ function ligne(i){
 function liste(){
   if(!lire()) return []; const snap=_csCache&&_csCache.sid===sid?_csCache:null, now=Date.now();
   const sig=[snap&&snap.at,catalogProducts.length,_ckCatAt,Math.floor(now/6e4),lang,!!myPricing,neuf].join(); if(_memo&&_memo.sig===sig&&_memo.cat===catalogProducts) return _memo.L;
-  const M=new Map(), P=x=>{ let m=M.get(x.k); if(!m) M.set(x.k,m={ k:x.k, r:x.r, v:null, size:1, name:x.name, family:x.family, D:[], I:[], pa:null, paAt:0 }); return m; }, delais=[];
+  const M=new Map(), P=x=>{ let m=M.get(x.k); if(!m) M.set(x.k,m={ k:x.k, r:x.r, v:null, size:1, name:x.name, family:x.family, D:[], I:[], B:[], pa:null, paAt:0 }); return m; }, delais=[];
   ((snap&&snap.orders)||[]).forEach(o=>{
     if(o.stage==="cancelled" || o.state==="retournee") return; const noms={}, fini=!esOpen(o), ships=o.ships||[], ms=d=>{ const x=esDate(d); return x?Math.min(+x,now):null; };
     const A=(o.items||[]).filter(i=>i.name&&+i.qty>0).map(i=>{ const x=ligne(i); noms[i.name]=x; return [x,i]; });
     const net=l=>noms[l.name]||ligne(l), pris=(x,q,at)=>{ const m=P(x); m.D.push({ at, q:q*x.size, ref:o.ref }); if(at>=m.dAt||m.dAt==null){ m.dAt=at; if(x.v){ m.v=x.v; m.size=x.size; } } };
     if(ships.length) ships.forEach(s=>{ const at=ms(s.at||s.date); if(at) (s.lines||[]).forEach(l=>{ if(l.name&&+l.qty>0) pris(net(l),+l.qty,at); }); });
     else if(fini){ const at=ms(o.deliveredAt||o.date); if(at) A.forEach(([x,i])=>pris(x,+i.qty,at)); }
+    (o.back||[]).forEach((b,n)=>{ const at=ms(b.at||b.date); if(at) (b.lines||[]).forEach(l=>{ if(l.name&&+l.qty>0){ const x=net(l); P(x).B.push({ id:"retour:"+o.ref+":"+n, ref:o.ref, k:x.k, t:"-", q:+l.qty*x.size, at }); } }); });   // rendu à DISTRIVIA : sort du stock
     if(!fini){ const q=o.planned?esDate(String(o.planned).slice(0,10)):null, at=q?+q:null, L=ships.length?(o.left||[]).map(l=>[net(l),l]):A; L.forEach(([x,l])=>{ if(+l.qty>0){ const m=P(x); m.I.push({ at, q:+l.qty*x.size, ref:o.ref }); if(!m.v&&x.v){ m.v=x.v; m.size=x.size; } } }); }
     if(fini&&o.deliveredAt&&o.date){ const d=(esDate(String(o.deliveredAt).slice(0,10))-esDate(String(o.date).slice(0,10)))/J; if(d>=0&&d<60) delais.push(d); }
     if(!o.estimated) A.forEach(([x,i])=>{ const m=P(x), at=String(o.date); if(+i.price>0 && at>=String(m.paAt)){ m.pa=+i.price; m.paAt=at; m.paV=x.v; m.paQ=+i.qty; } });
   });
   (neuf?[...st.ev,{ k:neuf }]:st.ev).forEach(e=>{ if(e.x||M.has(e.k)) return; const r=e.k[0]==="p"?catalogProducts.find(p=>"p"+p.id===e.k):ckProd(e.k.slice(2)); if(r){ const v=fv(r); P({ k:e.k, r, name:shortName(v), family:r.family }).v=v; M.get(e.k).size=v.size||1; } });
   delais.sort((a,b)=>a-b); const lead=delais.length?Math.max(1,Math.ceil(delais[Math.floor(delais.length/2)])):SK.DEF.lead, sec=secours([...M.values()]);
-  const L=[...M.values()].map(m=>{ m.it=st.it[m.k]||{}; m.hide=!!m.it.hide; if(m.r&&!m.v){ m.v=fv(m.r); m.size=m.v.size||1; } if(m.v) m.v=(m.r&&fmts(m.r).length?fv(m.r,m.v.packId):m.r)||m.v; m.c=SK.calc({ now, D:m.D, I:m.I, E:st.ev.filter(e=>e.k===m.k), it:m.it, set:st.set, lead, secours:sec[m.k] }); return m; });
+  const L=[...M.values()].map(m=>{ m.it=st.it[m.k]||{}; m.hide=!!m.it.hide; if(m.r&&!m.v){ m.v=fv(m.r); m.size=m.v.size||1; } if(m.v) m.v=(m.r&&fmts(m.r).length?fv(m.r,m.v.packId):m.r)||m.v; m.c=SK.calc({ now, D:m.D, I:m.I, E:st.ev.filter(e=>e.k===m.k).concat(m.B), it:m.it, set:st.set, lead, secours:sec[m.k] }); return m; });
   const rg=m=>m.c.et==="vide"?0:m.c.fin!=null?1:2; L.sort((a,b)=>rg(a)-rg(b)||(a.c.fin||0)-(b.c.fin||0)||a.name.localeCompare(b.name));
   _memo={ sig, cat:catalogProducts, L }; return L;
 }
@@ -378,7 +379,7 @@ const val=s=>{ s=String(s).trim().replace(/[\s\u00a0\u202f]/g,"").replace(",",".
 function saisie(){ ["a","b"].forEach(k=>{ const e=el("sk-"+k); if(e){ const v=val(e.value); co[k]=v; } }); return co.a!=null&&co.b!=null; }
 function coOk(zero){
   const m=de(co.K[co.i]), g=gros(m); if(zero){ co.a=co.b=0; } else if(!saisie()){ co.err=S("c_err"); const a=el("sk-a").value, b=el("sk-b")&&el("sk-b").value; co.a=val(a)==null?a:val(a); co.b=b==null?0:val(b)==null?b:val(b); coVoir(); return; }
-  const q=g?co.a*g.size+co.b:co.a, avant=m.c, plus=avant.last&&q>avant.last.q+m.D.filter(d=>d.at>avant.last.at).reduce((s,d)=>s+d.q,0)+st.ev.filter(e=>!e.x&&e.k===m.k&&e.at>avant.last.at&&e.t!=="n").reduce((s,e)=>s+(e.t==="+"?e.q:-e.q),0)+.01;
+  const q=g?co.a*g.size+co.b:co.a, avant=m.c, plus=avant.last&&q>avant.last.q+m.D.filter(d=>d.at>avant.last.at).reduce((s,d)=>s+d.q,0)+st.ev.concat(m.B).filter(e=>!e.x&&e.k===m.k&&e.at>avant.last.at&&e.t!=="n").reduce((s,e)=>s+(e.t==="+"?e.q:-e.q),0)+.01;
   noter(s=>s.ev.push(ev(m.k,"n",q))); suite({ plus });
 }
 function suite(f){ if(f && co.K.length===1 || co.i===co.K.length-1){ if(f) co.fait=f; else { finir(); return; } coVoir(); refaire(); return; } co.i++; coInit(); coVoir(); }
@@ -397,7 +398,7 @@ function courbe(m){
 function fiche(k){ if(!de(k)) return; fi={ k }; fiVoir(); }
 function fiVoir(foyer){
   const m=de(fi.k), c=m.c, j=m.it.j!=null?m.it.j:"", g0=st.set.j!=null?st.set.j:SK.DEF.j, u=unite(m), age=c.age==null?S("jamais"):c.age<.9&&new Date(c.last.at).getDate()===new Date().getDate()?S("age0"):c.age<1.9?S("age1"):S("agen",{ n:Math.round(c.age) });
-  const E=m.D.map(d=>({ at:d.at, l:S("e_livre"), q:"+ "+qt(m,d.q,1), s:d.ref })).concat(st.ev.filter(e=>e.k===m.k&&!e.x).map(e=>({ at:e.at, id:e.id, l:e.t==="n"?S("e_n"):e.t==="+"?S("m_plus"):S("m_moins"), q:(e.t==="n"?"":e.t==="+"?"+ ":"− ")+qt(m,e.q,1) }))).sort((a,b)=>b.at-a.at).slice(0,12);
+  const E=m.D.map(d=>({ at:d.at, l:S("e_livre"), q:"+ "+qt(m,d.q,1), s:d.ref })).concat(m.B.map(b=>({ at:b.at, l:S("e_rendu"), q:"− "+qt(m,b.q,1), s:b.ref }))).concat(st.ev.filter(e=>e.k===m.k&&!e.x).map(e=>({ at:e.at, id:e.id, l:e.t==="n"?S("e_n"):e.t==="+"?S("m_plus"):S("m_moins"), q:(e.t==="n"?"":e.t==="+"?"+ ":"− ")+qt(m,e.q,1) }))).sort((a,b)=>b.at-a.at).slice(0,12);
   ouvrir(feuilleHTML(esc(m.name),`${c.connu||m.D.length?courbe(m):""}
     <dl class="es-figs sk-figs"><div><dt>${S("d_reste")}</dt><dd>${esc(cap(qe(m)))}</dd><small>${age}</small></div><div><dt>${S("d_rythme")}</dt><dd>${c.r>0?esc(ry(m)):"—"}</dd></div><div><dt>${S("d_fin")}</dt><dd class="${c.et==="bas"||c.et==="vide"?"k-late":""}">${c.q<=0?S("fini"):c.fin!=null?esc(dc(c.fin)):"—"}</dd>${c.fin!=null&&c.q>0?`<small>${njrs(c.jrs)}</small>`:""}</div><div><dt>${S("d_avant")}</dt><dd>${c.fin!=null&&c.q>0?esc(c.avant<Date.now()?I18N.es_today[lang]:dc(c.avant)):"—"}</dd></div></dl>
     <p class="es-note sk-src">${S("src_"+c.src,{ n:c.n })}</p>
