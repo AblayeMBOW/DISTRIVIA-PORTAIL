@@ -1504,7 +1504,7 @@ footer{margin-top:28px; padding-top:32px;} html[data-theme="dark"] footer a{colo
   .modalbg:has(.rn-modal){align-items:flex-end; padding:0;} .rn-modal{max-width:none; border-radius:16px 16px 0 0; border-width:1px 0 0;} .rn{max-height:94vh; max-height:94dvh;} .rn-h{padding:16px 56px 12px 16px;} .rn-b{padding:0 16px 12px;} .rn-f{padding-left:16px; padding-right:16px;}
   .pc-step b[role]{line-height:44px;}
   .es-top{margin-bottom:12px;} .es-nav.acctnav{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0 -16px 16px; overflow:visible;} .es-nav.acctnav button{flex-direction:column; justify-content:center; gap:4px; min-height:56px; padding:6px 2px; font-size:11.5px; white-space:nowrap;} .es-nav .es-x{display:none!important;} .es-nav .es-plus{display:inline-flex;} .es-nav #devis-dot{display:none;}
-  .es-g,.es-sit{grid-template-columns:minmax(0,1fr); gap:16px;} .es-home .es-g{display:flex; flex-direction:column;} .es-home .es-col{display:contents;} .es-o1{order:1} .es-o2{order:2} .es-o3{order:3} .es-o4{order:4} .es-o5{order:5} .es-o6{order:6} .es-home .es-g>*,.es-home .es-col>*{width:100%;}
+  .es-g,.es-sit{grid-template-columns:minmax(0,1fr); gap:16px;} .es-home .es-g{display:flex; flex-direction:column;} .es-home .es-col{display:contents;} .es-o1{order:1} .es-o2{order:2} .es-o3{order:3} .es-o4,.es-home .fp{order:4} .es-o5{order:5} .es-o6{order:6} .es-home .es-g>*,.es-home .es-col>*{width:100%;}
   .es-card{padding:14px 16px;} .es-list,.cs-notifs{padding:2px 4px;} .es-h{font-size:19px;} .es-steps li{font-size:11.5px;} .es-split{grid-template-columns:1fr; gap:10px;} .es-act .btn{flex:1 1 auto; min-height:46px;} .es-none{flex-wrap:wrap;} .es-none .btn{width:100%;} .es-live-f .btn{min-height:44px; padding:0 22px;}
   .es-tools{flex-direction:column; align-items:stretch;} .es-tools input{width:100%;} .es-row{grid-template-columns:minmax(0,1fr) auto; gap:10px;} .es-row-m{grid-column:1/-1; align-items:flex-start;} .es-row-m .es-th{width:auto;} .es-row-m .ck-th+.ck-th,.es-row-m .es-th i{display:none;} .es-row-t span{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;} .es-row-p{text-align:left;} .es-row .btn{min-height:42px;}
   .es-ord-h{flex-direction:column;} .es-ord-h .es-act{width:100%;} .es-back{min-height:44px;} .es-due-f{flex-wrap:wrap;} .es-due-f>span{flex:1 1 100%;} .es-due-f .btn{flex:1; min-height:42px;} .es-kind label,.es-pick label{min-height:46px;} #chat-scroll{height:calc(100dvh - 400px);} .es-figs{grid-template-columns:1fr 1fr;}
@@ -1546,6 +1546,11 @@ section.cv{padding-top:26px;} .cv-h{margin:0 0 4px; font-size:var(--ds-fs-page);
 }
 /* Ma liste (liste/ecrans.js) */
 .psg{display:flex; gap:8px; align-items:flex-start; margin:8px 0 0; font-size:13.5px; line-height:1.45; color:var(--ds-text-2);} .psg svg{flex:none; margin-top:2px;}
+/* Mes points (fidelite/fidelite.js) et mes factures (factures/factures.js) */
+.fp .es-act{margin-top:12px;} .fp-c{display:flex; align-items:center; gap:12px; min-height:48px; margin:12px 0 0; padding:10px 0; border-top:1px solid var(--ds-border); font-size:14.5px; font-weight:500; color:var(--ds-text); cursor:pointer;} .fp-c input{flex:none; width:20px; height:20px; margin:0;} .fp-c span{flex:1; min-width:0;} .fp-c b{white-space:nowrap; color:var(--ds-success); font-variant-numeric:tabular-nums;} .fp-c small,.fa small,.fp-m small{display:block; margin-top:2px; font-size:13px; font-weight:400; color:var(--ds-text-2);}
+.fp-t{display:flex; justify-content:space-between; gap:12px; margin:4px 0 12px; font-size:15px;} .fp-t b{font-size:18px; font-weight:600; white-space:nowrap;}
+.fp-m ul{list-style:none; margin:16px 0 0; padding:0;} .fp-m li{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid var(--ds-border);} .fp-m h3{margin:0 0 6px;} .fp-m li b{white-space:nowrap;} .fp-m .pos{color:var(--ds-success);}
+.fa{display:flex; align-items:center; gap:14px 20px;} .fa>div:first-child{flex:1; min-width:0; overflow-wrap:anywhere;} .fa-m{text-align:right; white-space:nowrap;} .fa .btn{min-height:44px;} @media(max-width:560px){ .fa{flex-wrap:wrap;} .fa .btn{flex:1 1 100%;} }
 /* Mes devis (devis/devis.js) */
 .dq-l{display:grid; gap:14px;} .dq-hd{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;} .dq small{display:block; margin-top:3px; font-size:13px; color:var(--ds-text-2);} .dq-v{margin-top:10px!important; font-size:14px; color:var(--ds-text-2);} .dq-v.ko{color:var(--ds-danger);} .dq-v.bientot{color:var(--ds-warning); font-weight:500;}
 .dq ul,.dq-m ul{list-style:none; margin:14px 0 0; padding:0;} .dq li{display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-top:1px solid var(--ds-border); font-size:14px;} .dq li span:first-child{min-width:0; overflow-wrap:anywhere;} .dq li span+span{flex:none; color:var(--ds-text-2); font-variant-numeric:tabular-nums;} .dq .dq-plus{color:var(--ds-text-2);}
@@ -1681,6 +1686,12 @@ if(typeof PASSAGES==="undefined") window.PASSAGES={ zone:()=>null, prochain:()=>
 <script src="liste/moteur.js"></script>
 <script src="liste/ecrans.js"></script>
 <script src="devis/devis.js"></script>
+<script src="partage/distrivia-factures.js"></script>
+<script src="fidelite/fidelite.js"></script>
+<script src="factures/factures.js"></script>
+<script>/* fichiers non reçus : commander et suivre ses commandes reste possible */
+if(typeof FIP==="undefined") window.FIP={ carte:()=>"", choix:()=>"", max:()=>0, remise:()=>0, surCommande:()=>"" };
+if(typeof FAP==="undefined") window.FAP={ titre:()=>"", n:()=>0, liste:()=>"", boutons:()=>"", notifs:()=>[] };</script>
 <script>
 
 /* ===== Garde universelle anti double-clic (anti-doublon) =====
@@ -3132,6 +3143,7 @@ function rnFoot(){
   el("rn-f").innerHTML=`${rn.err?`<div class="rn-err" role="alert">${ckI("warn",16)}<span>${esc(rn.err)}</span></div>`:""}
     ${rn.ready&&!ok.length&&!rn.lines.some(l=>rnLine(l).k==="ok")?`<div class="rn-err">${ckI("warn",16)}<span>${t("rn_none")}</span></div>`:""}
     <div class="rn-t"><span>${t("cart_estimate")}${tot&&sans?` <small>(${t("rn_partial")})</small>`:""}</span><b>${tot?money(tot):"—"}</b></div>
+    ${tot&&rn.ready?FIP.choix(tot, rn.form.fid, "rn"):""}
     <button class="ck-cta" id="rn-send" data-rn="send" ${can?"":"disabled"} aria-busy="${rn.busy||!rn.ready}">${!rn.ready?ckI("spin",18)+t("rn_check"):rn.busy?ckI("spin",18)+t("rn_sending"):t("rn_send")}</button>
     <p>${t("rn_foot")}</p>${ok.length?`<button class="more" data-rn="cart">${t("rn_tocart")}</button>`:""}`;
 }
@@ -4452,7 +4464,7 @@ function buildNotifs(snap){
   const fin=finSummary(snap.data, snap.proofs);
   fin.overdue.forEach(x=>P("e:"+x.num+":late","finance",t("nt_late"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices",{ warn:true }));
   fin.soon.forEach(x=>P("e:"+x.num+":soon","finance",t("nt_soon"),x.num+" · "+money(x.owed)+" · "+esDueTxt(x),x.dueDate,"invoices"));
-  N.push(...SKV.alertes());
+  N.push(...SKV.alertes(), ...FAP.notifs(snap.data));
   const at=n=>n.date.slice(0,16).replace("T"," "), futur=n=>at(n).slice(0,10)>today();
   return N.sort((a,b)=>futur(a)-futur(b) || at(b).localeCompare(at(a)));
 }
@@ -4490,7 +4502,7 @@ async function clientNotifsHTML(){
     ${list.length?`<div class="cs-notifs">${esNotifRows(list, rd)}</div>`:esVide("", t("nt_none"))}`;
 }
 function bindNotifs(){
-  document.querySelectorAll("[data-notif]").forEach(b=> b.onclick=async ()=>{ const k=b.dataset.key; await markNotifsRead([b.dataset.notif]); if(k&&_ordersCache[k]) showOrder(k); else { if(b.dataset.vue) SKV.vers(b.dataset.vue); setTab(b.dataset.go||"home"); } });
+  document.querySelectorAll("[data-notif]").forEach(b=> b.onclick=async ()=>{ const k=b.dataset.key; await markNotifsRead([b.dataset.notif]); if(k&&_ordersCache[k]) showOrder(k); else { if(b.dataset.vue){ if(b.dataset.go==="invoices") finTab=b.dataset.vue; else SKV.vers(b.dataset.vue); } setTab(b.dataset.go||"home"); } });
 }
 async function markAllNotifsRead(){ await markNotifsRead(buildNotifs(_csCache).map(n=>n.id)); renderAcctBody(); toast("Notifications marquées comme lues"); }
 window.markNotifsRead=markNotifsRead; window.markAllNotifsRead=markAllNotifsRead;
@@ -4604,6 +4616,7 @@ async function clientHomeHTML(){
       ${notifs.length?`<div class="es-card es-list">${esNotifRows(notifs.slice(0,4), rd)}</div>`:`<p class="muted">${t("es_news_no")}</p>`}</div>
   </div><div class="es-col">
     <div class="es-o2">${esPayCard(fin)}</div>
+    ${FIP.carte()}
     ${pays.length?`<div class="es-card es-o5"><h3>${t("es_last_pays")}</h3><ul class="es-dues">${pays.map(p=>`<li><button class="es-due-l" data-num="${esc(p.num)}"><span>${esc(p.method||t("ord_invoice"))}<small>${esc(frD(p.date))} · ${esc(p.num)}</small></span><b class="ck-num ${p.amount<0?"neg":"pos"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</b></button></li>`).join("")}</ul></div>`:""}
     <div class="es-card es-o6"><h3>${t("es_buy12")}</h3><p class="es-big ck-num">${money(buy12)}</p>
       ${sC||sP?`<div class="cs-bars" role="img" aria-label="${esc(cur6.map(k=>mon(k)+" "+money(byM[k]||0)).join(", "))}">${cur6.map(k=>{ const v=byM[k]||0; return `<div class="cs-bar" title="${esc(mon(k))} : ${money(v)}"><span class="cs-bf" style="height:${v?Math.max(4,Math.round(v/max*100)):0}%"></span><span class="cs-bl">${esc(mon(k))}</span></div>`; }).join("")}</div>
@@ -4685,7 +4698,7 @@ function esOrderHTML(o, snap){
     <div class="es-g"><div class="es-col">
       <div class="es-card"><h3>${t("es_story")}</h3><ol class="es-tl">${esEvents(o, inv.returns).map(e=>`<li class="${e.tone}"><b>${esc(e.title)}</b>${e.at?`<time>${esc(esDay(e.at))}</time>`:""}${e.sub?`<p>${esc(e.sub)}</p>`:""}${e.lines.length?`<p>${esLines(e.lines).join("<br>")}</p>`:""}</li>`).join("")}</ol></div>
       <div class="es-card"><h3>${t("ord_col_articles")}</h3><ul class="es-items">${items.map(i=>{ const p=rnProd(i)||i; return `<li><span class="ck-th ${artTint(p.family||i.family)}" aria-hidden="true">${thumbHTML(p)}</span><span>${esc(i.name)}<small>${nb(i.qty)}${i.price!=null?" × "+money(i.price):""}</small></span>${i.price!=null?`<b class="ck-num">${money(i.price*(+i.qty||0))}</b>`:""}</li>`; }).join("")}</ul>
-        ${+inv.returned>0&&hasP?`<p class="es-line"><span>${t("es_ret")}</span><span class="ck-num">− ${money(inv.returned)}</span></p>`:""}${esTotal(o)?`<p class="es-line tot"><span>${o.estimated?t("ord_est"):t("ord_total")}</span><b class="ck-num">${money(o.total)}</b></p>`:""}</div>
+        ${+inv.returned>0&&hasP?`<p class="es-line"><span>${t("es_ret")}</span><span class="ck-num">− ${money(inv.returned)}</span></p>`:""}${esTotal(o)?`<p class="es-line tot"><span>${o.estimated?t("ord_est"):t("ord_total")}</span><b class="ck-num">${money(o.total)}</b></p>`:""}${FIP.surCommande(o)}</div>
     </div><div class="es-col">
       ${o.estimated||o.stage==="cancelled"?"":`<div class="es-card es-pay"><h3>${t(o.due>0?"es_rest":"es_settled")}</h3>${o.due>0?`<p class="es-big ck-num">${money(o.due)}</p>`:""}
         <div class="es-bar" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div><p class="es-note">${tx("es_paid_of",{ a:money(o.paid||0), b:money(o.total||0) })}</p>
@@ -4694,7 +4707,7 @@ function esOrderHTML(o, snap){
         ${pend.length?`<p class="es-note">${tx("es_check",{ x:money(pend.reduce((a,p)=>a+(+p.amount||0),0)) })}</p>`:""}
         ${o.due>0?`<div class="es-act"><button class="btn" onclick="openPayDecl('${esc(o.ref)}')">${t("es_paid_btn")}</button></div>`:""}</div>`}
       <div class="es-card"><h3>${t("es_docs")}</h3><div class="es-docs">
-        ${!o.estimated?`<button onclick="downloadInvoicePDF('${esc(o.ref)}')">${ckI("file",18)}<span>${t("es_doc_bc")}</span></button>`:""}
+        ${!o.estimated?`<button onclick="downloadInvoicePDF('${esc(o.ref)}')">${ckI("file",18)}<span>${t("es_doc_bc")}</span></button>`:""}${FAP.boutons(snap.data, o.ref)}
         ${(o.ships||[]).length?`<button onclick="downloadDeliveryPDF('${esc(o.key)}')">${ckI("truck",18)}<span>${t("es_doc_dl")}</span></button>`:""}
         ${o.estimated?`<p class="es-note">${t("es_doc_no")}</p>`:""}</div>
         ${o.delivery==="pickup"||o.zone||o.blNum?`<p class="es-note">${o.delivery==="pickup"?t("es_pick"):t("es_deliv")}${o.zone?" · "+esc(o.zone):""}${o.blNum?" · "+esc(o.blNum):""}</p>`:""}${o.note?`<p class="es-note">${esc(o.note)}</p>`:""}</div>
@@ -4769,7 +4782,7 @@ async function clientFinanceHTML(){
   if(!data) return esVide(t("inv_none"), t("inv_none2"));
   const fin = finSummary(data, snap.proofs);
   const inv = (data.invoices||[]), pays=allPayments(data), avs=allAvoirs(data), proofs=(snap.proofs||[]);
-  const tabs=[["situation",t("es_f_sit")],["invoices",t("es_f_ord")+" ("+inv.length+")"],["payments",t("es_f_pay")+" ("+pays.length+")"],["avoirs",t("es_f_av")+" ("+avs.length+")"],["proofs",t("es_f_decl")+" ("+proofs.length+")"],["statement",t("es_f_st")]];
+  const tabs=[["situation",t("es_f_sit")],...(FAP.titre()?[["factures",FAP.titre()+" ("+FAP.n(data)+")"]]:[]),["invoices",t("es_f_ord")+" ("+inv.length+")"],["payments",t("es_f_pay")+" ("+pays.length+")"],["avoirs",t("es_f_av")+" ("+avs.length+")"],["proofs",t("es_f_decl")+" ("+proofs.length+")"],["statement",t("es_f_st")]];
   let body="";
   if(finTab==="situation"){
     const F=(v,l,cls)=>`<div><dt>${l}</dt><dd class="ck-num ${cls||""}">${money(v)}</dd></div>`, grp=(h,l)=>l.length?`<h2 class="es-h">${h}</h2><div class="es-rows">${l.map(esDueRow).join("")}</div>`:"";
@@ -4782,6 +4795,8 @@ async function clientFinanceHTML(){
   } else if(finTab==="invoices"){
     const due={}; fin.dueList.forEach(x=>{ due[x.num]=x; });
     body = inv.length?`<div class="es-rows">${inv.map(i=>esDueRow(Object.assign({ num:i.num, date:i.date, dueDate:i.dueDate, total:+i.ttc||0, paid:+i.paid||0, due:+i.due||0, owed:+i.due||0 }, due[i.num]||{}, { avoirs:(i.returns||[]).map(r=>esc(r.num)).join(", ") }))).join("")}</div>`:`<p class="muted">${t("inv_none")}</p>`;
+  } else if(finTab==="factures"){
+    body = FAP.liste(data);
   } else if(finTab==="payments"){
     body = pays.length?`<div class="tablewrap"><table><tr><th>${t("inv_col_date")}</th><th>Commande</th><th>Moyen</th><th class="num">Montant</th></tr>
       ${pays.map(p=>`<tr><td>${esc(frD(p.date))}</td><td>${esc(p.num)}</td><td>${esc(p.method||"—")}</td><td class="num" style="color:${p.amount<0?"var(--ds-danger)":"var(--ds-success)"}">${p.amount<0?"− ":""}${money(Math.abs(p.amount))}</td></tr>`).join("")}</table></div>`:`<p class="muted">Aucun paiement enregistré.</p>`;
@@ -4966,7 +4981,7 @@ let ordFilter = "all";
    (y compris celles saisies par l'équipe), publiées dans son document client. Gestion fait foi pour l'étape. */
 function buildMyOrders(web, data){
   const g = (data && Array.isArray(data.orders)) ? data.orders : [];
-  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], owed:x.owed, dueDate:x.dueDate||null });
+  const dlv = x => ({ state:x.state||"", planned:x.planned||"", track:x.track||[], ships:x.ships||[], left:x.left||[], owed:x.owed, dueDate:x.dueDate||null, fid:x.fid });
   const out = [];
   const webRefs = new Set();
   (web||[]).forEach(w=>{
@@ -5257,6 +5272,7 @@ function ckSummaryHTML(T){
       ${T.unpriced&&T.priced?`<div><dt>Sans prix affiché</dt><dd><small>${T.unpriced} article${T.unpriced>1?"s":""} chiffré${T.unpriced>1?"s":""} par votre conseiller</small></dd></div>`:""}
     </dl>
     <div class="ck-total"><span>Total estimé</span><b>${T.priced?ckMoney(T.total):(cat==="loading"?`<span class="ck-skel" style="width:120px;height:26px"></span>`:"—")}</b></div>
+    ${T.priced?FIP.choix(T.total, ckForm.fid, "ck"):""}
     <p class="ck-fine">${myPricing?t("est_note"):"Prix publics estimés."} Livraison et prix définitifs confirmés par votre conseiller, sous 24 h.</p>
     ${alert}
     <button class="ck-cta" id="ck-order" ${canOrder?"":"disabled"} aria-busy="${busy==="order"||busy==="check"}">${btnLab}</button>
@@ -5266,7 +5282,7 @@ function ckSummaryHTML(T){
 function ckBarHTML(T){
   const issues = T.issues.length, cat = ckCatalogState();
   const can = cart.length && !issues && !ckBusy && cat!=="loading" && cat!=="error";
-  return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total):"—"}</b></div>
+  return `<div class="ck-bar-l"><span>${T.items} article${T.items>1?"s":""}${issues?` · <em>${issues} à corriger</em>`:""}</span><b>${T.priced?ckMoney(T.total-(ckForm.fid?FIP.remise(T.total):0)):"—"}</b></div>
     <button class="ck-cta" data-ckorder="1" ${can?"":"disabled"}>${ckBusy==="order"||ckBusy==="check"?ckI("spin",18)+"Envoi…":"Valider ma commande"}</button>`;
 }
 function ckShopHTML(fams){
@@ -5497,7 +5513,7 @@ async function submitOrder(){
   confirmModal({ title:t("order_confirm_q"), body:cartRecapHTML(), okLabel:t("send_order") }, ()=>_doSubmitOrder());
 }
 window.submitOrder=submitOrder;
-function ckSig(){ return JSON.stringify([cart.map(l=>[l.name,l.qty,l.packId]), ckForm.delivery||"delivery", (ckForm.zone||"").trim(), (ckForm.phone||"").trim(), (ckForm.note||"").trim()]); }
+function ckSig(){ return JSON.stringify([cart.map(l=>[l.name,l.qty,l.packId]), ckForm.delivery||"delivery", (ckForm.zone||"").trim(), (ckForm.phone||"").trim(), (ckForm.note||"").trim(), !!ckForm.fid]); }
 async function ckInsertOnce(table, row){
   try{ await dbInsert(table, row); return true; }
   catch(e){
@@ -5513,9 +5529,10 @@ function orderRow(lines, F){
     return Object.assign({ name:prod?fullName(prod):l.name||"", family:l.family||"", qty:+l.qty||1, productId:(prod&&prod.id!=null)?prod.id:null, estPrice:pu }, prod&&prod.packId!=null?{ packId:prod.packId }:{}); });
   return { id:uid(), ref:"WEB-"+new Date().getFullYear()+"-"+refCode(), client_id:session.id||"", client_name:session.name||"", client_email:session.email||"",
     client_phone:(F.phone||"").trim()||((session&&session.phone)||""), items, note:(F.note||"").trim(),
-    delivery:F.delivery||"delivery", zone:pickup?"":(F.zone||"").trim(), estTotal:any&&isFinite(est)?est:null, status:"new", created:nowISO() };
+    delivery:F.delivery||"delivery", zone:pickup?"":(F.zone||"").trim(), estTotal:any&&isFinite(est)?est:null, status:"new", created:nowISO(), ...(F.fid&&any&&FIP.max(est)?{ fidPts:FIP.max(est) }:{}) };
 }
 function orderSent(row){
+  if(row.fidPts && _csCache && _csCache.web) _csCache.web=_csCache.web.concat([row]);      // ces points ne sont plus proposés sur la commande suivante
   if(row.delivery!=="pickup" && row.zone) rememberAddress(row.zone, row.client_phone).catch(()=>{});
   acctTab="orders"; ordFilter="all"; if(view!=="client") go("client"); else render();
   openModal(`<div style="text-align:center;padding:6px 4px"><div style="width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:flex;align-items:center;justify-content:center;margin:4px auto 12px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
